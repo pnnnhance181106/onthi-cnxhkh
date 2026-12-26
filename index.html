@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#162a45" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Thi CNXHKH" />
+  <title>Ôn Thi Chủ Nghĩa Xã Hội Khoa Học (SP1035)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Offline / Storage Warning Banner -->
+  <div id="storage-banner" class="hidden" role="alert">
+    <div class="storage-banner-inner">
+      <div class="storage-banner-text">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="storage-banner-msg"><strong>Lưu ý lưu trữ:</strong> Đang dùng bộ nhớ tạm. Hãy mở bằng Chrome/Edge và cài đặt app để lưu tiến độ bền vững.</span>
+      </div>
+      <button class="btn btn-xs btn-soft-warning" id="btn-dismiss-storage">Đã hiểu</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">XH</div>
+        <div>
+          <div class="brand-title">Ôn Thi Chủ Nghĩa Xã Hội Khoa Học</div>
+          <div class="brand-sub" id="header-subtitle">SP1035 · Chuẩn Giáo trình K-2021 &amp; Slide BK · Offline PWA</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="db-status-pill" id="db-status-pill" title="Lưu cục bộ trên thiết bị bằng IndexedDB">
+          <span class="db-dot"></span>
+          <span id="db-status-text">IndexedDB · Offline</span>
+        </span>
+        <button class="hdr-btn hidden" id="btn-install-pwa" title="Cài đặt ứng dụng lên điện thoại">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Cài App</span>
+        </button>
+        <button class="hdr-btn" id="btn-open-backup" title="Sao lưu / Khôi phục tiến độ">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="btn-label-hide-sm">Sao lưu / Khôi phục</span>
+        </button>
+        <button class="hdr-btn" id="btn-toggle-theme" title="Chuyển giao diện Sáng / Tối">
+          <svg class="ico ico-sm" id="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="btn-label-hide-sm" id="theme-label">Giao diện tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary 5-Mode Navigation -->
+  <div class="mode-nav-wrap">
+    <nav class="mode-nav" role="tablist" aria-label="Chế độ ôn tập">
+      <button class="mode-tab active" data-mode="theory" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>1. Cẩm nang lý thuyết</span>
+        <span class="tab-pill primary" id="pill-theory">7 ch</span>
+      </button>
+      <button class="mode-tab" data-mode="practice" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>2. Học &amp; Ôn tập</span>
+        <span class="tab-pill primary" id="pill-practice">298</span>
+      </button>
+      <button class="mode-tab" data-mode="wrong" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span>3. Ôn câu sai</span>
+        <span class="tab-pill" id="pill-wrong">0</span>
+      </button>
+      <button class="mode-tab" data-mode="exam" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>4. Thi thử</span>
+        <span class="tab-pill" id="pill-exam">8 đề</span>
+      </button>
+      <button class="mode-tab" data-mode="history" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        <span>5. Lịch sử &amp; Thống kê</span>
+        <span class="tab-pill" id="pill-history">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <section id="view-theory">
+      <div class="card empty-state"><p>Đang tải dữ liệu ôn thi...</p></div>
+    </section>
+    <section id="view-practice" class="hidden"></section>
+    <section id="view-wrong" class="hidden"></section>
+    <section id="view-exam" class="hidden"></section>
+    <section id="view-history" class="hidden"></section>
+  </main>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="backup-title">Sao lưu &amp; Khôi phục dữ liệu</h3>
+        <button class="modal-close" id="btn-close-backup" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-section">
+        <h4>1. Xuất file sao lưu (.json)</h4>
+        <p>Tải toàn bộ tiến độ, lịch sử bài làm, câu sai, đánh dấu và chi tiết bài thi thử để sao lưu hoặc chuyển sang laptop/thiết bị khác.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-export-file">Tải xuống file sao lưu (.json)</button>
+          <button class="btn btn-sm" id="btn-copy-backup">Chép mã JSON</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <h4>2. Khôi phục từ file (.json) hoặc dán mã</h4>
+        <p>Hỗ trợ cả file sao lưu từ bản Python/SQLite (schema v2) lẫn bản HTML cũ (schema v1).</p>
+        <div style="margin-bottom:8px;">
+          <input type="file" id="input-import-file" accept=".json,application/json" class="input" style="padding:6px;" />
+        </div>
+        <textarea id="input-import-text" class="input" rows="4" placeholder="Hoặc dán chuỗi JSON sao lưu vào đây..."></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-success btn-sm" id="btn-import-apply">Khôi phục vào thiết bị</button>
+        </div>
+      </div>
+      <div class="modal-section" style="border-color:var(--danger-border);background:var(--danger-soft);">
+        <h4 style="color:var(--danger);">3. Đặt lại toàn bộ dữ liệu học tập</h4>
+        <p>Xóa sạch danh sách câu sai, câu đã đánh dấu, nhật ký luyện tập và lịch sử bài thi trên thiết bị này.</p>
+        <button class="btn btn-soft-danger btn-sm" id="btn-reset-all">Xóa toàn bộ tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="confirm-title">Xác nhận</h3>
+        <button class="modal-close" id="btn-close-confirm" aria-label="Đóng">&times;</button>
+      </div>
+      <p id="confirm-message" style="margin:0 0 18px;color:var(--text-2);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btn-confirm-cancel">Quay lại</button>
+        <button class="btn btn-primary btn-sm" id="btn-confirm-ok">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom-Sheet Backdrop & Fixed Action Bar -->
+  <div id="nav-drawer-backdrop" class="nav-drawer-backdrop hidden" aria-hidden="true"></div>
+  <nav id="mobile-action-bar" class="mobile-action-bar hidden" aria-label="Điều hướng nhanh câu hỏi"></nav>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <script src="./db_local.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
