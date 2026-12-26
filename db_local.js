@@ -369,7 +369,7 @@
         }
       });
       await kvSet('practice_done', practiceDone);
-      return { ok: true, cleared };
+      return { ok: true, cleared, state: await getFullState() };
     }
 
     if (path.startsWith('/api/wrong/') && method === 'DELETE') {

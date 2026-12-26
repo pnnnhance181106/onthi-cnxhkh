@@ -2842,8 +2842,12 @@
     const drawerBackdrop = document.getElementById('nav-drawer-backdrop');
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeNavDrawer);
 
-    // LAN / QR Modal
+    // LAN / QR Modal (optional — omitted in Offline PWA builds)
     const lanModal = document.getElementById('lan-modal');
+    const btnOpenLan = document.getElementById('btn-open-lan');
+    const btnCloseLan = document.getElementById('btn-close-lan');
+    const btnCopyLan = document.getElementById('btn-copy-lan-url');
+
     function selectLanUrl(url) {
       state.selectedLanUrl = url;
       const input = document.getElementById('lan-url-input');
@@ -2855,50 +2859,59 @@
       });
     }
 
-    document.getElementById('btn-open-lan').addEventListener('click', async () => {
-      lanModal.classList.remove('hidden');
-      refreshDbStatusIdle();
-      const chipsWrap = document.getElementById('lan-ip-chips');
-      chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--text-3);">Đang dò IP mạng LAN...</span>';
-      try {
-        const info = await apiFetch('/api/lan-info');
-        state.lanInfo = info;
-        const cands = Array.isArray(info.candidates) ? info.candidates : [];
-        if (cands.length > 0) {
-          chipsWrap.innerHTML = cands.map(c =>
-            '<button type="button" class="lan-ip-chip" data-lan-url="' + esc(c.url) + '">' +
-              esc(c.ip) + (c.isPrimary ? ' ★' : '') + (c.likelyVirtual ? ' (ảo?)' : '') +
-            '</button>'
-          ).join('');
-          chipsWrap.querySelectorAll('[data-lan-url]').forEach(btn => {
-            btn.addEventListener('click', () => selectLanUrl(btn.dataset.lanUrl));
-          });
-          selectLanUrl(info.primaryUrl);
-        } else {
-          chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--warning);">Không tìm thấy IP mạng LAN — kiểm tra laptop đã kết nối Wi-Fi chưa.</span>';
-          selectLanUrl(info.localUrl);
+    if (lanModal && btnOpenLan) {
+      btnOpenLan.addEventListener('click', async () => {
+        lanModal.classList.remove('hidden');
+        refreshDbStatusIdle();
+        const chipsWrap = document.getElementById('lan-ip-chips');
+        chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--text-3);">Đang dò IP mạng LAN...</span>';
+        try {
+          const info = await apiFetch('/api/lan-info');
+          state.lanInfo = info;
+          const cands = Array.isArray(info.candidates) ? info.candidates : [];
+          if (cands.length > 0) {
+            chipsWrap.innerHTML = cands.map(c =>
+              '<button type="button" class="lan-ip-chip" data-lan-url="' + esc(c.url) + '">' +
+                esc(c.ip) + (c.isPrimary ? ' ★' : '') + (c.likelyVirtual ? ' (ảo?)' : '') +
+              '</button>'
+            ).join('');
+            chipsWrap.querySelectorAll('[data-lan-url]').forEach(btn => {
+              btn.addEventListener('click', () => selectLanUrl(btn.dataset.lanUrl));
+            });
+            selectLanUrl(info.primaryUrl);
+          } else {
+            chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--warning);">Không tìm thấy IP mạng LAN — kiểm tra laptop đã kết nối Wi-Fi chưa.</span>';
+            selectLanUrl(info.localUrl);
+          }
+        } catch (err) {
+          chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--danger);">Lỗi lấy thông tin LAN: ' + esc(err.message) + '</span>';
         }
-      } catch (err) {
-        chipsWrap.innerHTML = '<span style="font-size:12px;color:var(--danger);">Lỗi lấy thông tin LAN: ' + esc(err.message) + '</span>';
-      }
-    });
-    document.getElementById('btn-close-lan').addEventListener('click', () => lanModal.classList.add('hidden'));
-    lanModal.addEventListener('click', e => { if (e.target === lanModal) lanModal.classList.add('hidden'); });
-    document.getElementById('btn-copy-lan-url').addEventListener('click', () => {
-      const val = document.getElementById('lan-url-input').value;
-      if (!val) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast('Đã sao chép địa chỉ LAN!')).catch(() => {
-          document.getElementById('lan-url-input').select();
+      });
+    }
+    if (btnCloseLan && lanModal) {
+      btnCloseLan.addEventListener('click', () => lanModal.classList.add('hidden'));
+    }
+    if (lanModal) {
+      lanModal.addEventListener('click', e => { if (e.target === lanModal) lanModal.classList.add('hidden'); });
+    }
+    if (btnCopyLan) {
+      btnCopyLan.addEventListener('click', () => {
+        const input = document.getElementById('lan-url-input');
+        const val = input ? input.value : '';
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Đã sao chép địa chỉ LAN!')).catch(() => {
+            input.select();
+            document.execCommand('copy');
+            showToast('Đã sao chép địa chỉ LAN!');
+          });
+        } else {
+          input.select();
           document.execCommand('copy');
           showToast('Đã sao chép địa chỉ LAN!');
-        });
-      } else {
-        document.getElementById('lan-url-input').select();
-        document.execCommand('copy');
-        showToast('Đã sao chép địa chỉ LAN!');
-      }
-    });
+        }
+      });
+    }
 
     // Swipe Left / Right gesture on mobile to switch questions
     const appMain = document.querySelector('.app-main');
@@ -2913,7 +2926,7 @@
         const t = e.target;
         if (
           state.navDrawerOpen ||
-          !lanModal.classList.contains('hidden') ||
+          (lanModal && !lanModal.classList.contains('hidden')) ||
           !backupModal.classList.contains('hidden') ||
           !document.getElementById('confirm-modal').classList.contains('hidden') ||
           (t && t.closest && t.closest('.table-wrap, .theory-ch-list, .mode-nav, .nav-panel, input, textarea, select'))
@@ -3067,14 +3080,14 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (state.navDrawerOpen) { closeNavDrawer(); return; }
-        if (!lanModal.classList.contains('hidden')) { lanModal.classList.add('hidden'); return; }
+        if (lanModal && !lanModal.classList.contains('hidden')) { lanModal.classList.add('hidden'); return; }
       }
       const target = e.target;
       const tag = (target && target.tagName) ? target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
       if (!document.getElementById('backup-modal').classList.contains('hidden')) return;
       if (!document.getElementById('confirm-modal').classList.contains('hidden')) return;
-      if (!lanModal.classList.contains('hidden')) return;
+      if (lanModal && !lanModal.classList.contains('hidden')) return;
 
       const isFlagKey = !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyF' || (e.key || '').toLowerCase() === 'f');
       const isSpaceKey = !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'Space' || e.key === ' ');
