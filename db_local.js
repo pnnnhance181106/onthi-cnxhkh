@@ -18,6 +18,8 @@
     theoryPrevChapter: 1,
     theoryQuery: '',
     theoryCollapsed: {},
+    theoryQuizOpen: {},
+    theoryQuizIdx: {},
     theoryScrollY: 0,
     theoryLastSectionId: '',
     practiceFilter: 'all',
@@ -31,6 +33,8 @@
   let dbPromise = null;
   let cachedTheory = null;
   let cachedQuestions = null;
+  let cachedSectionQuizzes = null;
+  let extraQuestions = [];
   let questionsById = Object.create(null);
 
   // Fallback in-memory store if IndexedDB is blocked
@@ -190,9 +194,22 @@
       const r2 = await fetch('./data/questions.json');
       if (!r2.ok) throw new Error('Không tải được questions.json');
       cachedQuestions = await r2.json();
-      questionsById = Object.create(null);
-      cachedQuestions.forEach(q => { questionsById[q.id] = q; });
     }
+    if (!cachedSectionQuizzes) {
+      try {
+        const r3 = await fetch('./data/section_quizzes.json');
+        if (r3.ok) cachedSectionQuizzes = await r3.json();
+        else cachedSectionQuizzes = { meta: {}, sections: {}, extra_questions: [] };
+      } catch (_) {
+        cachedSectionQuizzes = { meta: {}, sections: {}, extra_questions: [] };
+      }
+      extraQuestions = Array.isArray(cachedSectionQuizzes.extra_questions)
+        ? cachedSectionQuizzes.extra_questions
+        : [];
+    }
+    questionsById = Object.create(null);
+    cachedQuestions.forEach(q => { questionsById[q.id] = q; });
+    extraQuestions.forEach(q => { questionsById[q.id] = q; });
   }
 
   function summarizeExam(row) {
@@ -288,7 +305,7 @@
     if (path === '/api/bootstrap' && method === 'GET') {
       await loadStaticData();
       const state = await getFullState();
-      return { theory: cachedTheory, questions: cachedQuestions, state };
+      return { theory: cachedTheory, questions: cachedQuestions, sectionQuizzes: cachedSectionQuizzes, state };
     }
 
     if (path === '/api/state' && method === 'GET') {
@@ -482,6 +499,8 @@
 
       const progKeys = Object.keys(practiceDone || {});
       const practicedUnique = progKeys.filter(k => practiceDone[k] && practiceDone[k].attempts > 0).length;
+      const bankIdSet = new Set(cachedQuestions.map(q => q.id));
+      const bankPracticedUnique = progKeys.filter(k => bankIdSet.has(k) && practiceDone[k] && practiceDone[k].attempts > 0).length;
       const masteredUnique = progKeys.filter(k => practiceDone[k] && practiceDone[k].correct).length;
       let totalAttempts = 0;
       let correctAttempts = 0;
@@ -562,6 +581,8 @@
       return {
         summary: {
           totalQuestions: cachedQuestions.length,
+          totalAllQuestions: cachedQuestions.length + extraQuestions.length,
+          bankPracticedUnique,
           practicedUnique,
           masteredUnique,
           totalAttempts,

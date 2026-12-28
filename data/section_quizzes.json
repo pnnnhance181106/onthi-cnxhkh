@@ -1,0 +1,5221 @@
+{
+  "meta": {
+    "total_sections": 38,
+    "questions_per_section": 10,
+    "total_slots": 380,
+    "bank_refs_used": 236,
+    "supplemental_count": 144
+  },
+  "sections": {
+    "c1-1": [
+      "Q006",
+      "Q009",
+      "Q014",
+      "Q018",
+      "Q020",
+      "Q022",
+      "Q024",
+      "Q025",
+      "Q026",
+      "Q028"
+    ],
+    "c1-2": [
+      "Q002",
+      "Q003",
+      "Q008",
+      "Q011",
+      "Q015",
+      "Q019",
+      "Q023",
+      "Q029",
+      "Q032",
+      "Q034"
+    ],
+    "c1-3": [
+      "Q001",
+      "Q005",
+      "Q007",
+      "Q010",
+      "Q012",
+      "Q016",
+      "Q021",
+      "Q027",
+      "TQ001",
+      "TQ002"
+    ],
+    "c1-4": [
+      "Q004",
+      "Q013",
+      "Q017",
+      "TQ003",
+      "TQ004",
+      "TQ005",
+      "TQ006",
+      "TQ007",
+      "TQ008",
+      "TQ009"
+    ],
+    "c1-5": [
+      "TQ010",
+      "TQ011",
+      "TQ012",
+      "TQ013",
+      "TQ014",
+      "TQ015",
+      "TQ016",
+      "TQ017",
+      "TQ018",
+      "TQ019"
+    ],
+    "c2-1": [
+      "Q037",
+      "Q038",
+      "Q039",
+      "Q040",
+      "Q042",
+      "Q044",
+      "Q056",
+      "Q068",
+      "Q071",
+      "Q072"
+    ],
+    "c2-2": [
+      "Q043",
+      "Q055",
+      "Q059",
+      "Q060",
+      "Q066",
+      "Q076",
+      "Q078",
+      "Q084",
+      "Q087",
+      "Q088"
+    ],
+    "c2-3": [
+      "Q035",
+      "Q041",
+      "Q054",
+      "Q057",
+      "Q058",
+      "Q062",
+      "TQ020",
+      "TQ021",
+      "TQ022",
+      "TQ023"
+    ],
+    "c2-4": [
+      "Q045",
+      "Q046",
+      "Q047",
+      "Q048",
+      "Q049",
+      "Q052",
+      "Q053",
+      "Q063",
+      "Q067",
+      "Q070"
+    ],
+    "c2-5": [
+      "Q036",
+      "Q061",
+      "Q065",
+      "Q069",
+      "Q075",
+      "Q077",
+      "Q080",
+      "TQ024",
+      "TQ025",
+      "TQ026"
+    ],
+    "c2-6": [
+      "Q050",
+      "Q051",
+      "Q064",
+      "Q079",
+      "TQ027",
+      "TQ028",
+      "TQ029",
+      "TQ030",
+      "TQ031",
+      "TQ032"
+    ],
+    "c3-1": [
+      "Q089",
+      "Q092",
+      "Q094",
+      "Q095",
+      "Q097",
+      "Q102",
+      "Q109",
+      "Q111",
+      "Q114",
+      "Q115"
+    ],
+    "c3-2": [
+      "Q096",
+      "Q103",
+      "Q106",
+      "Q112",
+      "Q113",
+      "Q118",
+      "Q124",
+      "Q126",
+      "Q127",
+      "Q128"
+    ],
+    "c3-3": [
+      "Q091",
+      "Q093",
+      "Q105",
+      "Q116",
+      "Q125",
+      "Q129",
+      "Q130",
+      "TQ033",
+      "TQ034",
+      "TQ035"
+    ],
+    "c3-4": [
+      "Q090",
+      "Q104",
+      "Q107",
+      "Q108",
+      "Q110",
+      "Q134",
+      "Q135",
+      "Q137",
+      "Q138",
+      "Q140"
+    ],
+    "c3-5": [
+      "Q099",
+      "Q100",
+      "Q120",
+      "Q121",
+      "Q132",
+      "TQ036",
+      "TQ037",
+      "TQ038",
+      "TQ039",
+      "TQ040"
+    ],
+    "c3-6": [
+      "Q098",
+      "Q101",
+      "TQ041",
+      "TQ042",
+      "TQ043",
+      "TQ044",
+      "TQ045",
+      "TQ046",
+      "TQ047",
+      "TQ048"
+    ],
+    "c4-1": [
+      "Q142",
+      "Q144",
+      "Q146",
+      "Q150",
+      "Q151",
+      "Q153",
+      "Q155",
+      "Q159",
+      "Q170",
+      "Q172"
+    ],
+    "c4-2": [
+      "Q141",
+      "Q143",
+      "Q145",
+      "Q147",
+      "Q148",
+      "Q149",
+      "Q154",
+      "Q156",
+      "Q157",
+      "Q160"
+    ],
+    "c4-3": [
+      "Q184",
+      "Q188",
+      "TQ049",
+      "TQ050",
+      "TQ051",
+      "TQ052",
+      "TQ053",
+      "TQ054",
+      "TQ055",
+      "TQ056"
+    ],
+    "c4-4": [
+      "Q152",
+      "Q161",
+      "Q164",
+      "Q169",
+      "Q182",
+      "TQ057",
+      "TQ058",
+      "TQ059",
+      "TQ060",
+      "TQ061"
+    ],
+    "c4-5": [
+      "Q158",
+      "Q177",
+      "Q181",
+      "Q186",
+      "TQ062",
+      "TQ063",
+      "TQ064",
+      "TQ065",
+      "TQ066",
+      "TQ067"
+    ],
+    "c4-6": [
+      "Q187",
+      "TQ068",
+      "TQ069",
+      "TQ070",
+      "TQ071",
+      "TQ072",
+      "TQ073",
+      "TQ074",
+      "TQ075",
+      "TQ076"
+    ],
+    "c5-1": [
+      "Q201",
+      "Q203",
+      "Q212",
+      "Q213",
+      "Q214",
+      "Q215",
+      "Q217",
+      "Q218",
+      "TQ077",
+      "TQ078"
+    ],
+    "c5-2": [
+      "Q199",
+      "Q210",
+      "Q211",
+      "TQ079",
+      "TQ080",
+      "TQ081",
+      "TQ082",
+      "TQ083",
+      "TQ084",
+      "TQ085"
+    ],
+    "c5-3": [
+      "Q204",
+      "Q205",
+      "Q208",
+      "Q216",
+      "TQ086",
+      "TQ087",
+      "TQ088",
+      "TQ089",
+      "TQ090",
+      "TQ091"
+    ],
+    "c5-4": [
+      "Q200",
+      "Q206",
+      "TQ092",
+      "TQ093",
+      "TQ094",
+      "TQ095",
+      "TQ096",
+      "TQ097",
+      "TQ098",
+      "TQ099"
+    ],
+    "c5-5": [
+      "Q202",
+      "Q207",
+      "Q209",
+      "TQ100",
+      "TQ101",
+      "TQ102",
+      "TQ103",
+      "TQ104",
+      "TQ105",
+      "TQ106"
+    ],
+    "c6-1": [
+      "Q220",
+      "Q223",
+      "Q234",
+      "Q236",
+      "Q238",
+      "Q241",
+      "Q248",
+      "Q251",
+      "Q261",
+      "Q268"
+    ],
+    "c6-2": [
+      "Q219",
+      "Q221",
+      "Q222",
+      "Q224",
+      "Q233",
+      "Q235",
+      "Q240",
+      "Q242",
+      "Q249",
+      "Q250"
+    ],
+    "c6-3": [
+      "Q237",
+      "Q239",
+      "Q264",
+      "Q269",
+      "TQ107",
+      "TQ108",
+      "TQ109",
+      "TQ110",
+      "TQ111",
+      "TQ112"
+    ],
+    "c6-4": [
+      "Q225",
+      "Q226",
+      "Q230",
+      "Q231",
+      "Q232",
+      "Q243",
+      "Q244",
+      "Q245",
+      "Q247",
+      "Q252"
+    ],
+    "c6-5": [
+      "Q227",
+      "Q228",
+      "Q229",
+      "Q246",
+      "Q256",
+      "Q263",
+      "Q265",
+      "TQ113",
+      "TQ114",
+      "TQ115"
+    ],
+    "c6-6": [
+      "TQ116",
+      "TQ117",
+      "TQ118",
+      "TQ119",
+      "TQ120",
+      "TQ121",
+      "TQ122",
+      "TQ123",
+      "TQ124",
+      "TQ125"
+    ],
+    "c7-1": [
+      "Q274",
+      "Q277",
+      "Q279",
+      "Q281",
+      "Q282",
+      "Q283",
+      "Q284",
+      "Q286",
+      "Q288",
+      "Q291"
+    ],
+    "c7-2": [
+      "Q275",
+      "Q276",
+      "Q287",
+      "Q292",
+      "Q296",
+      "Q298",
+      "TQ126",
+      "TQ127",
+      "TQ128",
+      "TQ129"
+    ],
+    "c7-3": [
+      "Q280",
+      "Q289",
+      "Q290",
+      "TQ130",
+      "TQ131",
+      "TQ132",
+      "TQ133",
+      "TQ134",
+      "TQ135",
+      "TQ136"
+    ],
+    "c7-4": [
+      "Q278",
+      "Q285",
+      "TQ137",
+      "TQ138",
+      "TQ139",
+      "TQ140",
+      "TQ141",
+      "TQ142",
+      "TQ143",
+      "TQ144"
+    ]
+  },
+  "extra_questions": [
+    {
+      "id": "TQ001",
+      "chapter": 1,
+      "section_id": "c1-3",
+      "section_code": "III.1-2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Đối tượng, phương pháp và ý nghĩa nghiên cứu».",
+      "options": [
+        {
+          "text": "Tổng kết thực tiễn — Cung cấp căn cứ chính trị – xã hội cho hoạt động xây dựng và bảo vệ Tổ quốc theo định hướng xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa lý luận đối với nhận thức — Rút ra nhận thức, kết luận và kinh nghiệm từ quá trình hoạt động thực tế",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phạm vi khảo sát sứ mệnh lịch sử — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Ý nghĩa định hướng hoạt động — Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phạm vi khảo sát sứ mệnh lịch sử — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (III.1-2) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ002",
+      "chapter": 1,
+      "section_id": "c1-3",
+      "section_code": "III.1-2",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Đối tượng, phương pháp và ý nghĩa nghiên cứu».",
+      "options": [
+        {
+          "text": "Khách thể nghiên cứu — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phạm vi khảo sát sứ mệnh lịch sử — Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa lý luận đối với nhận thức — Lĩnh vực chính trị – xã hội của quá trình hình thành và phát triển xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đối tượng nghiên cứu — Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Đối tượng nghiên cứu — Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (III.1-2) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ003",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Các luận điểm về đảng kiểu mới và khả năng thắng lợi trước ở một số nước thuộc chặng nào trong hoạt động của Lênin?",
+      "options": [
+        {
+          "text": "Lênin trước Cách mạng Tháng Mười",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nội chiến ở Pháp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tác phẩm Nhà nước và cách mạng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chính sách kinh tế mới (NEP)",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Lênin trước Cách mạng Tháng Mười — Phát triển lý luận về đảng cách mạng kiểu mới, cách mạng dân chủ tư sản kiểu mới và khả năng cách mạng thắng lợi trước ở một số nước.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ004",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Sự kiện nào đánh dấu bước chuyển từ lý luận sang hiện thực?",
+      "options": [
+        {
+          "text": "Tác phẩm Nhà nước và cách mạng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cách mạng Tháng Mười Nga",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Lênin trước Cách mạng Tháng Mười",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tập I bộ Tư bản",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cách mạng Tháng Mười Nga — Thắng lợi năm 1917 mở đường để chủ nghĩa xã hội từ lý luận trở thành hiện thực.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ005",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Mô tả sau tương ứng với mục nào?\nPhát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng.",
+      "options": [
+        {
+          "text": "Lênin trước Cách mạng Tháng Mười",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tác phẩm Nhà nước và cách mạng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mác và Ăngghen giai đoạn 1848–1871",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Cách mạng Tháng Mười Nga",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Mác và Ăngghen giai đoạn 1848–1871 — Phát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ006",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Chọn mô tả phù hợp với mục «Mác và Ăngghen giai đoạn 1848–1871».",
+      "options": [
+        {
+          "text": "Phát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tác phẩm năm 1917 hệ thống hóa những vấn đề về nhà nước và cách mạng vô sản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Thắng lợi năm 1917 mở đường để chủ nghĩa xã hội từ lý luận trở thành hiện thực",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển lý luận về đảng cách mạng kiểu mới, cách mạng dân chủ tư sản kiểu mới và khả năng cách mạng thắng lợi trước ở một số nước",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Mác và Ăngghen giai đoạn 1848–1871 — Phát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ007",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Các giai đoạn phát triển cơ bản».",
+      "options": [
+        {
+          "text": "Vận dụng sau khi Lênin qua đời — Kinh nghiệm năm 1871 đặt ra yêu cầu xây dựng chính quyền của người lao động và xử lý bộ máy quan liêu, quân sự cũ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Lênin trước Cách mạng Tháng Mười — Phát triển lý luận về đảng cách mạng kiểu mới, cách mạng dân chủ tư sản kiểu mới và khả năng cách mạng thắng lợi trước ở một số nước",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Lênin sau Cách mạng Tháng Mười — Các đảng cộng sản tiếp tục vận dụng lý luận trong điều kiện cụ thể, trong đó có công cuộc đổi mới ở Việt Nam từ năm 1986",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tổng kết Công xã Paris — Phát triển lý luận về nhà nước kiểu mới, dân chủ, thời kỳ quá độ và vấn đề dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Lênin trước Cách mạng Tháng Mười — Phát triển lý luận về đảng cách mạng kiểu mới, cách mạng dân chủ tư sản kiểu mới và khả năng cách mạng thắng lợi trước ở một số nước.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ008",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Các giai đoạn phát triển cơ bản».",
+      "options": [
+        {
+          "text": "Vận dụng sau khi Lênin qua đời — Xuất bản năm 1867, làm rõ quy luật vận động kinh tế của phương thức sản xuất tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mác và Ăngghen giai đoạn 1848–1871 — Phát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tác phẩm Nhà nước và cách mạng — Các đảng cộng sản tiếp tục vận dụng lý luận trong điều kiện cụ thể, trong đó có công cuộc đổi mới ở Việt Nam từ năm 1986",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tập I bộ Tư bản — Tác phẩm năm 1917 hệ thống hóa những vấn đề về nhà nước và cách mạng vô sản",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Mác và Ăngghen giai đoạn 1848–1871 — Phát triển lý luận về cách mạng vô sản, chuyên chính vô sản và liên minh công nhân – nông dân qua thực tiễn phong trào cách mạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ009",
+      "chapter": 1,
+      "section_id": "c1-4",
+      "section_code": "II.1-2",
+      "question": "Bài học nào gắn với việc đánh giá lại cách xử lý bộ máy nhà nước cũ sau sự kiện năm 1871?",
+      "options": [
+        {
+          "text": "Mác và Ăngghen giai đoạn 1848–1871",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vận dụng sau khi Lênin qua đời",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phê phán Cương lĩnh Gôta",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tổng kết Công xã Paris",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Tổng kết Công xã Paris — Kinh nghiệm năm 1871 đặt ra yêu cầu xây dựng chính quyền của người lao động và xử lý bộ máy quan liêu, quân sự cũ.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.1-2) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ010",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Một nghiên cứu về các điều kiện và hình thức để công nhân thực hiện vai trò lịch sử thuộc phạm vi khảo sát nào?",
+      "options": [
+        {
+          "text": "Phạm vi khảo sát sứ mệnh lịch sử",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Thống kê và so sánh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương pháp luận chung",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa thực tiễn đối với bản lĩnh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phạm vi khảo sát sứ mệnh lịch sử — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ011",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Những nghiên cứu về quản lý xã hội mới, nhà nước kiểu mới và dân chủ thuộc thời kỳ nào của Lênin?",
+      "options": [
+        {
+          "text": "Mác và Ăngghen giai đoạn 1848–1871",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Lênin sau Cách mạng Tháng Mười",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Vận dụng sau khi Lênin qua đời",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Lênin trước Cách mạng Tháng Mười",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Lênin sau Cách mạng Tháng Mười — Phát triển lý luận về nhà nước kiểu mới, dân chủ, thời kỳ quá độ và vấn đề dân tộc.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 19–36 · Slide 47–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ012",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Hiểu quy luật của sự chuyển biến xã hội là ý nghĩa chủ yếu xét trên mặt nào?",
+      "options": [
+        {
+          "text": "Ý nghĩa đối với công tác xây dựng Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa lý luận đối với nhận thức",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Kết hợp lịch sử – lôgíc",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Khách thể nghiên cứu",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Ý nghĩa lý luận đối với nhận thức — Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ013",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Chọn mô tả phù hợp với mục «Đối tượng nghiên cứu».",
+      "options": [
+        {
+          "text": "Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Góp phần xây dựng, chỉnh đốn Đảng và nhận diện các biểu hiện cơ hội, dao động, thoái hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Theo dõi quá trình hình thành, phát triển của sự kiện, đồng thời khái quát mối liên hệ và quy luật của nó",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cung cấp căn cứ chính trị – xã hội cho hoạt động xây dựng và bảo vệ Tổ quốc theo định hướng xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đối tượng nghiên cứu — Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ014",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nCác quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "options": [
+        {
+          "text": "Ý nghĩa đối với công tác xây dựng Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa định hướng hoạt động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Kết hợp lịch sử – lôgíc",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đối tượng nghiên cứu",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Đối tượng nghiên cứu — Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ015",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Nếu đề hỏi môn học tìm ra cái gì trong quá trình hình thành xã hội mới, nên chọn mô tả nào?",
+      "options": [
+        {
+          "text": "Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Lĩnh vực chính trị – xã hội của quá trình hình thành và phát triển xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đối chiếu dữ liệu, hiện tượng hoặc trường hợp để làm rõ điểm chung và đặc thù",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Góp phần xây dựng, chỉnh đốn Đảng và nhận diện các biểu hiện cơ hội, dao động, thoái hóa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đối tượng nghiên cứu — Các quy luật và tính quy luật chính trị – xã hội của quá trình phát sinh, hình thành, phát triển hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ016",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Chọn mô tả phù hợp với mục «Phạm vi khảo sát sứ mệnh lịch sử».",
+      "options": [
+        {
+          "text": "Rút ra nhận thức, kết luận và kinh nghiệm từ quá trình hoạt động thực tế",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Góp phần xây dựng, chỉnh đốn Đảng và nhận diện các biểu hiện cơ hội, dao động, thoái hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Củng cố niềm tin và sự kiên định trong sự nghiệp xây dựng và bảo vệ Tổ quốc",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phạm vi khảo sát sứ mệnh lịch sử — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ017",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nCác điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội.",
+      "options": [
+        {
+          "text": "Ý nghĩa thực tiễn đối với bản lĩnh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phạm vi khảo sát sứ mệnh lịch sử",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tổng kết thực tiễn",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa đối với công tác xây dựng Đảng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phạm vi khảo sát sứ mệnh lịch sử — Các điều kiện, nguyên tắc, con đường và hình thức đấu tranh để giai cấp công nhân cùng nhân dân lao động thực hiện sự chuyển biến xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ018",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Chọn mô tả phù hợp với mục «Ý nghĩa lý luận đối với nhận thức».",
+      "options": [
+        {
+          "text": "Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đối chiếu dữ liệu, hiện tượng hoặc trường hợp để làm rõ điểm chung và đặc thù",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Thu thập và phân tích các biểu hiện, quan hệ và vấn đề chính trị – xã hội cụ thể",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Góp phần xây dựng, chỉnh đốn Đảng và nhận diện các biểu hiện cơ hội, dao động, thoái hóa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Ý nghĩa lý luận đối với nhận thức — Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ019",
+      "chapter": 1,
+      "section_id": "c1-5",
+      "section_code": "II.3 & III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nTrang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "options": [
+        {
+          "text": "Thống kê và so sánh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa đối với công tác xây dựng Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Khảo sát và phân tích chính trị – xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa lý luận đối với nhận thức",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Ý nghĩa lý luận đối với nhận thức — Trang bị tri thức và phương pháp luận khoa học về quá trình chuyển biến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa.",
+      "source_ref": "Giáo trình K-2021 · Chương 1 (II.3 & III.3) · PDF trang 36–47 · Slide 55–59",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ020",
+      "chapter": 2,
+      "section_id": "c2-3",
+      "section_code": "II.1-2",
+      "question": "Nhân tố nào giữ vai trò lãnh đạo và được xem là nhân tố chủ quan quan trọng nhất?",
+      "options": [
+        {
+          "text": "Nhiệm vụ tại các nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong thực hiện sứ mệnh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của Đảng Cộng sản",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của Đảng Cộng sản — Nhân tố chủ quan quan trọng nhất, giữ vai trò tổ chức và lãnh đạo thực hiện sứ mệnh lịch sử.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (II.1-2) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ021",
+      "chapter": 2,
+      "section_id": "c2-3",
+      "section_code": "II.1-2",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Giai cấp công nhân và nội dung sứ mệnh lịch sử».",
+      "options": [
+        {
+          "text": "Phạm vi của sứ mệnh lịch sử — Xét địa vị làm thuê, phải bán sức lao động do về cơ bản thiếu tư liệu sản xuất chủ yếu",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguồn gốc giai cấp công nhân hiện đại — Bao gồm xác lập quyền lực chính trị, cải tạo xã hội cũ và tổ chức xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương diện kinh tế – xã hội của giai cấp công nhân — Xét phương thức lao động gắn với vận hành công cụ sản xuất có tính công nghiệp và xã hội hóa cao",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương diện chính trị – xã hội trong chủ nghĩa tư bản — Ra đời và phát triển cùng nền đại công nghiệp",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương diện kinh tế – xã hội của giai cấp công nhân — Xét phương thức lao động gắn với vận hành công cụ sản xuất có tính công nghiệp và xã hội hóa cao.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (II.1-2) · PDF trang 48–62 · Slide 3–26",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ022",
+      "chapter": 2,
+      "section_id": "c2-3",
+      "section_code": "II.1-2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Điều kiện thực hiện sứ mệnh và công nhân hiện nay».",
+      "options": [
+        {
+          "text": "Điểm ổn định về sản xuất của công nhân hiện nay — Đấu tranh vì dân sinh, dân chủ, chống bất công và hướng đến quyền lực của công nhân và nhân dân lao động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa — Giai cấp công nhân liên minh với nông dân và các tầng lớp lao động khác dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong thực hiện sứ mệnh — Vẫn là chủ thể chủ yếu của quá trình sản xuất công nghiệp hiện đại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xu hướng trí tuệ hóa — Tri thức, kỹ năng và hàm lượng lao động trí tuệ tăng theo sự phát triển của khoa học và công nghệ",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Xu hướng trí tuệ hóa — Tri thức, kỹ năng và hàm lượng lao động trí tuệ tăng theo sự phát triển của khoa học và công nghệ.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (II.1-2) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ023",
+      "chapter": 2,
+      "section_id": "c2-3",
+      "section_code": "II.1-2",
+      "question": "Việc công nhân vẫn vận hành nền sản xuất hiện đại minh họa một sự ổn định nào so với thế kỷ XIX?",
+      "options": [
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Điểm ổn định về sản xuất của công nhân hiện nay",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Điểm ổn định dưới chủ nghĩa tư bản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong thực hiện sứ mệnh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Điểm ổn định về sản xuất của công nhân hiện nay — Vẫn là chủ thể chủ yếu của quá trình sản xuất công nghiệp hiện đại.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (II.1-2) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ024",
+      "chapter": 2,
+      "section_id": "c2-5",
+      "section_code": "III.2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Sứ mệnh lịch sử của giai cấp công nhân Việt Nam».",
+      "options": [
+        {
+          "text": "Sự ra đời của Đảng Cộng sản Việt Nam — Kết hợp phát triển đội ngũ công nhân với chiến lược phát triển kinh tế – xã hội và bảo đảm quyền lợi chính đáng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giải pháp về liên minh — Kết hợp chủ nghĩa Mác – Lênin, phong trào công nhân và phong trào yêu nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – tư tưởng ở Việt Nam hiện nay — Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc và bảo vệ nền tảng tư tưởng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giải pháp gắn với chiến lược quốc gia — Gắn xây dựng công nhân lớn mạnh với phát huy liên minh công nhân, nông dân và trí thức",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung văn hóa – tư tưởng ở Việt Nam hiện nay — Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc và bảo vệ nền tảng tư tưởng.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.2) · PDF trang 69–82 · Slide 43–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ025",
+      "chapter": 2,
+      "section_id": "c2-5",
+      "section_code": "III.2",
+      "question": "Khi nói đến lực lượng đi đầu trong công nghiệp hóa, hiện đại hóa, tài liệu xác định vai trò nào?",
+      "options": [
+        {
+          "text": "Biến đổi về cơ cấu công nhân Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của công nhân trong phát triển đất nước",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giải pháp về liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giải pháp gắn với chiến lược quốc gia",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của công nhân trong phát triển đất nước — Đi đầu trong sự nghiệp công nghiệp hóa, hiện đại hóa.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.2) · PDF trang 69–82 · Slide 43–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ026",
+      "chapter": 2,
+      "section_id": "c2-5",
+      "section_code": "III.2",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Sứ mệnh lịch sử của giai cấp công nhân Việt Nam».",
+      "options": [
+        {
+          "text": "Nội dung chính trị – xã hội ở Việt Nam hiện nay — Giữ vững bản chất giai cấp công nhân của Đảng, xây dựng và chỉnh đốn Đảng, phát huy tính tiên phong",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giải pháp về liên minh — Gắn với khai thác thuộc địa và trực tiếp đối kháng với thực dân Pháp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bối cảnh ra đời ở Việt Nam — Kết hợp phát triển đội ngũ công nhân với chiến lược phát triển kinh tế – xã hội và bảo đảm quyền lợi chính đáng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giải pháp gắn với chiến lược quốc gia — Gắn xây dựng công nhân lớn mạnh với phát huy liên minh công nhân, nông dân và trí thức",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung chính trị – xã hội ở Việt Nam hiện nay — Giữ vững bản chất giai cấp công nhân của Đảng, xây dựng và chỉnh đốn Đảng, phát huy tính tiên phong.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.2) · PDF trang 69–82 · Slide 43–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ027",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Điều kiện thực hiện sứ mệnh và công nhân hiện nay».",
+      "options": [
+        {
+          "text": "Liên minh trong thực hiện sứ mệnh — Vẫn là chủ thể chủ yếu của quá trình sản xuất công nghiệp hiện đại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Điểm ổn định về sản xuất của công nhân hiện nay — Điều kiện chủ quan thể hiện ở phát triển số lượng, chất lượng và trình độ giác ngộ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Điều kiện khách quan về chính trị – xã hội — Địa vị xã hội, lợi ích đối kháng với tư sản và phẩm chất hình thành trong lao động công nghiệp",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Sự trưởng thành của giai cấp công nhân — Giai cấp công nhân liên minh với nông dân và các tầng lớp lao động khác dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Điều kiện khách quan về chính trị – xã hội — Địa vị xã hội, lợi ích đối kháng với tư sản và phẩm chất hình thành trong lao động công nghiệp.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ028",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Việc giữ vững bản chất giai cấp công nhân của Đảng thuộc nội dung nào?",
+      "options": [
+        {
+          "text": "Nội dung chính trị – xã hội ở Việt Nam hiện nay",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Vai trò của công nhân trong phát triển đất nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giải pháp về liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – tư tưởng ở Việt Nam hiện nay",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung chính trị – xã hội ở Việt Nam hiện nay — Giữ vững bản chất giai cấp công nhân của Đảng, xây dựng và chỉnh đốn Đảng, phát huy tính tiên phong.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 69–82 · Slide 43–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ029",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Điều kiện thực hiện sứ mệnh và công nhân hiện nay».",
+      "options": [
+        {
+          "text": "Nhiệm vụ tại các nước xã hội chủ nghĩa — Đấu tranh vì dân sinh, dân chủ, chống bất công và hướng đến quyền lực của công nhân và nhân dân lao động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xu hướng trung lưu hóa — Tham gia lãnh đạo đổi mới, công nghiệp hóa, hiện đại hóa và giải quyết nhiệm vụ thời kỳ quá độ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của Đảng Cộng sản — Nhân tố chủ quan quan trọng nhất, giữ vai trò tổ chức và lãnh đạo thực hiện sứ mệnh lịch sử",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa — Một bộ phận công nhân cải thiện mức sống hoặc có cổ phần nhưng địa vị phụ thuộc vào quan hệ sản xuất thực tế",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của Đảng Cộng sản — Nhân tố chủ quan quan trọng nhất, giữ vai trò tổ chức và lãnh đạo thực hiện sứ mệnh lịch sử.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ030",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Nâng trình độ nghề và giác ngộ chính trị của công nhân tác động trực tiếp đến điều kiện nào?",
+      "options": [
+        {
+          "text": "Xu hướng trung lưu hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Điều kiện khách quan về chính trị – xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Sự trưởng thành của giai cấp công nhân",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Sự trưởng thành của giai cấp công nhân — Điều kiện chủ quan thể hiện ở phát triển số lượng, chất lượng và trình độ giác ngộ.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ031",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Giai cấp công nhân và nội dung sứ mệnh lịch sử».",
+      "options": [
+        {
+          "text": "Nội dung chính trị – xã hội của sứ mệnh — Dưới sự lãnh đạo của Đảng Cộng sản, tổ chức cùng nhân dân lao động giành và xây dựng chính quyền mới",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Lao động mang tính công nghiệp — Đại diện cho lực lượng sản xuất tiên tiến và phương thức sản xuất hiện đại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò trong lực lượng sản xuất — Bao gồm xác lập quyền lực chính trị, cải tạo xã hội cũ và tổ chức xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phạm vi của sứ mệnh lịch sử — Quá trình lao động có tổ chức, gắn với máy móc và phối hợp giữa nhiều người",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung chính trị – xã hội của sứ mệnh — Dưới sự lãnh đạo của Đảng Cộng sản, tổ chức cùng nhân dân lao động giành và xây dựng chính quyền mới.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 48–62 · Slide 3–26",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ032",
+      "chapter": 2,
+      "section_id": "c2-6",
+      "section_code": "III.3",
+      "question": "Điều kiện nào mở rộng lực lượng thực hiện sứ mệnh ra ngoài bản thân giai cấp công nhân?",
+      "options": [
+        {
+          "text": "Điểm ổn định dưới chủ nghĩa tư bản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhiệm vụ tại các nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong thực hiện sứ mệnh",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhiệm vụ tại các nước tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Liên minh trong thực hiện sứ mệnh — Giai cấp công nhân liên minh với nông dân và các tầng lớp lao động khác dưới sự lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 2 (III.3) · PDF trang 54–69 · Slide 27–42",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ033",
+      "chapter": 3,
+      "section_id": "c3-3",
+      "section_code": "II.1",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Tính tất yếu và đặc điểm của thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Đặc điểm kinh tế thời kỳ quá độ — Con đường được lý luận đặt ra cho các nước đã trải qua chủ nghĩa tư bản phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Lý do quá độ về kế thừa — Xã hội mới phải tổ chức, cải biến và sử dụng những thành tựu do xã hội cũ để lại",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quá độ trực tiếp — Còn nhiều giai cấp, tầng lớp và khác biệt giữa thành thị với nông thôn, giữa lao động trí óc với lao động chân tay",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm xã hội thời kỳ quá độ — Nhiều hình thức sở hữu, thành phần kinh tế và hình thức phân phối cùng tồn tại",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Lý do quá độ về kế thừa — Xã hội mới phải tổ chức, cải biến và sử dụng những thành tựu do xã hội cũ để lại.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (II.1) · PDF trang 101–106 · Slide 24–35",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ034",
+      "chapter": 3,
+      "section_id": "c3-3",
+      "section_code": "II.1",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Tính tất yếu và đặc điểm của thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Đặc điểm kinh tế thời kỳ quá độ — Con đường được lý luận đặt ra cho các nước đã trải qua chủ nghĩa tư bản phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Lý do quá độ về chế độ xã hội — Nhiều hình thức sở hữu, thành phần kinh tế và hình thức phân phối cùng tồn tại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quá độ trực tiếp — Xã hội tư bản và xã hội xã hội chủ nghĩa khác nhau về nền tảng sở hữu, quyền lực và mục tiêu phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất của thời kỳ quá độ — Thời kỳ cải biến cách mạng sâu sắc từ xã hội cũ sang xã hội mới trên nhiều lĩnh vực",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Bản chất của thời kỳ quá độ — Thời kỳ cải biến cách mạng sâu sắc từ xã hội cũ sang xã hội mới trên nhiều lĩnh vực.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (II.1) · PDF trang 101–106 · Slide 24–35",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ035",
+      "chapter": 3,
+      "section_id": "c3-3",
+      "section_code": "II.1",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Tính tất yếu và đặc điểm của thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Lý do quá độ về kế thừa — Còn nhiều giai cấp, tầng lớp và khác biệt giữa thành thị với nông thôn, giữa lao động trí óc với lao động chân tay",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm kinh tế thời kỳ quá độ — Nhiều hình thức sở hữu, thành phần kinh tế và hình thức phân phối cùng tồn tại",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đặc điểm xã hội thời kỳ quá độ — Thời kỳ cải biến cách mạng sâu sắc từ xã hội cũ sang xã hội mới trên nhiều lĩnh vực",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất của thời kỳ quá độ — Xã hội mới phải tổ chức, cải biến và sử dụng những thành tựu do xã hội cũ để lại",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc điểm kinh tế thời kỳ quá độ — Nhiều hình thức sở hữu, thành phần kinh tế và hình thức phân phối cùng tồn tại.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (II.1) · PDF trang 101–106 · Slide 24–35",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ036",
+      "chapter": 3,
+      "section_id": "c3-5",
+      "section_code": "III.1 & III.2a",
+      "question": "Một đặc trưng đồng thời đề cập nền văn hóa và điều kiện phát triển cá nhân. Chọn mô tả tương ứng.",
+      "options": [
+        {
+          "text": "Đi lên từ xã hội thuộc địa, nửa phong kiến, lực lượng sản xuất thấp và chịu hậu quả nặng nề của chiến tranh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Thực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc trưng về văn hóa và con người — Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.1 & III.2a) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ037",
+      "chapter": 3,
+      "section_id": "c3-5",
+      "section_code": "III.1 & III.2a",
+      "question": "Nhận định nào kết hợp đúng ai làm chủ với cơ sở của nền kinh tế phát triển cao?",
+      "options": [
+        {
+          "text": "Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Do nhân dân làm chủ, có kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và quan hệ sản xuất tiến bộ, phù hợp",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân, do Đảng Cộng sản lãnh đạo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc trưng về chủ thể và nền kinh tế — Do nhân dân làm chủ, có kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và quan hệ sản xuất tiến bộ, phù hợp.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.1 & III.2a) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ038",
+      "chapter": 3,
+      "section_id": "c3-5",
+      "section_code": "III.1 & III.2a",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Quá độ lên chủ nghĩa xã hội ở Việt Nam».",
+      "options": [
+        {
+          "text": "Đặc trưng về văn hóa và con người — Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nội dung kế thừa trong quá độ — Xây dựng Nhà nước pháp quyền xã hội chủ nghĩa và xây dựng Đảng trong sạch, vững mạnh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về hệ thống chính trị — Các dân tộc trong nước bình đẳng, đoàn kết, tôn trọng và giúp nhau phát triển, đồng thời có quan hệ hữu nghị, hợp tác với các nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc trưng về các dân tộc và quan hệ đối ngoại — Tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, nhất là khoa học và công nghệ, để phát triển lực lượng sản xuất",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc trưng về văn hóa và con người — Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.1 & III.2a) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ039",
+      "chapter": 3,
+      "section_id": "c3-5",
+      "section_code": "III.1 & III.2a",
+      "question": "Chọn mô tả phù hợp với mục «Đặc trưng về văn hóa và con người».",
+      "options": [
+        {
+          "text": "Thực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đi lên từ xã hội thuộc địa, nửa phong kiến, lực lượng sản xuất thấp và chịu hậu quả nặng nề của chiến tranh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc trưng về văn hóa và con người — Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người ấm no, tự do, hạnh phúc và có điều kiện phát triển toàn diện.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.1 & III.2a) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ040",
+      "chapter": 3,
+      "section_id": "c3-5",
+      "section_code": "III.1 & III.2a",
+      "question": "Cách mô tả nào kết hợp đúng quan hệ giữa các dân tộc trong nước và quan hệ với các nước?",
+      "options": [
+        {
+          "text": "Tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, nhất là khoa học và công nghệ, để phát triển lực lượng sản xuất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Các dân tộc trong nước bình đẳng, đoàn kết, tôn trọng và giúp nhau phát triển, đồng thời có quan hệ hữu nghị, hợp tác với các nước",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Đặc trưng về các dân tộc và quan hệ đối ngoại — Các dân tộc trong nước bình đẳng, đoàn kết, tôn trọng và giúp nhau phát triển, đồng thời có quan hệ hữu nghị, hợp tác với các nước.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.1 & III.2a) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ041",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Nâng đời sống, thực hiện công bằng và bảo đảm an ninh thuộc nhóm phương hướng nào?",
+      "options": [
+        {
+          "text": "Đặc trưng về các dân tộc và quan hệ đối ngoại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về văn hóa và quốc phòng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng về kinh tế và công nghiệp hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về hệ thống chính trị",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về văn hóa và quốc phòng — Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ042",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường thuộc nhóm phương hướng nào?",
+      "options": [
+        {
+          "text": "Phương hướng về hệ thống chính trị",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về văn hóa và quốc phòng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung kế thừa trong quá độ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về kinh tế và công nghiệp hóa",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng về kinh tế và công nghiệp hóa — Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ043",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng về văn hóa và quốc phòng».",
+      "options": [
+        {
+          "text": "Tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, nhất là khoa học và công nghệ, để phát triển lực lượng sản xuất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Thực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng về văn hóa và quốc phòng — Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ044",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Quá độ lên chủ nghĩa xã hội ở Việt Nam».",
+      "options": [
+        {
+          "text": "Phương hướng về văn hóa và quốc phòng — Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nội dung kế thừa trong quá độ — Xây dựng Nhà nước pháp quyền xã hội chủ nghĩa và xây dựng Đảng trong sạch, vững mạnh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về hệ thống chính trị — Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân, do Đảng Cộng sản lãnh đạo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc trưng về nhà nước Việt Nam — Tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, nhất là khoa học và công nghệ, để phát triển lực lượng sản xuất",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về văn hóa và quốc phòng — Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ045",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Mô tả sau tương ứng với mục nào?\nXây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự.",
+      "options": [
+        {
+          "text": "Phương hướng về kinh tế và công nghiệp hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung kế thừa trong quá độ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về đối ngoại và đại đoàn kết",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về văn hóa và quốc phòng",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng về văn hóa và quốc phòng — Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ046",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng về kinh tế và công nghiệp hóa».",
+      "options": [
+        {
+          "text": "Xây dựng văn hóa và con người, nâng cao đời sống, thực hiện tiến bộ và công bằng, bảo đảm quốc phòng, an ninh và trật tự",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Thực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về kinh tế và công nghiệp hóa — Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ047",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Mô tả sau tương ứng với mục nào?\nPhát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường.",
+      "options": [
+        {
+          "text": "Phương hướng về kinh tế và công nghiệp hóa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Mục tiêu tổng quát trong tám đặc trưng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về văn hóa và quốc phòng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về đối ngoại và đại đoàn kết",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về kinh tế và công nghiệp hóa — Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và bảo vệ môi trường.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ048",
+      "chapter": 3,
+      "section_id": "c3-6",
+      "section_code": "III.2b",
+      "question": "Mô tả sau tương ứng với mục nào?\nThực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân.",
+      "options": [
+        {
+          "text": "Phương hướng về đối ngoại và đại đoàn kết",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng về kinh tế và công nghiệp hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung kế thừa trong quá độ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc trưng về chủ thể và nền kinh tế",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về đối ngoại và đại đoàn kết — Thực hiện đối ngoại độc lập, tự chủ, hữu nghị, hợp tác và hội nhập, đồng thời xây dựng dân chủ và khối đại đoàn kết toàn dân.",
+      "source_ref": "Giáo trình K-2021 · Chương 3 (III.2b) · PDF trang 106–121 · Slide 36–54",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ049",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Nhà nước xã hội chủ nghĩa và quan hệ với dân chủ».",
+      "options": [
+        {
+          "text": "Chiều tác động từ nhà nước đến dân chủ — Quản lý và xây dựng xã hội mới, phát triển kinh tế, văn hóa và chăm lo đời sống nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chức năng tổ chức, xây dựng — Dựa trên nền tảng lý luận Mác – Lênin cùng giá trị văn hóa tiến bộ, tạo điều kiện tiếp cận nguồn lực và cơ hội phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất văn hóa – xã hội của nhà nước xã hội chủ nghĩa — Nhà nước thể chế hóa quyền làm chủ bằng pháp luật và tạo điều kiện để người dân thực hiện quyền đó",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phân loại theo lĩnh vực tác động — Xem xét các chức năng theo mặt chính trị, kinh tế, văn hóa và xã hội",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phân loại theo lĩnh vực tác động — Xem xét các chức năng theo mặt chính trị, kinh tế, văn hóa và xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ050",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Nhà nước xã hội chủ nghĩa và quan hệ với dân chủ».",
+      "options": [
+        {
+          "text": "Chức năng tổ chức, xây dựng — Quản lý và xây dựng xã hội mới, phát triển kinh tế, văn hóa và chăm lo đời sống nhân dân",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Chức năng đối nội — Ngăn chặn sự chống đối của lực lượng bóc lột và bảo vệ trật tự của chế độ mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chức năng trấn áp — Giữ vai trò chủ yếu và có ý nghĩa quyết định đối với xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vị trí của chức năng tổ chức, xây dựng — Tổ chức, quản lý các công việc trong nước và bảo đảm trật tự xã hội",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Chức năng tổ chức, xây dựng — Quản lý và xây dựng xã hội mới, phát triển kinh tế, văn hóa và chăm lo đời sống nhân dân.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ051",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Nhà nước xã hội chủ nghĩa và quan hệ với dân chủ».",
+      "options": [
+        {
+          "text": "Chức năng đối nội — Ngăn chặn sự chống đối của lực lượng bóc lột và bảo vệ trật tự của chế độ mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất kinh tế của nhà nước xã hội chủ nghĩa — Được quy định bởi sở hữu xã hội về tư liệu sản xuất chủ yếu và hướng tới lợi ích của đại đa số người lao động",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Chiều tác động từ dân chủ đến nhà nước — Tổ chức, quản lý các công việc trong nước và bảo đảm trật tự xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chức năng trấn áp — Dân chủ là cơ sở xây dựng và hoạt động của nhà nước, nhân dân tham gia và kiểm soát quyền lực",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Bản chất kinh tế của nhà nước xã hội chủ nghĩa — Được quy định bởi sở hữu xã hội về tư liệu sản xuất chủ yếu và hướng tới lợi ích của đại đa số người lao động.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ052",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Tổ chức giáo dục, phát triển kinh tế và nâng cao đời sống người dân thuộc chức năng nào?",
+      "options": [
+        {
+          "text": "Chức năng trấn áp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chức năng tổ chức, xây dựng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Chức năng đối ngoại",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vị trí của chức năng tổ chức, xây dựng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Chức năng tổ chức, xây dựng — Quản lý và xây dựng xã hội mới, phát triển kinh tế, văn hóa và chăm lo đời sống nhân dân.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ053",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Mô tả nào trả lời nhà nước mang bản chất giai cấp nào và đại diện cho ai?",
+      "options": [
+        {
+          "text": "Ngăn chặn sự chống đối của lực lượng bóc lột và bảo vệ trật tự của chế độ mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mang bản chất giai cấp công nhân và đại biểu cho ý chí, lợi ích chung của nhân dân lao động",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quản lý và xây dựng xã hội mới, phát triển kinh tế, văn hóa và chăm lo đời sống nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giữ vai trò chủ yếu và có ý nghĩa quyết định đối với xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Bản chất chính trị của nhà nước xã hội chủ nghĩa — Mang bản chất giai cấp công nhân và đại biểu cho ý chí, lợi ích chung của nhân dân lao động.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ054",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Mặt bản chất nào gắn với chế độ sở hữu tư liệu sản xuất và định hướng lợi ích của người lao động?",
+      "options": [
+        {
+          "text": "Bản chất văn hóa – xã hội của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vị trí của chức năng tổ chức, xây dựng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất kinh tế của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Chức năng đối ngoại",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Bản chất kinh tế của nhà nước xã hội chủ nghĩa — Được quy định bởi sở hữu xã hội về tư liệu sản xuất chủ yếu và hướng tới lợi ích của đại đa số người lao động.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ055",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Nếu xếp chức năng theo kinh tế, chính trị, văn hóa và xã hội thì đang phân loại theo tiêu chí gì?",
+      "options": [
+        {
+          "text": "Phân loại theo lĩnh vực tác động",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Sự ra đời của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vị trí của chức năng tổ chức, xây dựng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chức năng đối ngoại",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phân loại theo lĩnh vực tác động — Xem xét các chức năng theo mặt chính trị, kinh tế, văn hóa và xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ056",
+      "chapter": 4,
+      "section_id": "c4-3",
+      "section_code": "II.1-2",
+      "question": "Việc tạo cơ hội phát triển trên cơ sở lý luận và giá trị văn hóa tiến bộ thuộc mặt nào?",
+      "options": [
+        {
+          "text": "Bản chất văn hóa – xã hội của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Chức năng đối nội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất chính trị của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chiều tác động từ nhà nước đến dân chủ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Bản chất văn hóa – xã hội của nhà nước xã hội chủ nghĩa — Dựa trên nền tảng lý luận Mác – Lênin cùng giá trị văn hóa tiến bộ, tạo điều kiện tiếp cận nguồn lực và cơ hội phát triển.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (II.1-2) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ057",
+      "chapter": 4,
+      "section_id": "c4-4",
+      "section_code": "III.1",
+      "question": "Sự ra đời của nước Việt Nam Dân chủ Cộng hòa gắn với mốc mở đầu nào?",
+      "options": [
+        {
+          "text": "Nền tảng tổ chức và hoạt động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chủ thể của Nhà nước pháp quyền Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân chủ đại diện",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam — Cách mạng Tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.1) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ058",
+      "chapter": 4,
+      "section_id": "c4-4",
+      "section_code": "III.1",
+      "question": "Cử tri bầu người thay mặt mình tham gia cơ quan quyền lực. Đây là cách thực hiện dân chủ nào?",
+      "options": [
+        {
+          "text": "Tổ chức quyền lực nhà nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân chủ đại diện",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nền tảng tổ chức và hoạt động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển nhận thức từ thời kỳ đổi mới",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Dân chủ đại diện — Nhân dân thực hiện quyền lực thông qua cơ quan và người đại diện do mình bầu.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.1) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ059",
+      "chapter": 4,
+      "section_id": "c4-4",
+      "section_code": "III.1",
+      "question": "Người dân tự tham gia bàn và quyết định một vấn đề ở cộng đồng. Đây là cách thực hiện dân chủ nào?",
+      "options": [
+        {
+          "text": "Tổ chức quyền lực nhà nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguyên tắc tổ chức bộ máy",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân chủ trực tiếp",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Dân chủ trực tiếp — Nhân dân trực tiếp tham gia bàn, quyết định hoặc giám sát những công việc theo cơ chế được quy định.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.1) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ060",
+      "chapter": 4,
+      "section_id": "c4-4",
+      "section_code": "III.1",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Dân chủ và Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam».",
+      "options": [
+        {
+          "text": "Nền tảng tổ chức và hoạt động — Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam — Cách mạng Tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng hoàn thiện Nhà nước pháp quyền — Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam và sự giám sát của nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Sự lãnh đạo trong Nhà nước pháp quyền — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam — Cách mạng Tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.1) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ061",
+      "chapter": 4,
+      "section_id": "c4-4",
+      "section_code": "III.1",
+      "question": "Mô tả sau tương ứng với mục nào?\nCách mạng Tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "options": [
+        {
+          "text": "Vai trò của quyền con người",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân chủ đại diện",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng tổ chức và hoạt động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Mốc hình thành chế độ dân chủ nhân dân ở Việt Nam — Cách mạng Tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.1) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ062",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Lập pháp, hành pháp và tư pháp được phân công và kiểm soát trong khuôn khổ quyền lực nào?",
+      "options": [
+        {
+          "text": "Nhà nước của nhân dân, do nhân dân, vì nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Hoàn thiện cơ sở kinh tế và thể chế, phát huy tổ chức chính trị – xã hội, tăng giám sát và phản biện xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tôn trọng và bảo đảm quyền con người, coi con người là chủ thể và mục tiêu phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Tổ chức quyền lực nhà nước — Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ063",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Chọn mô tả phù hợp với mục «Tổ chức quyền lực nhà nước».",
+      "options": [
+        {
+          "text": "Dân chủ được xác định vừa là mục tiêu vừa là động lực của sự phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhân dân trực tiếp tham gia bàn, quyết định hoặc giám sát những công việc theo cơ chế được quy định",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tập trung dân chủ, có phân công, phân cấp, phối hợp và kiểm soát",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Tổ chức quyền lực nhà nước — Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ064",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Mô tả sau tương ứng với mục nào?\nQuyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp.",
+      "options": [
+        {
+          "text": "Phát triển nhận thức từ thời kỳ đổi mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tổ chức quyền lực nhà nước",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Dân chủ trực tiếp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguyên tắc tổ chức bộ máy",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Tổ chức quyền lực nhà nước — Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ065",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Cơ quan nhà nước căn cứ vào hệ thống chuẩn mực nào để tổ chức và hoạt động?",
+      "options": [
+        {
+          "text": "Dân chủ được xác định vừa là mục tiêu vừa là động lực của sự phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhân dân thực hiện quyền lực thông qua cơ quan và người đại diện do mình bầu",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhân dân trực tiếp tham gia bàn, quyết định hoặc giám sát những công việc theo cơ chế được quy định",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng tổ chức và hoạt động — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ066",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Dân chủ và Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam».",
+      "options": [
+        {
+          "text": "Tổ chức quyền lực nhà nước — Nhân dân trực tiếp tham gia bàn, quyết định hoặc giám sát những công việc theo cơ chế được quy định",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng hoàn thiện Nhà nước pháp quyền — Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân chủ trực tiếp — Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng tổ chức và hoạt động — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Nền tảng tổ chức và hoạt động — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ067",
+      "chapter": 4,
+      "section_id": "c4-5",
+      "section_code": "III.2",
+      "question": "Khi xác định ai lãnh đạo Nhà nước pháp quyền Việt Nam, cần chọn mô tả nào?",
+      "options": [
+        {
+          "text": "Nhân dân trực tiếp tham gia bàn, quyết định hoặc giám sát những công việc theo cơ chế được quy định",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhân dân thực hiện quyền lực thông qua cơ quan và người đại diện do mình bầu",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam và sự giám sát của nhân dân",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Sự lãnh đạo trong Nhà nước pháp quyền — Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam và sự giám sát của nhân dân.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.2) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ068",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nHoàn thiện cơ sở kinh tế và thể chế, phát huy tổ chức chính trị – xã hội, tăng giám sát và phản biện xã hội.",
+      "options": [
+        {
+          "text": "Phương hướng hoàn thiện Nhà nước pháp quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng phát huy dân chủ",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nguyên tắc tổ chức bộ máy",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của quyền con người",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng phát huy dân chủ — Hoàn thiện cơ sở kinh tế và thể chế, phát huy tổ chức chính trị – xã hội, tăng giám sát và phản biện xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ069",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng phát huy dân chủ».",
+      "options": [
+        {
+          "text": "Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Hoàn thiện cơ sở kinh tế và thể chế, phát huy tổ chức chính trị – xã hội, tăng giám sát và phản biện xã hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tôn trọng và bảo đảm quyền con người, coi con người là chủ thể và mục tiêu phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tập trung dân chủ, có phân công, phân cấp, phối hợp và kiểm soát",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng phát huy dân chủ — Hoàn thiện cơ sở kinh tế và thể chế, phát huy tổ chức chính trị – xã hội, tăng giám sát và phản biện xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ070",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nCải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí.",
+      "options": [
+        {
+          "text": "Tổ chức quyền lực nhà nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng hoàn thiện Nhà nước pháp quyền",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nền tảng tổ chức và hoạt động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguyên tắc tổ chức bộ máy",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng hoàn thiện Nhà nước pháp quyền — Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ071",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng hoàn thiện Nhà nước pháp quyền».",
+      "options": [
+        {
+          "text": "Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tập trung dân chủ, có phân công, phân cấp, phối hợp và kiểm soát",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng hoàn thiện Nhà nước pháp quyền — Cải cách thể chế và hoạt động, xây dựng đội ngũ cán bộ có năng lực, phòng chống tham nhũng và lãng phí.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ072",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nNhà nước thể chế hóa quyền làm chủ bằng pháp luật và tạo điều kiện để người dân thực hiện quyền đó.",
+      "options": [
+        {
+          "text": "Bản chất kinh tế của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất chính trị của nhà nước xã hội chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phân loại theo lĩnh vực tác động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chiều tác động từ nhà nước đến dân chủ",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Chiều tác động từ nhà nước đến dân chủ — Nhà nước thể chế hóa quyền làm chủ bằng pháp luật và tạo điều kiện để người dân thực hiện quyền đó.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ073",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Chọn mô tả phù hợp với mục «Chiều tác động từ nhà nước đến dân chủ».",
+      "options": [
+        {
+          "text": "Được quy định bởi sở hữu xã hội về tư liệu sản xuất chủ yếu và hướng tới lợi ích của đại đa số người lao động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhà nước thể chế hóa quyền làm chủ bằng pháp luật và tạo điều kiện để người dân thực hiện quyền đó",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Xem xét các chức năng theo mặt chính trị, kinh tế, văn hóa và xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Mang bản chất giai cấp công nhân và đại biểu cho ý chí, lợi ích chung của nhân dân lao động",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Chiều tác động từ nhà nước đến dân chủ — Nhà nước thể chế hóa quyền làm chủ bằng pháp luật và tạo điều kiện để người dân thực hiện quyền đó.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 138–146",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ074",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Dân chủ và dân chủ xã hội chủ nghĩa».",
+      "options": [
+        {
+          "text": "Nền dân chủ tư sản — Dựa trên sở hữu xã hội về tư liệu sản xuất chủ yếu, bảo đảm quyền làm chủ trong sản xuất, quản lý và phân phối",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất xã hội của dân chủ xã hội chủ nghĩa — Mở rộng các quyền tự do, bình đẳng về pháp lý trên cơ sở kinh tế là tư hữu tư bản chủ nghĩa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bản chất chính trị của dân chủ xã hội chủ nghĩa — Thực hiện quyền lực của đại đa số nhân dân dưới sự lãnh đạo của giai cấp công nhân thông qua Đảng Cộng sản",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Bản chất kinh tế của dân chủ xã hội chủ nghĩa — Kết hợp lợi ích cá nhân, tập thể và toàn xã hội, phát huy năng lực sáng tạo của nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Bản chất chính trị của dân chủ xã hội chủ nghĩa — Thực hiện quyền lực của đại đa số nhân dân dưới sự lãnh đạo của giai cấp công nhân thông qua Đảng Cộng sản.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 122–138",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ075",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nNhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật.",
+      "options": [
+        {
+          "text": "Vai trò của quyền con người",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Sự lãnh đạo trong Nhà nước pháp quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng tổ chức và hoạt động",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tổ chức quyền lực nhà nước",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng tổ chức và hoạt động — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ076",
+      "chapter": 4,
+      "section_id": "c4-6",
+      "section_code": "III.3",
+      "question": "Chọn mô tả phù hợp với mục «Nền tảng tổ chức và hoạt động».",
+      "options": [
+        {
+          "text": "Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quyền lực thống nhất, có phân công, phối hợp và kiểm soát giữa các cơ quan thực hiện quyền lập pháp, hành pháp và tư pháp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tôn trọng và bảo đảm quyền con người, coi con người là chủ thể và mục tiêu phát triển",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam và sự giám sát của nhân dân",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng tổ chức và hoạt động — Nhà nước tổ chức và hoạt động trên cơ sở Hiến pháp và pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 4 (III.3) · PDF trang 146–161",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ077",
+      "chapter": 5,
+      "section_id": "c5-1",
+      "section_code": "I.1-2",
+      "question": "Các nhóm hợp tác nhưng vẫn có khác biệt lợi ích và dần thu hẹp khoảng cách. Đây là quy luật biến đổi nào?",
+      "options": [
+        {
+          "text": "Quan hệ với các cơ cấu xã hội khác",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ cấu xã hội – giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quy luật biến đổi thứ ba",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quan hệ phân phối trong cơ cấu giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Quy luật biến đổi thứ ba — Các nhóm vừa đấu tranh vừa liên minh, từng bước xích lại gần nhau và giảm bất bình đẳng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (I.1-2) · PDF trang 162–170",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ078",
+      "chapter": 5,
+      "section_id": "c5-1",
+      "section_code": "I.1-2",
+      "question": "Mô tả sau tương ứng với mục nào?\nCác nhóm vừa đấu tranh vừa liên minh, từng bước xích lại gần nhau và giảm bất bình đẳng.",
+      "options": [
+        {
+          "text": "Xu hướng biến đổi có định hướng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vị trí của cơ cấu xã hội – giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quy luật biến đổi thứ ba",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quan hệ tổ chức, quản lý trong cơ cấu giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Quy luật biến đổi thứ ba — Các nhóm vừa đấu tranh vừa liên minh, từng bước xích lại gần nhau và giảm bất bình đẳng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (I.1-2) · PDF trang 162–170",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ079",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Tính tất yếu của liên minh giai cấp, tầng lớp».",
+      "options": [
+        {
+          "text": "Vai trò của đội ngũ trí thức trong liên minh — Tập hợp lực lượng để giành, giữ và sử dụng quyền lực vì lợi ích của đại đa số nhân dân lao động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị của liên minh — Nhu cầu khách quan phải gắn kết các ngành và các lực lượng trong tổ chức sản xuất, xây dựng cơ sở vật chất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong giai đoạn giành chính quyền — Tập hợp lực lượng của công nhân, nông dân và người lao động để tạo sức mạnh chính trị",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Cơ sở kinh tế của liên minh — Đóng góp nghiên cứu, sáng tạo, truyền bá và ứng dụng tri thức vào phát triển xã hội",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Liên minh trong giai đoạn giành chính quyền — Tập hợp lực lượng của công nhân, nông dân và người lao động để tạo sức mạnh chính trị.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ080",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Tính tất yếu của liên minh giai cấp, tầng lớp».",
+      "options": [
+        {
+          "text": "Liên minh sau khi giành chính quyền — Tập hợp lực lượng của công nhân, nông dân và người lao động để tạo sức mạnh chính trị",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên kết các lĩnh vực sản xuất chủ yếu — Giữ vững chính quyền và tổ chức, quản lý, xây dựng chế độ mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong giai đoạn giành chính quyền — Kết nối công nghiệp, nông nghiệp, dịch vụ và khoa học – công nghệ trong quá trình xây dựng cơ sở vật chất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của giai cấp nông dân trong liên minh — Là lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Vai trò của giai cấp nông dân trong liên minh — Là lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ081",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Tính tất yếu của liên minh giai cấp, tầng lớp».",
+      "options": [
+        {
+          "text": "Vai trò của giai cấp công nhân trong liên minh — Những lợi ích cơ bản tương đồng tạo nền tảng hợp tác, đồng thời cần điều hòa khác biệt lợi ích cụ thể",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa đối với nền tảng xã hội — Giữ vai trò lãnh đạo thông qua đội tiên phong là Đảng Cộng sản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị của liên minh — Tập hợp lực lượng để giành, giữ và sử dụng quyền lực vì lợi ích của đại đa số nhân dân lao động",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Cơ sở lợi ích của liên minh — Tạo cơ sở chính trị – xã hội cho chính quyền và củng cố khối đoàn kết rộng rãi",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cơ sở chính trị của liên minh — Tập hợp lực lượng để giành, giữ và sử dụng quyền lực vì lợi ích của đại đa số nhân dân lao động.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ082",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Lực lượng giữ vai trò lãnh đạo liên minh thực hiện vai trò đó thông qua tổ chức nào?",
+      "options": [
+        {
+          "text": "Nhu cầu khách quan phải gắn kết các ngành và các lực lượng trong tổ chức sản xuất, xây dựng cơ sở vật chất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tạo cơ sở chính trị – xã hội cho chính quyền và củng cố khối đoàn kết rộng rãi",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giữ vai trò lãnh đạo thông qua đội tiên phong là Đảng Cộng sản",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tập hợp lực lượng của công nhân, nông dân và người lao động để tạo sức mạnh chính trị",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của giai cấp công nhân trong liên minh — Giữ vai trò lãnh đạo thông qua đội tiên phong là Đảng Cộng sản.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ083",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Nếu trọng tâm là tập hợp lực lượng để thay đổi quyền lực chính trị, đây là công việc của chặng nào?",
+      "options": [
+        {
+          "text": "Liên minh trong giai đoạn giành chính quyền",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Bài học từ Công xã Paris",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Trọng tâm của liên minh khi xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị của liên minh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Liên minh trong giai đoạn giành chính quyền — Tập hợp lực lượng của công nhân, nông dân và người lao động để tạo sức mạnh chính trị.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ084",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Tập hợp lực lượng để giữ chính quyền nói đến cơ sở nào của liên minh?",
+      "options": [
+        {
+          "text": "Cơ sở chính trị của liên minh",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Liên minh sau khi giành chính quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Trọng tâm của liên minh khi xây dựng xã hội mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bài học từ Công xã Paris",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cơ sở chính trị của liên minh — Tập hợp lực lượng để giành, giữ và sử dụng quyền lực vì lợi ích của đại đa số nhân dân lao động.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ085",
+      "chapter": 5,
+      "section_id": "c5-2",
+      "section_code": "II",
+      "question": "Liên kết người sản xuất, doanh nghiệp và cơ sở nghiên cứu để nâng năng suất nói đến cơ sở nào?",
+      "options": [
+        {
+          "text": "Vai trò của giai cấp công nhân trong liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh trong giai đoạn giành chính quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa đối với nền tảng xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở kinh tế của liên minh",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Cơ sở kinh tế của liên minh — Nhu cầu khách quan phải gắn kết các ngành và các lực lượng trong tổ chức sản xuất, xây dựng cơ sở vật chất.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (II) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ086",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Lực lượng nào ở Việt Nam giữ vai trò tiên phong trong công nghiệp hóa, hiện đại hóa?",
+      "options": [
+        {
+          "text": "Đội ngũ trí thức Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đặc điểm biến đổi ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội — Đi đầu trong công nghiệp hóa, hiện đại hóa và lãnh đạo cách mạng thông qua Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ087",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Khối đại đoàn kết toàn dân tộc có nền tảng gồm những lực lượng nào?",
+      "options": [
+        {
+          "text": "Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giữ vai trò quan trọng trong nông nghiệp, xây dựng nông thôn mới và bảo đảm sinh kế ở nông thôn",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng của khối đại đoàn kết toàn dân tộc — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ088",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Phát triển nông thôn mới gắn trực tiếp với vai trò của lực lượng nào?",
+      "options": [
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng về thể chế và công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội — Giữ vai trò quan trọng trong nông nghiệp, xây dựng nông thôn mới và bảo đảm sinh kế ở nông thôn.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ089",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Mô tả sau tương ứng với mục nào?\nLà lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân.",
+      "options": [
+        {
+          "text": "Vai trò của giai cấp nông dân trong liên minh",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Ý nghĩa đối với nền tảng xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của đội ngũ trí thức trong liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị của liên minh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của giai cấp nông dân trong liên minh — Là lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ090",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Chọn mô tả phù hợp với mục «Vai trò của giai cấp nông dân trong liên minh».",
+      "options": [
+        {
+          "text": "Là lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tập hợp lực lượng để giành, giữ và sử dụng quyền lực vì lợi ích của đại đa số nhân dân lao động",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đóng góp nghiên cứu, sáng tạo, truyền bá và ứng dụng tri thức vào phát triển xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tạo cơ sở chính trị – xã hội cho chính quyền và củng cố khối đoàn kết rộng rãi",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Vai trò của giai cấp nông dân trong liên minh — Là lực lượng quan trọng trong sản xuất nông nghiệp và là đồng minh cơ bản của giai cấp công nhân.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 170–174",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ091",
+      "chapter": 5,
+      "section_id": "c5-3",
+      "section_code": "III.1",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Cơ cấu giai cấp và liên minh ở Việt Nam».",
+      "options": [
+        {
+          "text": "Phương hướng về tổ chức — Tham gia phát triển khoa học, công nghệ, giáo dục và kinh tế tri thức",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội — Đổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng của khối đại đoàn kết toàn dân tộc — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đội ngũ trí thức Việt Nam trong cơ cấu xã hội — Đi đầu trong công nghiệp hóa, hiện đại hóa và lãnh đạo cách mạng thông qua Đảng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng của khối đại đoàn kết toàn dân tộc — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.1) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ092",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Mô tả sau tương ứng với mục nào?\nLiên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng.",
+      "options": [
+        {
+          "text": "Đội ngũ doanh nhân trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm biến đổi ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng của khối đại đoàn kết toàn dân tộc",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng của khối đại đoàn kết toàn dân tộc — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ093",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Đào tạo nhân lực, phát triển an sinh và nâng dân trí thuộc mặt nào của liên minh?",
+      "options": [
+        {
+          "text": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng về tổ chức",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam — Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ094",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Chọn mô tả phù hợp với mục «Nền tảng của khối đại đoàn kết toàn dân tộc».",
+      "options": [
+        {
+          "text": "Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Góp phần tổ chức sản xuất kinh doanh, tạo việc làm và thúc đẩy phát triển kinh tế",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Diễn ra trong quá trình đổi mới, phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nền tảng của khối đại đoàn kết toàn dân tộc — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ095",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Củng cố đồng thuận và sự lãnh đạo của Đảng thuộc mặt nào của liên minh?",
+      "options": [
+        {
+          "text": "Đội ngũ trí thức Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung chính trị của liên minh ở Việt Nam — Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ096",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Mô tả sau tương ứng với mục nào?\nNâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội.",
+      "options": [
+        {
+          "text": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đặc điểm biến đổi ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về tổ chức",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nền tảng của khối đại đoàn kết toàn dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam — Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ097",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Chọn mô tả phù hợp với mục «Nội dung văn hóa – xã hội của liên minh ở Việt Nam».",
+      "options": [
+        {
+          "text": "Diễn ra trong quá trình đổi mới, phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam — Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ098",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Cơ cấu giai cấp và liên minh ở Việt Nam».",
+      "options": [
+        {
+          "text": "Phương hướng về thể chế và công nghệ — Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam — Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam — Tham gia phát triển khoa học, công nghệ, giáo dục và kinh tế tri thức",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đội ngũ trí thức Việt Nam trong cơ cấu xã hội — Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa và phát triển khoa học, công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam — Nâng cao dân trí, đào tạo nhân lực, chăm lo an sinh và thực hiện tiến bộ, công bằng xã hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ099",
+      "chapter": 5,
+      "section_id": "c5-4",
+      "section_code": "III.2a",
+      "question": "Mô tả sau tương ứng với mục nào?\nCủng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng.",
+      "options": [
+        {
+          "text": "Nội dung chính trị của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung kinh tế của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nội dung chính trị của liên minh ở Việt Nam — Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2a) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ100",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Cơ cấu giai cấp và liên minh ở Việt Nam».",
+      "options": [
+        {
+          "text": "Nền tảng của khối đại đoàn kết toàn dân tộc — Đi đầu trong công nghiệp hóa, hiện đại hóa và lãnh đạo cách mạng thông qua Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng — Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội — Hợp tác phát triển sản xuất, liên kết các ngành, chuyển giao khoa học – công nghệ và hài hòa lợi ích",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung kinh tế của liên minh ở Việt Nam — Liên minh công nhân, nông dân và trí thức dưới sự lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng gắn tăng trưởng với công bằng — Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ101",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Mô tả sau tương ứng với mục nào?\nĐổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh.",
+      "options": [
+        {
+          "text": "Phương hướng về tổ chức",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đội ngũ doanh nhân trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về thể chế và công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về tổ chức — Đổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ102",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng về tổ chức».",
+      "options": [
+        {
+          "text": "Đổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Góp phần tổ chức sản xuất kinh doanh, tạo việc làm và thúc đẩy phát triển kinh tế",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Giữ vai trò quan trọng trong nông nghiệp, xây dựng nông thôn mới và bảo đảm sinh kế ở nông thôn",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa và phát triển khoa học, công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng về tổ chức — Đổi mới hoạt động của Đảng, Nhà nước và Mặt trận Tổ quốc, tạo đồng thuận và phát huy sức mạnh khối liên minh.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ103",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Công nghiệp hóa đồng thời giảm chênh lệch cơ hội thể hiện phương hướng nào?",
+      "options": [
+        {
+          "text": "Giai cấp nông dân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm biến đổi ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội dung văn hóa – xã hội của liên minh ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng gắn tăng trưởng với công bằng — Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ104",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng gắn tăng trưởng với công bằng».",
+      "options": [
+        {
+          "text": "Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa và phát triển khoa học, công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Diễn ra trong quá trình đổi mới, phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đi đầu trong công nghiệp hóa, hiện đại hóa và lãnh đạo cách mạng thông qua Đảng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng gắn tăng trưởng với công bằng — Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ105",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Mô tả sau tương ứng với mục nào?\nĐẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội.",
+      "options": [
+        {
+          "text": "Giai cấp công nhân Việt Nam trong cơ cấu xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng gắn tăng trưởng với công bằng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đặc điểm biến đổi ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng về thể chế và công nghệ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng gắn tăng trưởng với công bằng — Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với chính sách xã hội và giảm chênh lệch cơ hội.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ106",
+      "chapter": 5,
+      "section_id": "c5-5",
+      "section_code": "III.2b",
+      "question": "Chọn mô tả phù hợp với mục «Nội dung chính trị của liên minh ở Việt Nam».",
+      "options": [
+        {
+          "text": "Giữ vai trò quan trọng trong nông nghiệp, xây dựng nông thôn mới và bảo đảm sinh kế ở nông thôn",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Hợp tác phát triển sản xuất, liên kết các ngành, chuyển giao khoa học – công nghệ và hài hòa lợi ích",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đi đầu trong công nghiệp hóa, hiện đại hóa và lãnh đạo cách mạng thông qua Đảng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Nội dung chính trị của liên minh ở Việt Nam — Củng cố nền tảng chính trị – xã hội, tăng cường đồng thuận và giữ vững vai trò lãnh đạo của Đảng.",
+      "source_ref": "Giáo trình K-2021 · Chương 5 (III.2b) · PDF trang 174–191",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ107",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nBình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển và thực hiện chính sách đồng bộ về kinh tế, chính trị, văn hóa, xã hội, quốc phòng và an ninh.",
+      "options": [
+        {
+          "text": "Liên hiệp công nhân tất cả các dân tộc",
+          "pin_last": true,
+          "is_correct": false
+        },
+        {
+          "text": "Dân tộc theo nghĩa quốc gia – dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quan điểm và chính sách dân tộc ở Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Quyền dân tộc tự quyết",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Quan điểm và chính sách dân tộc ở Việt Nam — Bình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển và thực hiện chính sách đồng bộ về kinh tế, chính trị, văn hóa, xã hội, quốc phòng và an ninh.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ108",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Chọn mô tả phù hợp với mục «Quan điểm và chính sách dân tộc ở Việt Nam».",
+      "options": [
+        {
+          "text": "Đoàn kết công nhân vượt qua ranh giới dân tộc, gắn giải phóng dân tộc với giải phóng giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền tự quyết định vận mệnh và con đường phát triển, bao gồm quyền tách ra hoặc tự nguyện liên hiệp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cộng đồng ổn định có lãnh thổ, đời sống kinh tế, ngôn ngữ giao tiếp chung, văn hóa và nhà nước chung",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Bình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển và thực hiện chính sách đồng bộ về kinh tế, chính trị, văn hóa, xã hội, quốc phòng và an ninh",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Quan điểm và chính sách dân tộc ở Việt Nam — Bình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển và thực hiện chính sách đồng bộ về kinh tế, chính trị, văn hóa, xã hội, quốc phòng và an ninh.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ109",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Nhiều tộc người cùng sinh sống tại một địa phương. Điều này minh họa đặc điểm nào?",
+      "options": [
+        {
+          "text": "Quan điểm và chính sách dân tộc ở Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền dân tộc tự quyết",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm cư trú của các dân tộc Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Xu hướng liên hiệp giữa các dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc điểm cư trú của các dân tộc Việt Nam — Cư trú xen kẽ, nhiều dân tộc thiểu số tập trung ở địa bàn có vị trí chiến lược.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ110",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Dân tộc trong thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Đặc điểm cư trú của các dân tộc Việt Nam — Cư trú xen kẽ, nhiều dân tộc thiểu số tập trung ở địa bàn có vị trí chiến lược",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Liên hiệp công nhân tất cả các dân tộc — Mọi dân tộc có quyền và nghĩa vụ ngang nhau, không dân tộc nào được hưởng đặc quyền hoặc áp bức dân tộc khác",
+          "pin_last": true,
+          "is_correct": false
+        },
+        {
+          "text": "Quan điểm và chính sách dân tộc ở Việt Nam — Đoàn kết công nhân vượt qua ranh giới dân tộc, gắn giải phóng dân tộc với giải phóng giai cấp",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền bình đẳng dân tộc — Bình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển và thực hiện chính sách đồng bộ về kinh tế, chính trị, văn hóa, xã hội, quốc phòng và an ninh",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc điểm cư trú của các dân tộc Việt Nam — Cư trú xen kẽ, nhiều dân tộc thiểu số tập trung ở địa bàn có vị trí chiến lược.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ111",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Nếu cộng đồng được nhận diện bằng lãnh thổ, đời sống kinh tế và nhà nước chung, dân tộc được hiểu theo nghĩa nào?",
+      "options": [
+        {
+          "text": "Đặc điểm về đoàn kết và văn hóa",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân tộc theo nghĩa tộc người",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Dân tộc theo nghĩa quốc gia – dân tộc",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Đặc điểm cư trú của các dân tộc Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Dân tộc theo nghĩa quốc gia – dân tộc — Cộng đồng ổn định có lãnh thổ, đời sống kinh tế, ngôn ngữ giao tiếp chung, văn hóa và nhà nước chung.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ112",
+      "chapter": 6,
+      "section_id": "c6-3",
+      "section_code": "I.3",
+      "question": "Mô tả sau tương ứng với mục nào?\nCư trú xen kẽ, nhiều dân tộc thiểu số tập trung ở địa bàn có vị trí chiến lược.",
+      "options": [
+        {
+          "text": "Dân tộc theo nghĩa tộc người",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền bình đẳng dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm cư trú của các dân tộc Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Liên hiệp công nhân tất cả các dân tộc",
+          "pin_last": true,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Đặc điểm cư trú của các dân tộc Việt Nam — Cư trú xen kẽ, nhiều dân tộc thiểu số tập trung ở địa bàn có vị trí chiến lược.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (I.3) · PDF trang 193–211",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ113",
+      "chapter": 6,
+      "section_id": "c6-5",
+      "section_code": "II.1b & II.2",
+      "question": "Mô tả sau tương ứng với mục nào?\nTôn trọng nhu cầu tinh thần chính đáng, đoàn kết đồng bào, coi vận động quần chúng là nội dung cốt lõi và huy động cả hệ thống chính trị.",
+      "options": [
+        {
+          "text": "Tính lịch sử của tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tính chính trị của tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chính sách tôn giáo ở Việt Nam theo giáo trình",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nguồn gốc nhận thức",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Chính sách tôn giáo ở Việt Nam theo giáo trình — Tôn trọng nhu cầu tinh thần chính đáng, đoàn kết đồng bào, coi vận động quần chúng là nội dung cốt lõi và huy động cả hệ thống chính trị.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (II.1b & II.2) · PDF trang 211–225",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ114",
+      "chapter": 6,
+      "section_id": "c6-5",
+      "section_code": "II.1b & II.2",
+      "question": "Chọn mô tả phù hợp với mục «Chính sách tôn giáo ở Việt Nam theo giáo trình».",
+      "options": [
+        {
+          "text": "Sự hạn chế trong hiểu biết và việc tuyệt đối hóa hay thần bí hóa một mặt của nhận thức",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tôn trọng nhu cầu tinh thần chính đáng, đoàn kết đồng bào, coi vận động quần chúng là nội dung cốt lõi và huy động cả hệ thống chính trị",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nảy sinh trong xã hội có giai cấp khi tôn giáo gắn với lợi ích và quan hệ chính trị – xã hội",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xuất hiện, biến đổi và thích nghi trong những điều kiện lịch sử cụ thể",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Chính sách tôn giáo ở Việt Nam theo giáo trình — Tôn trọng nhu cầu tinh thần chính đáng, đoàn kết đồng bào, coi vận động quần chúng là nội dung cốt lõi và huy động cả hệ thống chính trị.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (II.1b & II.2) · PDF trang 211–225",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ115",
+      "chapter": 6,
+      "section_id": "c6-5",
+      "section_code": "II.1b & II.2",
+      "question": "Cần phân biệt sinh hoạt tín ngưỡng chính đáng với việc lợi dụng nó vì mục đích chính trị. Đây là nguyên tắc nào?",
+      "options": [
+        {
+          "text": "Chính sách tôn giáo ở Việt Nam theo giáo trình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguồn gốc tâm lý",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nguyên tắc phân biệt hai mặt của vấn đề tôn giáo",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Bản chất của tôn giáo theo giáo trình",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Nguyên tắc phân biệt hai mặt của vấn đề tôn giáo — Phân biệt nhu cầu tư tưởng, tín ngưỡng với hành vi lợi dụng tôn giáo vì mục đích chính trị.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (II.1b & II.2) · PDF trang 211–225",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ116",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Giải quyết vấn đề trong khuôn khổ độc lập, chủ quyền và toàn vẹn lãnh thổ thuộc định hướng nào?",
+      "options": [
+        {
+          "text": "Hiện tượng tôn giáo mới",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về cộng đồng quốc gia",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Định hướng về đoàn kết",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ảnh hưởng của tín ngưỡng truyền thống",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về cộng đồng quốc gia — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ117",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Quan hệ dân tộc và tôn giáo ở Việt Nam».",
+      "options": [
+        {
+          "text": "Định hướng về bảo đảm quyền — Tôn trọng quyền tự do tín ngưỡng, tôn giáo và quyền của các dân tộc thiểu số trong khuôn khổ pháp luật",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nội hàm quan hệ dân tộc và tôn giáo — Thờ cúng tổ tiên, tưởng nhớ người có công và những sinh hoạt cộng đồng tạo sợi dây gắn kết",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ảnh hưởng của tín ngưỡng truyền thống — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về cộng đồng quốc gia — Sự tác động qua lại giữa các cộng đồng dân tộc và tôn giáo, biểu hiện ở nhiều cấp độ đời sống xã hội",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về bảo đảm quyền — Tôn trọng quyền tự do tín ngưỡng, tôn giáo và quyền của các dân tộc thiểu số trong khuôn khổ pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ118",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Kết nối người theo các tôn giáo khác nhau và người không theo tôn giáo thuộc định hướng nào?",
+      "options": [
+        {
+          "text": "Nội hàm quan hệ dân tộc và tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về đoàn kết",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Định hướng xử lý hành vi lợi dụng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Ý nghĩa của giải quyết tốt quan hệ dân tộc – tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về đoàn kết — Tăng cường quan hệ tốt đẹp giữa các dân tộc, giữa người theo các tôn giáo và người không theo tôn giáo.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ119",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Mô tả sau tương ứng với mục nào?\nXử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ.",
+      "options": [
+        {
+          "text": "Định hướng về cộng đồng quốc gia",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Vai trò của vận động ở địa bàn",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về bảo đảm quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của tôn giáo trong mối liên hệ với dân tộc",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về cộng đồng quốc gia — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ120",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Các cộng đồng cùng chia sẻ ý thức về một Tổ quốc thống nhất. Điều này cho thấy nền tảng nào?",
+      "options": [
+        {
+          "text": "Định hướng về cộng đồng quốc gia",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nội hàm quan hệ dân tộc và tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở thống nhất của quan hệ dân tộc và tôn giáo",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Định hướng xử lý hành vi lợi dụng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cơ sở thống nhất của quan hệ dân tộc và tôn giáo — Được thiết lập và củng cố trên nền tảng cộng đồng quốc gia – dân tộc Việt Nam thống nhất.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ121",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Bảo đảm quyền tín ngưỡng và quyền của dân tộc thiểu số thuộc định hướng nào?",
+      "options": [
+        {
+          "text": "Cơ sở thống nhất của quan hệ dân tộc và tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về bảo đảm quyền",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Định hướng xử lý hành vi lợi dụng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm đa dạng cộng đồng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về bảo đảm quyền — Tôn trọng quyền tự do tín ngưỡng, tôn giáo và quyền của các dân tộc thiểu số trong khuôn khổ pháp luật.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ122",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Chọn cặp đối chiếu đúng trong nhóm «Quan hệ dân tộc và tôn giáo ở Việt Nam».",
+      "options": [
+        {
+          "text": "Định hướng về đoàn kết — Tăng cường quan hệ tốt đẹp giữa các dân tộc, giữa người theo các tôn giáo và người không theo tôn giáo",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Vai trò của vận động ở địa bàn — Tôn trọng quyền tự do tín ngưỡng, tôn giáo và quyền của các dân tộc thiểu số trong khuôn khổ pháp luật",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về bảo đảm quyền — Nhiều tộc người và tôn giáo cùng sinh sống, đan xen và nhìn chung có truyền thống gắn bó",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Đặc điểm đa dạng cộng đồng — Phát huy đóng góp của chức sắc, nhà tu hành và tín đồ, tuyên truyền và củng cố đoàn kết tại cộng đồng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về đoàn kết — Tăng cường quan hệ tốt đẹp giữa các dân tộc, giữa người theo các tôn giáo và người không theo tôn giáo.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ123",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Quan hệ dân tộc và tôn giáo ở Việt Nam».",
+      "options": [
+        {
+          "text": "Hiện tượng tôn giáo mới — Nhiều tổ chức, chức sắc và tín đồ có truyền thống đồng hành cùng dân tộc, tham gia xây dựng và bảo vệ đất nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về cộng đồng quốc gia — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Vai trò của vận động ở địa bàn — Có thể tác động đến tập quán, quan hệ cộng đồng và khối đoàn kết, cần xem xét từng trường hợp cụ thể",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của tôn giáo trong mối liên hệ với dân tộc — Phát huy đóng góp của chức sắc, nhà tu hành và tín đồ, tuyên truyền và củng cố đoàn kết tại cộng đồng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về cộng đồng quốc gia — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ124",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Chọn mô tả phù hợp với mục «Định hướng về cộng đồng quốc gia».",
+      "options": [
+        {
+          "text": "Phát huy đóng góp của chức sắc, nhà tu hành và tín đồ, tuyên truyền và củng cố đoàn kết tại cộng đồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Nhiều tổ chức, chức sắc và tín đồ có truyền thống đồng hành cùng dân tộc, tham gia xây dựng và bảo vệ đất nước",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tôn trọng quyền tự do tín ngưỡng, tôn giáo và quyền của các dân tộc thiểu số trong khuôn khổ pháp luật",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về cộng đồng quốc gia — Xử lý quan hệ dân tộc – tôn giáo trong khuôn khổ quốc gia thống nhất, bảo đảm độc lập, chủ quyền và toàn vẹn lãnh thổ.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ125",
+      "chapter": 6,
+      "section_id": "c6-6",
+      "section_code": "III.1-2",
+      "question": "Mô tả sau tương ứng với mục nào?\nTăng cường quan hệ tốt đẹp giữa các dân tộc, giữa người theo các tôn giáo và người không theo tôn giáo.",
+      "options": [
+        {
+          "text": "Ý nghĩa của giải quyết tốt quan hệ dân tộc – tôn giáo",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng về đoàn kết",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Định hướng về bảo đảm quyền",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Định hướng xử lý hành vi lợi dụng",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Định hướng về đoàn kết — Tăng cường quan hệ tốt đẹp giữa các dân tộc, giữa người theo các tôn giáo và người không theo tôn giáo.",
+      "source_ref": "Giáo trình K-2021 · Chương 6 (III.1-2) · PDF trang 225–235",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ126",
+      "chapter": 7,
+      "section_id": "c7-2",
+      "section_code": "II.1-4",
+      "question": "Quyền lực nhà nước của nhân dân lao động tạo tiền đề bảo vệ thành viên gia đình. Đây là cơ sở nào?",
+      "options": [
+        {
+          "text": "Chế độ hôn nhân một vợ một chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở văn hóa của xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị – xã hội của xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Hôn nhân tự nguyện",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cơ sở chính trị – xã hội của xây dựng gia đình — Thiết lập nhà nước của giai cấp công nhân và nhân dân lao động, bảo đảm quyền và lợi ích của các thành viên.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (II.1-4) · PDF trang 247–254",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ127",
+      "chapter": 7,
+      "section_id": "c7-2",
+      "section_code": "II.1-4",
+      "question": "Kế thừa giá trị tốt đẹp và khắc phục tập quán lạc hậu thuộc cơ sở nào?",
+      "options": [
+        {
+          "text": "Cơ sở văn hóa của xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Hôn nhân tự nguyện",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Quyền ly hôn trong hôn nhân tiến bộ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của cha mẹ trong hôn nhân tự nguyện",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Cơ sở văn hóa của xây dựng gia đình — Hình thành giá trị, chuẩn mực tiến bộ và từng bước khắc phục phong tục, lối sống lạc hậu.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (II.1-4) · PDF trang 247–254",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ128",
+      "chapter": 7,
+      "section_id": "c7-2",
+      "section_code": "II.1-4",
+      "question": "Các quy định và chính sách giúp bảo vệ quyền lợi, thúc đẩy bình đẳng. Đây là vai trò của yếu tố nào?",
+      "options": [
+        {
+          "text": "Cơ sở chính trị – xã hội của xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của cha mẹ trong hôn nhân tự nguyện",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chế độ hôn nhân một vợ một chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của pháp luật và chính sách xã hội",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Vai trò của pháp luật và chính sách xã hội — Định hướng, bảo vệ hạnh phúc gia đình và thúc đẩy bình đẳng thông qua pháp luật và các chính sách hỗ trợ.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (II.1-4) · PDF trang 247–254",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ129",
+      "chapter": 7,
+      "section_id": "c7-2",
+      "section_code": "II.1-4",
+      "question": "Chọn nhận định có hai vế phù hợp trong nhóm «Cơ sở xây dựng gia đình trong thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Hôn nhân tự nguyện — Có thể hướng dẫn và hỗ trợ con ra quyết định có trách nhiệm, đồng thời tôn trọng lựa chọn của con",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Chế độ hôn nhân một vợ một chồng — Hai người tự do lựa chọn kết hôn trên cơ sở tình yêu và sự đồng thuận",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Vai trò của cha mẹ trong hôn nhân tự nguyện — Xây dựng quan hệ hôn nhân dựa trên sự chung thủy và tôn trọng lẫn nhau",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Cơ sở chính trị – xã hội của xây dựng gia đình — Thiết lập nhà nước của giai cấp công nhân và nhân dân lao động, bảo đảm quyền và lợi ích của các thành viên",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Cơ sở chính trị – xã hội của xây dựng gia đình — Thiết lập nhà nước của giai cấp công nhân và nhân dân lao động, bảo đảm quyền và lợi ích của các thành viên.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (II.1-4) · PDF trang 247–254",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ130",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Các cặp vợ chồng trẻ ra ở riêng và các hộ nhiều thế hệ giảm. Đây là biến đổi về mặt nào?",
+      "options": [
+        {
+          "text": "Biến đổi chức năng tình cảm",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tác động làm biến đổi gia đình Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quy mô và kết cấu",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi chức năng giáo dục",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Biến đổi quy mô và kết cấu — Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ131",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Các thành viên coi trọng hỗ trợ tinh thần và thời gian trò chuyện. Đây là biến đổi chức năng nào?",
+      "options": [
+        {
+          "text": "Phương hướng thứ hai",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ tư",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng tình cảm",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Biến đổi chức năng tình cảm — Nhu cầu chia sẻ, chăm sóc tinh thần và chất lượng quan hệ được coi trọng hơn trong đời sống gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ132",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Hội nhập và kinh tế thị trường thuộc nhóm yếu tố nào khi phân tích thay đổi của gia đình?",
+      "options": [
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng giáo dục",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tác động làm biến đổi gia đình Việt Nam",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi chức năng kinh tế",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Tác động làm biến đổi gia đình Việt Nam — Kinh tế thị trường, công nghiệp hóa, hội nhập quốc tế, khoa học và công nghệ cùng các chính sách về gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ133",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Mô tả sau tương ứng với mục nào?\nQuy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng.",
+      "options": [
+        {
+          "text": "Biến đổi chức năng giáo dục",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ ba",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quan hệ giữa các thế hệ",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quy mô và kết cấu",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Biến đổi quy mô và kết cấu — Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ134",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Chọn mô tả phù hợp với mục «Biến đổi quy mô và kết cấu».",
+      "options": [
+        {
+          "text": "Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Kế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Nhà trường và xã hội tham gia nhiều hơn, trong khi gia đình vẫn giữ vai trò hình thành nhân cách",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tăng tính độc lập của cá nhân, làm thay đổi cách chăm sóc và trao truyền kinh nghiệm giữa các thế hệ",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Biến đổi quy mô và kết cấu — Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ135",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Cặp nào ghép đúng hai vế trong nhóm «Xây dựng gia đình Việt Nam trong thời kỳ quá độ».",
+      "options": [
+        {
+          "text": "Biến đổi quy mô và kết cấu — Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Phương hướng thứ nhất — Nhà trường và xã hội tham gia nhiều hơn, trong khi gia đình vẫn giữ vai trò hình thành nhân cách",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ tư — Tăng cường sự lãnh đạo của Đảng và nâng cao nhận thức xã hội về xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng giáo dục — Tiếp tục phát triển và nâng cao chất lượng phong trào xây dựng gia đình văn hóa",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Biến đổi quy mô và kết cấu — Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ136",
+      "chapter": 7,
+      "section_id": "c7-3",
+      "section_code": "III.1-3",
+      "question": "Hộ gia đình ngày càng mua nhiều hàng hóa và dịch vụ trên thị trường. Đây là biến đổi chức năng nào?",
+      "options": [
+        {
+          "text": "Biến đổi chức năng kinh tế",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng sinh sản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng giáo dục",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Biến đổi chức năng kinh tế — Kinh tế hộ và hoạt động tiêu dùng gắn chặt hơn với thị trường, thu nhập và nhu cầu đa dạng hơn.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.1-3) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ137",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Hỗ trợ tăng thu nhập, việc làm và đời sống vật chất của hộ thuộc phương hướng thứ mấy?",
+      "options": [
+        {
+          "text": "Phương hướng thứ tư",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ hai",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng tình cảm",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ hai — Phát triển kinh tế – xã hội, nâng cao đời sống vật chất và kinh tế hộ gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ138",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Mô tả sau tương ứng với mục nào?\nKế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình.",
+      "options": [
+        {
+          "text": "Phương hướng thứ nhất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng sinh sản",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ ba",
+          "pin_last": false,
+          "is_correct": true
+        }
+      ],
+      "explanation": "Phương hướng thứ ba — Kế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ139",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng thứ ba».",
+      "options": [
+        {
+          "text": "Việc sinh con chịu tác động của kế hoạch hóa, điều kiện sống và quan niệm mới về số con và trách nhiệm nuôi dạy",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Kế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tăng cường sự lãnh đạo của Đảng và nâng cao nhận thức xã hội về xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xu hướng tăng bình đẳng và chia sẻ trách nhiệm, đồng thời xuất hiện những thách thức đối với độ bền của hôn nhân",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ ba — Kế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ140",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Vận động xã hội quan tâm hơn đến xây dựng gia đình thuộc phương hướng thứ mấy?",
+      "options": [
+        {
+          "text": "Phương hướng thứ nhất",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi chức năng giáo dục",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ tư",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng tình cảm",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ nhất — Tăng cường sự lãnh đạo của Đảng và nâng cao nhận thức xã hội về xây dựng gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ141",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Mô tả sau tương ứng với mục nào?\nTiếp tục phát triển và nâng cao chất lượng phong trào xây dựng gia đình văn hóa.",
+      "options": [
+        {
+          "text": "Phương hướng thứ ba",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ tư",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Biến đổi quan hệ vợ chồng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi chức năng kinh tế",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ tư — Tiếp tục phát triển và nâng cao chất lượng phong trào xây dựng gia đình văn hóa.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ142",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng thứ tư».",
+      "options": [
+        {
+          "text": "Kế thừa giá trị gia đình truyền thống, tiếp thu tiến bộ của nhân loại về gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Xu hướng tăng bình đẳng và chia sẻ trách nhiệm, đồng thời xuất hiện những thách thức đối với độ bền của hôn nhân",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Tiếp tục phát triển và nâng cao chất lượng phong trào xây dựng gia đình văn hóa",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Kinh tế hộ và hoạt động tiêu dùng gắn chặt hơn với thị trường, thu nhập và nhu cầu đa dạng hơn",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ tư — Tiếp tục phát triển và nâng cao chất lượng phong trào xây dựng gia đình văn hóa.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ143",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Mô tả sau tương ứng với mục nào?\nPhát triển kinh tế – xã hội, nâng cao đời sống vật chất và kinh tế hộ gia đình.",
+      "options": [
+        {
+          "text": "Phương hướng thứ hai",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tác động làm biến đổi gia đình Việt Nam",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phương hướng thứ nhất",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Biến đổi quy mô và kết cấu",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ hai — Phát triển kinh tế – xã hội, nâng cao đời sống vật chất và kinh tế hộ gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    },
+    {
+      "id": "TQ144",
+      "chapter": 7,
+      "section_id": "c7-4",
+      "section_code": "III.4",
+      "question": "Chọn mô tả phù hợp với mục «Phương hướng thứ hai».",
+      "options": [
+        {
+          "text": "Quy mô có xu hướng thu nhỏ, gia đình hạt nhân phổ biến hơn và mô hình gia đình đa dạng",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Phát triển kinh tế – xã hội, nâng cao đời sống vật chất và kinh tế hộ gia đình",
+          "pin_last": false,
+          "is_correct": true
+        },
+        {
+          "text": "Tăng cường sự lãnh đạo của Đảng và nâng cao nhận thức xã hội về xây dựng gia đình",
+          "pin_last": false,
+          "is_correct": false
+        },
+        {
+          "text": "Kinh tế thị trường, công nghiệp hóa, hội nhập quốc tế, khoa học và công nghệ cùng các chính sách về gia đình",
+          "pin_last": false,
+          "is_correct": false
+        }
+      ],
+      "explanation": "Phương hướng thứ hai — Phát triển kinh tế – xã hội, nâng cao đời sống vật chất và kinh tế hộ gia đình.",
+      "source_ref": "Giáo trình K-2021 · Chương 7 (III.4) · PDF trang 254–266",
+      "source_file": "On_tap_CNXHKH_7_ngay.html",
+      "frequency": 0
+    }
+  ]
+}

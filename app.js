@@ -122,6 +122,9 @@
   ===================================================================== */
   let THEORY = { meta: {}, chapters: [] };
   let QUESTIONS = [];
+  let SECTION_QUIZZES = { meta: {}, sections: {}, extra_questions: [] };
+  let EXTRA_QUESTIONS = [];
+  let SEC_META_BY_ID = Object.create(null);
   let Q_BY_ID = Object.create(null);
   let FIXED_SETS = [];
 
@@ -330,8 +333,12 @@
     theoryPrevChapter: 1,
     theoryQuery: '',
     theoryCollapsed: {},
+    theoryQuizOpen: {},
+    theoryQuizIdx: {},
+    theoryQuizOptionCache: {},
     theoryScrollY: 0,
     theoryLastSectionId: '',
+    cornerStatsExpanded: false,
 
     // Mode 2 Practice session state (hydrated from SQLite practiceDone)
     practiceFilter: 'all',
@@ -391,6 +398,8 @@
       theoryPrevChapter: state.theoryPrevChapter,
       theoryQuery: state.theoryQuery,
       theoryCollapsed: state.theoryCollapsed || {},
+      theoryQuizOpen: state.theoryQuizOpen || {},
+      theoryQuizIdx: state.theoryQuizIdx || {},
       theoryScrollY: Math.max(0, Math.round(state.theoryScrollY || 0)),
       theoryLastSectionId: state.theoryLastSectionId || '',
       practiceFilter: state.practiceFilter || 'all',
@@ -546,6 +555,8 @@
     }
     if (typeof ws.theoryQuery === 'string') state.theoryQuery = ws.theoryQuery;
     if (ws.theoryCollapsed && typeof ws.theoryCollapsed === 'object') state.theoryCollapsed = Object.assign({}, ws.theoryCollapsed);
+    if (ws.theoryQuizOpen && typeof ws.theoryQuizOpen === 'object') state.theoryQuizOpen = Object.assign({}, ws.theoryQuizOpen);
+    if (ws.theoryQuizIdx && typeof ws.theoryQuizIdx === 'object') state.theoryQuizIdx = Object.assign({}, ws.theoryQuizIdx);
     if (typeof ws.theoryScrollY === 'number') state.theoryScrollY = Math.max(0, ws.theoryScrollY);
     if (typeof ws.theoryLastSectionId === 'string') state.theoryLastSectionId = ws.theoryLastSectionId;
     if (typeof ws.practiceFilter === 'string' && ws.practiceFilter) state.practiceFilter = ws.practiceFilter;
@@ -875,6 +886,145 @@
       hPill.textContent = state.examHistory.length;
       hPill.className = 'tab-pill ' + (state.examHistory.length > 0 ? 'primary' : '');
     }
+    renderCornerStatsWidget();
+  }
+
+  function computeCornerStats() {
+    const totalUniqueBank = QUESTIONS.length;
+    const totalUniqueAll = Object.keys(Q_BY_ID).length;
+    let doneUniqueAll = 0;
+    let correctUniqueAll = 0;
+    let totalAttempts = 0;
+
+    Object.keys(state.practiceDone).forEach(id => {
+      if (!Q_BY_ID[id]) return;
+      const p = state.practiceDone[id];
+      if (!p || !p.attempts) return;
+      doneUniqueAll++;
+      totalAttempts += Number(p.attempts || 0);
+      if (p.correct) correctUniqueAll++;
+    });
+
+    const bankDoneCount = QUESTIONS.filter(q => state.practiceDone[q.id] && state.practiceDone[q.id].attempts > 0).length;
+    const wrongUniqueCount = Object.keys(getCombinedWrongMap()).length;
+
+    const secMap = (SECTION_QUIZZES && SECTION_QUIZZES.sections) ? SECTION_QUIZZES.sections : {};
+    const secIds = Object.keys(secMap);
+    let theorySlotsTotal = 0;
+    let theorySlotsDone = 0;
+    let theorySectionsCompleted = 0;
+    secIds.forEach(sid => {
+      const qIds = Array.isArray(secMap[sid]) ? secMap[sid] : [];
+      let secDone = 0;
+      qIds.forEach(qid => {
+        theorySlotsTotal++;
+        const p = state.practiceDone[qid];
+        if (p && p.attempts > 0) {
+          theorySlotsDone++;
+          secDone++;
+        }
+      });
+      if (qIds.length > 0 && secDone >= qIds.length) theorySectionsCompleted++;
+    });
+
+    return {
+      totalUniqueBank,
+      totalUniqueAll,
+      doneUniqueAll,
+      correctUniqueAll,
+      wrongUniqueCount,
+      bankDoneCount,
+      theorySlotsTotal,
+      theorySlotsDone,
+      theorySectionsTotal: secIds.length,
+      theorySectionsCompleted,
+      totalAttempts
+    };
+  }
+
+  function renderCornerStatsWidget() {
+    const wrap = document.getElementById('corner-stats-widget');
+    if (!wrap) return;
+    if (!Object.keys(Q_BY_ID).length) {
+      wrap.innerHTML = '';
+      return;
+    }
+    const st = computeCornerStats();
+    const pct = st.totalUniqueAll > 0 ? Math.min(100, Math.round((st.doneUniqueAll / st.totalUniqueAll) * 100)) : 0;
+
+    let popoverHtml = '';
+    if (state.cornerStatsExpanded) {
+      popoverHtml = '<div class="corner-stats-popover" role="dialog" aria-label="Thống kê nhanh">' +
+        '<div class="csp-head">' +
+          '<span class="csp-title">Thống kê học tập nhanh</span>' +
+          '<button type="button" class="csp-close" id="btn-cs-close" aria-label="Đóng">&times;</button>' +
+        '</div>' +
+        '<div class="csp-hero">' +
+          '<div class="csp-hero-val">' + st.doneUniqueAll + ' / ' + st.totalUniqueAll + ' câu đã làm</div>' +
+          '<div class="csp-hero-sub">' + st.totalAttempts + ' lượt trả lời · ' + st.correctUniqueAll + ' câu đang nắm vững (' + pct + '%)</div>' +
+        '</div>' +
+        '<div class="csp-rows">' +
+          '<div class="csp-row"><span>Ôn lý thuyết (10 câu/mục)</span><strong>' + st.theorySlotsDone + '/' + st.theorySlotsTotal + ' · ' + st.theorySectionsCompleted + '/' + st.theorySectionsTotal + ' mục</strong></div>' +
+          '<div class="csp-row"><span>Ngân hàng đề cũ</span><strong>' + st.bankDoneCount + '/' + st.totalUniqueBank + ' câu</strong></div>' +
+          '<div class="csp-row' + (st.wrongUniqueCount > 0 ? ' is-danger' : '') + '"><span>Câu sai cần ôn</span><strong>' + st.wrongUniqueCount + ' câu</strong></div>' +
+        '</div>' +
+        '<div class="csp-actions">' +
+          '<button type="button" class="btn btn-xs btn-soft-danger" id="btn-cs-goto-wrong">Ôn câu sai (' + st.wrongUniqueCount + ')</button>' +
+          '<button type="button" class="btn btn-xs btn-primary" id="btn-cs-goto-history">Chi tiết →</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    const fabHtml = '<button type="button" class="corner-stats-fab" id="btn-cs-toggle" aria-expanded="' + (state.cornerStatsExpanded ? 'true' : 'false') + '" title="Xem thống kê tổng số câu đã làm">' +
+      '<div class="csf-top">' +
+        '<span class="csf-top-left">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' +
+          'Đã làm: ' + st.doneUniqueAll +
+        '</span>' +
+        '<span style="font-size:11px;color:var(--text-3);font-weight:700;">' + pct + '%</span>' +
+      '</div>' +
+      '<div class="csf-sub">' +
+        '<span class="csf-ok">' + st.correctUniqueAll + ' đúng</span>' +
+        '<span>·</span>' +
+        '<span class="' + (st.wrongUniqueCount > 0 ? 'csf-wrong' : '') + '">' + st.wrongUniqueCount + ' sai</span>' +
+      '</div>' +
+      '<div class="csf-bar"><div class="csf-bar-fill" style="width:' + pct + '%;"></div></div>' +
+    '</button>';
+
+    wrap.innerHTML = popoverHtml + fabHtml;
+
+    const toggleBtn = document.getElementById('btn-cs-toggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        state.cornerStatsExpanded = !state.cornerStatsExpanded;
+        renderCornerStatsWidget();
+      });
+    }
+    const closeBtn = document.getElementById('btn-cs-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        state.cornerStatsExpanded = false;
+        renderCornerStatsWidget();
+      });
+    }
+    const wrongBtn = document.getElementById('btn-cs-goto-wrong');
+    if (wrongBtn) {
+      wrongBtn.addEventListener('click', () => {
+        state.cornerStatsExpanded = false;
+        renderCornerStatsWidget();
+        doSwitchMode('wrong');
+      });
+    }
+    const histBtn = document.getElementById('btn-cs-goto-history');
+    if (histBtn) {
+      histBtn.addEventListener('click', () => {
+        state.cornerStatsExpanded = false;
+        renderCornerStatsWidget();
+        doSwitchMode('history');
+      });
+    }
   }
 
   function switchMode(newMode) {
@@ -949,6 +1099,313 @@
     const hay = stripDiacritics(parts.join(' '));
     const tokens = normQuery.split(/\s+/).filter(Boolean);
     return tokens.every(tok => hay.indexOf(tok) !== -1);
+  }
+
+  function getSectionQuizIds(secId) {
+    const map = (SECTION_QUIZZES && SECTION_QUIZZES.sections) ? SECTION_QUIZZES.sections : {};
+    const list = map[secId];
+    return Array.isArray(list) ? list.filter(id => !!Q_BY_ID[id]) : [];
+  }
+
+  function computeSectionQuizStats(secId) {
+    const ids = getSectionQuizIds(secId);
+    let done = 0;
+    let correct = 0;
+    let wrong = 0;
+    ids.forEach(id => {
+      const p = state.practiceDone[id];
+      if (p && p.attempts > 0) {
+        done++;
+        if (p.correct) correct++;
+        else wrong++;
+      }
+    });
+    return { ids, total: ids.length, done, correct, wrong };
+  }
+
+  function buildSectionQuizItem(secId, qId, forceFreshOptions) {
+    const q = Q_BY_ID[qId];
+    if (!q) return null;
+    const cacheKey = secId + ':' + qId;
+    let options;
+    if (!forceFreshOptions && Array.isArray(state.theoryQuizOptionCache[cacheKey]) && state.theoryQuizOptionCache[cacheKey].length === q.options.length) {
+      options = state.theoryQuizOptionCache[cacheKey];
+    } else {
+      options = shuffleOptions(q.options);
+      state.theoryQuizOptionCache[cacheKey] = options;
+    }
+    const prog = state.practiceDone[qId];
+    if (prog && prog.attempts > 0) {
+      let pickedIdx = -1;
+      if (prog.lastSelectedText) {
+        pickedIdx = options.findIndex(o => o.text === prog.lastSelectedText);
+      }
+      if (pickedIdx === -1) {
+        pickedIdx = options.findIndex(o => !!o.is_correct === !!prog.correct);
+      }
+      if (pickedIdx === -1) pickedIdx = 0;
+      return { id: qId, options, pickedIdx, submitted: true };
+    }
+    return { id: qId, options, pickedIdx: null, submitted: false };
+  }
+
+  function renderSectionQuizHeadPillHtml(secId) {
+    const st = computeSectionQuizStats(secId);
+    if (st.total === 0) return '';
+    const cls = st.done >= st.total ? ' done' : (st.done > 0 ? ' in-progress' : '');
+    return '<span class="sec-quiz-head-pill' + cls + '" data-sq-head-pill="' + esc(secId) + '">Quiz: ' + st.done + '/' + st.total + (st.done >= st.total ? ' ✓' : '') + '</span>';
+  }
+
+  function renderSectionQuizInnerHtml(secId) {
+    const st = computeSectionQuizStats(secId);
+    if (st.total === 0) return '';
+    const isOpen = !!state.theoryQuizOpen[secId];
+    let idx = Number(state.theoryQuizIdx[secId]);
+    if (!Number.isFinite(idx) || idx < 0) {
+      const firstOpen = st.ids.findIndex(id => !(state.practiceDone[id] && state.practiceDone[id].attempts > 0));
+      idx = firstOpen >= 0 ? firstOpen : 0;
+      state.theoryQuizIdx[secId] = idx;
+    }
+    if (idx >= st.total) idx = st.total - 1;
+
+    let html = '<div class="sec-quiz-head">' +
+      '<div class="sec-quiz-title-group">' +
+        '<span class="sec-quiz-title">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' +
+          'Ôn tập nhanh tại chỗ (' + st.total + ' câu)' +
+        '</span>' +
+        '<span class="badge ' + (st.done >= st.total ? 'badge-success' : 'badge-primary') + '">' + st.done + '/' + st.total + ' đã làm</span>' +
+        (st.correct > 0 ? '<span class="badge badge-success">' + st.correct + ' đúng</span>' : '') +
+        (st.wrong > 0 ? '<span class="badge badge-high">' + st.wrong + ' sai</span>' : '') +
+      '</div>' +
+      '<div class="sec-quiz-controls">' +
+        '<button type="button" class="btn btn-xs ' + (isOpen ? '' : 'btn-primary') + '" data-sq-toggle="' + esc(secId) + '">' +
+          (isOpen ? 'Thu gọn ▴' : 'Mở ôn tập ▾') +
+        '</button>' +
+      '</div>' +
+    '</div>';
+
+    // Always show 1..10 pills right under the header
+    html += '<div class="sec-quiz-pills">';
+    st.ids.forEach((qid, i) => {
+      const p = state.practiceDone[qid];
+      let cls = 'sq-pill';
+      if (p && p.attempts > 0) {
+        cls += p.correct ? ' sq-correct' : ' sq-wrong';
+      }
+      if (isOpen && i === idx) cls += ' sq-current';
+      if (state.flags[qid]) cls += ' sq-flagged';
+      html += '<button type="button" class="' + cls + '" data-sq-jump="' + esc(secId) + '" data-sq-idx="' + i + '" title="Câu ' + (i + 1) + ' (' + esc(qid) + ')">' + (i + 1) + '</button>';
+    });
+    html += '</div>';
+
+    if (isOpen) {
+      const qId = st.ids[idx];
+      const q = Q_BY_ID[qId];
+      const item = buildSectionQuizItem(secId, qId, false);
+      if (q && item) {
+        const isFlagged = !!state.flags[q.id];
+        const isExtra = q.id.startsWith('TQ');
+        html += '<div class="sec-quiz-body">' +
+          '<div class="sec-quiz-qmeta">' +
+            '<div class="sec-quiz-qmeta-left">' +
+              '<span class="q-num-badge">Câu ' + (idx + 1) + ' / ' + st.total + '</span>' +
+              '<span class="badge ' + (isExtra ? 'badge-purple' : 'badge-normal') + '">' + (isExtra ? 'Giáo trình · ' : 'Đề cũ · ') + esc(q.id) + '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+              '<button type="button" class="flag-btn' + (isFlagged ? ' flagged' : '') + '" data-sq-flag="' + esc(secId) + '" data-sq-qid="' + esc(q.id) + '">' +
+                '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
+                (isFlagged ? 'Đã gắn' : 'Đánh dấu') +
+              '</button>' +
+              (st.done > 0 ? '<button type="button" class="btn btn-xs" data-sq-reset-sec="' + esc(secId) + '">Làm lại 10 câu mục này</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<p class="sec-quiz-stem">' + esc(q.question) + '</p>' +
+          '<div class="sec-quiz-opts">';
+
+        item.options.forEach((opt, oi) => {
+          let cls = 'opt-btn';
+          if (item.submitted) {
+            if (opt.is_correct) cls += ' correct';
+            else if (oi === item.pickedIdx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-sq-opt="' + oi + '" data-sq-sec="' + esc(secId) + '" data-sq-qid="' + esc(q.id) + '"' + (item.submitted ? ' disabled' : '') + '>' +
+            '<span class="opt-letter">' + LETTERS[oi] + '</span>' +
+            '<span class="opt-text">' + esc(opt.text) + (opt.pin_last ? '<span class="opt-pin-tag">Cố định D</span>' : '') + '</span>' +
+          '</button>';
+        });
+        html += '</div>';
+
+        if (item.submitted) {
+          const isOk = !!(item.options[item.pickedIdx] && item.options[item.pickedIdx].is_correct);
+          const correctIdx = item.options.findIndex(o => o.is_correct);
+          html += '<div class="feedback-box ' + (isOk ? 'is-correct' : 'is-wrong') + '">' +
+            '<div class="feedback-status">' +
+              '<span>' + (isOk ? '✓ Chính xác!' : '✗ Chưa đúng — Đáp án đúng là ' + LETTERS[correctIdx]) + '</span>' +
+              '<button type="button" class="btn btn-xs" data-sq-retry-one="' + esc(secId) + '" data-sq-qid="' + esc(q.id) + '">Làm lại câu này</button>' +
+            '</div>' +
+            '<p class="feedback-exp"><strong>Giải thích:</strong> ' + esc(q.explanation) + '</p>' +
+            '<div class="feedback-ref"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span><strong>Nguồn:</strong> ' + esc(q.source_ref) + '</span></div>' +
+            (!isOk ? '<div class="sec-quiz-wrong-note"><span>✗ Đã tự động đưa vào mục “3. Ôn câu sai”</span><button type="button" class="btn btn-xs btn-soft-danger" data-sq-goto-wrong="1">Mở Ôn câu sai →</button></div>' : '') +
+          '</div>';
+        }
+
+        if (st.done >= st.total) {
+          html += '<div class="sec-quiz-complete-banner">' +
+            '<span>Hoàn thành ' + st.done + '/' + st.total + ' câu mục này (' + st.correct + ' đúng · ' + st.wrong + ' sai)!</span>' +
+            (st.wrong > 0 ? '<button type="button" class="btn btn-xs btn-soft-danger" data-sq-goto-wrong="1">Ôn lại câu sai →</button>' : '') +
+          '</div>';
+        }
+
+        html += '<div class="sec-quiz-footer">' +
+          '<button type="button" class="btn btn-xs" data-sq-nav="' + esc(secId) + '" data-sq-delta="-1"' + (idx === 0 ? ' disabled' : '') + '>← Câu trước</button>' +
+          '<span style="font-size:12px;color:var(--text-3);font-weight:600;">Câu ' + (idx + 1) + ' / ' + st.total + '</span>' +
+          '<button type="button" class="btn btn-xs btn-primary" data-sq-nav="' + esc(secId) + '" data-sq-delta="1"' + (idx >= st.total - 1 ? ' disabled' : '') + '>Câu tiếp →</button>' +
+        '</div>';
+        html += '</div>';
+      }
+    }
+    return html;
+  }
+
+  function renderSectionQuizHtml(sec) {
+    const st = computeSectionQuizStats(sec.id);
+    if (st.total === 0) return '';
+    return '<div class="sec-quiz-box" data-sq-box="' + esc(sec.id) + '">' + renderSectionQuizInnerHtml(sec.id) + '</div>';
+  }
+
+  function bindSectionQuizEvents(box, secId) {
+    if (!box) return;
+    box.querySelectorAll('[data-sq-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theoryQuizOpen[secId] = !state.theoryQuizOpen[secId];
+        saveWorkspaceSession(false);
+        refreshSectionQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-sq-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theoryQuizIdx[secId] = parseInt(btn.dataset.sqIdx, 10) || 0;
+        state.theoryQuizOpen[secId] = true;
+        saveWorkspaceSession(false);
+        refreshSectionQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-sq-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = parseInt(btn.dataset.sqDelta, 10) || 0;
+        const ids = getSectionQuizIds(secId);
+        const cur = Number(state.theoryQuizIdx[secId]) || 0;
+        const next = Math.min(Math.max(0, cur + delta), Math.max(0, ids.length - 1));
+        state.theoryQuizIdx[secId] = next;
+        saveWorkspaceSession(false);
+        refreshSectionQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-sq-flag]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleFlag(btn.dataset.sqQid);
+        refreshSectionQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-sq-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.sqQid;
+        const oi = parseInt(btn.dataset.sqOpt, 10);
+        const q = Q_BY_ID[qId];
+        const item = buildSectionQuizItem(secId, qId, false);
+        if (!q || !item || item.submitted) return;
+        const chosen = item.options[oi];
+        const correctOpt = item.options.find(o => o.is_correct);
+        const isOk = !!(chosen && chosen.is_correct);
+        persistPracticeAnswer('practice', q, chosen ? chosen.text : '', correctOpt ? correctOpt.text : '', isOk);
+        refreshSectionQuizDom(secId);
+        if (!isOk) {
+          showToast('Đã ghi nhận câu ' + qId + ' vào mục “3. Ôn câu sai”!');
+        }
+      });
+    });
+
+    box.querySelectorAll('[data-sq-retry-one]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.sqQid;
+        delete state.practiceDone[qId];
+        delete state.theoryQuizOptionCache[secId + ':' + qId];
+        updateGlobalBadges();
+        refreshSectionQuizDom(secId);
+        apiFetch('/api/practice/clear', {
+          method: 'POST',
+          body: { questionIds: [qId] }
+        }).then(res => {
+          if (res && res.state) applyServerState(res.state);
+          refreshSectionQuizDom(secId);
+        }).catch(() => {
+          showToast('Chưa đồng bộ được thao tác làm lại câu này.');
+        });
+      });
+    });
+
+    box.querySelectorAll('[data-sq-reset-sec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ids = getSectionQuizIds(secId);
+        if (!ids.length) return;
+        openConfirm(
+          'Làm lại 10 câu mục này?',
+          'Trạng thái đã chọn của 10 câu trong mục này sẽ được đặt lại để bạn tự kiểm tra lại từ đầu. Danh sách câu sai (nếu có) và lịch sử cũ vẫn được giữ nguyên.',
+          'Làm lại 10 câu',
+          async () => {
+            ids.forEach(id => {
+              delete state.practiceDone[id];
+              delete state.theoryQuizOptionCache[secId + ':' + id];
+            });
+            state.theoryQuizIdx[secId] = 0;
+            updateGlobalBadges();
+            refreshSectionQuizDom(secId);
+            saveWorkspaceSession(false);
+            try {
+              const res = await apiFetch('/api/practice/clear', {
+                method: 'POST',
+                body: { questionIds: ids }
+              });
+              if (res && res.state) applyServerState(res.state);
+              refreshSectionQuizDom(secId);
+              showToast('Đã làm mới 10 câu ôn tập của mục này!');
+            } catch (err) {
+              showToast('Lỗi làm mới tiến độ: ' + err.message);
+            }
+          }
+        );
+      });
+    });
+
+    box.querySelectorAll('[data-sq-goto-wrong]').forEach(btn => {
+      btn.addEventListener('click', () => doSwitchMode('wrong'));
+    });
+  }
+
+  function refreshSectionQuizDom(secId) {
+    const box = document.querySelector('#view-theory [data-sq-box="' + secId + '"]');
+    if (box) {
+      box.innerHTML = renderSectionQuizInnerHtml(secId);
+      bindSectionQuizEvents(box, secId);
+    }
+    const headPill = document.querySelector('#view-theory [data-sq-head-pill="' + secId + '"]');
+    if (headPill) {
+      const st = computeSectionQuizStats(secId);
+      headPill.textContent = 'Quiz: ' + st.done + '/' + st.total + (st.done >= st.total ? ' ✓' : '');
+      headPill.className = 'sec-quiz-head-pill' + (st.done >= st.total ? ' done' : (st.done > 0 ? ' in-progress' : ''));
+    }
+  }
+
+  function refreshAllVisibleSectionQuizzes() {
+    document.querySelectorAll('#view-theory [data-sq-box]').forEach(box => {
+      const sid = box.dataset.sqBox;
+      if (sid) refreshSectionQuizDom(sid);
+    });
   }
 
   function renderSectionCard(sec, query) {
@@ -1026,10 +1483,12 @@
       bodyHtml += '<div class="source-refs"><span>Nguồn:</span>' + sec.source_refs.map(s => '<span class="src-chip">' + esc(s) + '</span>').join('') + '</div>';
     }
 
+    bodyHtml += renderSectionQuizHtml(sec);
+
     return '<article class="card sec-card ' + prioCls + (isCollapsed ? ' collapsed' : '') + '" data-sec-id="' + esc(sec.id) + '">' +
       '<div class="sec-head" data-toggle-sec="' + esc(sec.id) + '">' +
         '<div class="sec-title-wrap">' +
-          '<div class="sec-badges"><span class="sec-code">' + esc(sec.code) + '</span>' + prioBadge + freqBadge + '</div>' +
+          '<div class="sec-badges"><span class="sec-code">' + esc(sec.code) + '</span>' + prioBadge + freqBadge + renderSectionQuizHeadPillHtml(sec.id) + '</div>' +
           '<h3 class="sec-title">' + highlightMatch(sec.title, query) + '</h3>' +
         '</div>' +
         '<svg class="ico sec-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>' +
@@ -1217,6 +1676,10 @@
         syncPracticeSession({ resetOrder: true, forceFreshOptions: false });
         doSwitchMode('practice');
       });
+    });
+
+    container.querySelectorAll('[data-sq-box]').forEach(box => {
+      bindSectionQuizEvents(box, box.dataset.sqBox);
     });
   }
 
@@ -1690,7 +2153,7 @@
       html += '<div class="card empty-state">' +
         '<svg class="ico ico-lg" style="width:48px;height:48px;color:var(--success);" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
         '<h3>' + (totalWrongAll === 0 ? 'Tuyệt vời! Danh sách câu sai đang trống' : 'Không có câu sai nào trong chương đang lọc') + '</h3>' +
-        '<p>' + (totalWrongAll === 0 ? 'Mọi câu làm sai ở chế độ “Học &amp; Ôn tập” (và “Thi thử” nếu bật công tắc gộp thêm ở trên) sẽ tự động được gom về đây để bạn luyện kỹ.' : 'Chọn “Tất cả các chương” để ôn các câu sai còn lại.') + '</p>' +
+        '<p>' + (totalWrongAll === 0 ? 'Mọi câu làm sai ở chế độ “Học &amp; Ôn tập”, phần “Cẩm nang lý thuyết (10 câu/mục)” (và “Thi thử” nếu bật công tắc gộp thêm ở trên) sẽ tự động được gom về đây để bạn luyện kỹ.' : 'Chọn “Tất cả các chương” để ôn các câu sai còn lại.') + '</p>' +
         '<button class="btn btn-primary btn-sm" id="btn-wrong-goto-practice">Sang chế độ Học &amp; Ôn tập</button>' +
       '</div>';
       container.innerHTML = html;
@@ -1714,15 +2177,18 @@
       wSourceDetail += ' (Thi thử)';
     }
 
+    const isTheoryExtra = !!(q.section_id || q.id.startsWith('TQ'));
     let qHtml = '<div class="card q-card">' +
       '<div class="q-header">' +
         '<div class="q-meta">' +
           '<span class="q-num-badge">Câu sai ' + (state.wrongIdx + 1) + ' / ' + total + '</span>' +
           '<span class="badge badge-high">' + esc(wSourceDetail) + '</span>' +
+          (isTheoryExtra ? '<span class="badge badge-purple">Ôn lý thuyết' + (q.section_code ? ' · Mục ' + esc(q.section_code) : '') + '</span>' : '') +
           '<span class="badge badge-normal">' + esc(q.id) + '</span>' +
           '<span class="badge badge-primary">Chương ' + q.chapter + '</span>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          (isTheoryExtra && q.section_id ? '<button class="btn btn-xs btn-soft-primary" id="btn-wrong-goto-theory">Xem lại lý thuyết</button>' : '') +
           '<button class="flag-btn' + (isFlagged ? ' flagged' : '') + '" id="btn-wrong-flag">' +
             '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
             (isFlagged ? 'Đã đánh dấu' : 'Đánh dấu') +
@@ -1823,6 +2289,22 @@
       item.pickedIdx = null;
       item.submitted = false;
       renderWrong();
+    });
+
+    const gotoThBtn = document.getElementById('btn-wrong-goto-theory');
+    if (gotoThBtn) gotoThBtn.addEventListener('click', () => {
+      state.theoryChapter = q.chapter;
+      state.theoryPrevChapter = q.chapter;
+      state.theoryQuery = '';
+      state.theoryCollapsed[q.section_id] = false;
+      state.theoryQuizOpen[q.section_id] = true;
+      state.theoryScrollY = 0;
+      state.theoryLastSectionId = q.section_id;
+      doSwitchMode('theory', { skipScrollTop: true });
+      requestAnimationFrame(() => {
+        const el = document.querySelector('#view-theory [data-sec-id="' + q.section_id + '"]');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
 
     document.getElementById('btn-wrong-flag').addEventListener('click', () => {
@@ -3050,6 +3532,9 @@
           state.theoryScrollY = 0;
           state.theoryLastSectionId = '';
           state.theoryCollapsed = {};
+          state.theoryQuizOpen = {};
+          state.theoryQuizIdx = {};
+          state.theoryQuizOptionCache = {};
           state.theoryQuery = '';
           state.theoryChapter = 1;
           state.practiceFilter = 'all';
@@ -3077,8 +3562,18 @@
       if (typeof fn === 'function') fn();
     });
 
+    document.addEventListener('click', e => {
+      if (!state.cornerStatsExpanded) return;
+      const wrap = document.getElementById('corner-stats-widget');
+      if (wrap && !wrap.contains(e.target)) {
+        state.cornerStatsExpanded = false;
+        renderCornerStatsWidget();
+      }
+    });
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (state.cornerStatsExpanded) { state.cornerStatsExpanded = false; renderCornerStatsWidget(); return; }
         if (state.navDrawerOpen) { closeNavDrawer(); return; }
         if (lanModal && !lanModal.classList.contains('hidden')) { lanModal.classList.add('hidden'); return; }
       }
@@ -3163,8 +3658,17 @@
       const payload = await apiFetch('/api/bootstrap');
       THEORY = payload.theory || { meta: {}, chapters: [] };
       QUESTIONS = Array.isArray(payload.questions) ? payload.questions : [];
+      SECTION_QUIZZES = payload.sectionQuizzes || { meta: {}, sections: {}, extra_questions: [] };
+      EXTRA_QUESTIONS = Array.isArray(SECTION_QUIZZES.extra_questions) ? SECTION_QUIZZES.extra_questions : [];
+      SEC_META_BY_ID = Object.create(null);
+      (THEORY.chapters || []).forEach(ch => {
+        (ch.sections || []).forEach(sec => {
+          SEC_META_BY_ID[sec.id] = { code: sec.code, title: sec.title, chapter: ch.chapter_number };
+        });
+      });
       Q_BY_ID = Object.create(null);
       QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
+      EXTRA_QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
       FIXED_SETS = buildFixedSets();
       applyServerState(payload.state);
 
