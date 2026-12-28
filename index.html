@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
 
@@ -153,12 +153,15 @@
   <div id="nav-drawer-backdrop" class="nav-drawer-backdrop hidden" aria-hidden="true"></div>
   <nav id="mobile-action-bar" class="mobile-action-bar hidden" aria-label="Điều hướng nhanh câu hỏi"></nav>
 
+  <div id="hl-toolbar" class="hl-floating-bar hidden" role="toolbar" aria-label="Công cụ tô màu chữ"></div>
+  <div id="hl-popover" class="hl-popover hidden" role="dialog" aria-label="Chỉnh sửa tô màu &amp; ghi chú"></div>
+
   <div id="corner-stats-widget" class="corner-stats" aria-live="polite"></div>
 
   <div id="toast-wrap" aria-live="polite"></div>
 
-  <script src="./db_local.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./db_local.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

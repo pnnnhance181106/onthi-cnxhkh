@@ -234,7 +234,7 @@
   }
 
   async function getFullState() {
-    const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, fixedScores, workspace, activeExamDraft, exams] =
+    const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, highlights, fixedScores, workspace, activeExamDraft, exams] =
       await Promise.all([
         kvGet('prefs', {}),
         kvGet('flags', {}),
@@ -242,6 +242,7 @@
         kvGet('wrong_exam', {}),
         kvGet('practice_done', {}),
         kvGet('theory_done', {}),
+        kvGet('highlights', []),
         kvGet('fixed_scores', {}),
         kvGet('session_workspace', null),
         kvGet('session_exam_draft', null),
@@ -256,6 +257,7 @@
       wrongExam: wrongExam || {},
       practiceDone: practiceDone || {},
       theoryDone: theoryDone || {},
+      highlights: Array.isArray(highlights) ? highlights : [],
       fixedScores: fixedScores || {},
       examHistory: sortedExams,
       session: {
@@ -451,6 +453,50 @@
       });
       await kvSet('theory_done', theoryDone);
       return { ok: true, cleared, state: await getFullState() };
+    }
+
+    if (path === '/api/highlights' && method === 'POST') {
+      const allowed = ['yellow', 'green', 'blue', 'pink', 'orange'];
+      const color = allowed.includes(body && body.color) ? body.color : 'yellow';
+      const list = Array.isArray(await kvGet('highlights', [])) ? (await kvGet('highlights', [])).slice() : [];
+      const id = String((body && body.id) || ('hl_' + Date.now()));
+      const existingIdx = list.findIndex(x => x && x.id === id);
+      let entry;
+      if (existingIdx >= 0) {
+        entry = Object.assign({}, list[existingIdx], {
+          color,
+          note: String((body && body.note) || '')
+        });
+        list[existingIdx] = entry;
+      } else {
+        entry = {
+          id,
+          sectionId: String((body && body.sectionId) || ''),
+          text: String((body && body.text) || ''),
+          color,
+          note: String((body && body.note) || ''),
+          createdAt: new Date().toISOString()
+        };
+        list.push(entry);
+      }
+      await kvSet('highlights', list);
+      return { ok: true, highlight: entry };
+    }
+
+    if (path.startsWith('/api/highlights/') && method === 'DELETE') {
+      const hlId = decodeURIComponent(path.slice('/api/highlights/'.length));
+      const list = Array.isArray(await kvGet('highlights', [])) ? await kvGet('highlights', []) : [];
+      const next = list.filter(x => x && x.id !== hlId);
+      await kvSet('highlights', next);
+      return { ok: true, deleted: next.length !== list.length };
+    }
+
+    if (path === '/api/highlights' && method === 'DELETE') {
+      const secId = u.searchParams.get('section_id');
+      const list = Array.isArray(await kvGet('highlights', [])) ? await kvGet('highlights', []) : [];
+      const next = secId ? list.filter(x => x && x.sectionId !== secId) : [];
+      await kvSet('highlights', next);
+      return { ok: true, cleared: list.length - next.length };
     }
 
     if (path.startsWith('/api/wrong/') && method === 'DELETE') {
@@ -689,6 +735,7 @@
           flags: state.flags,
           practice_done: state.practiceDone,
           theory_done: state.theoryDone,
+          highlights: state.highlights,
           fixed_scores: state.fixedScores,
           exam_history: exams,
           practice_attempts: attempts,
@@ -705,6 +752,7 @@
       if (isPlainObj(d.flags)) await kvSet('flags', d.flags);
       if (isPlainObj(d.practice_done)) await kvSet('practice_done', d.practice_done);
       if (isPlainObj(d.theory_done)) await kvSet('theory_done', d.theory_done);
+      if (Array.isArray(d.highlights)) await kvSet('highlights', d.highlights);
       if (isPlainObj(d.prefs)) await kvSet('prefs', Object.assign({}, DEFAULT_PREFS, d.prefs));
 
       if (Array.isArray(d.exam_history)) {
