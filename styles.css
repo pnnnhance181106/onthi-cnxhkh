@@ -1862,3 +1862,89 @@ mark.user-hl.has-note {
   justify-content: space-between;
   gap: 6px;
 }
+
+/* ==================== DONATE TAB & QR TOGGLE POPOVER ==================== */
+.mode-nav-wrap {
+  position: relative;
+}
+.mode-tab-donate {
+  color: #db2777;
+  margin-left: auto;
+}
+.mode-tab-donate svg {
+  stroke: #db2777;
+}
+.mode-tab-donate:hover,
+.mode-tab-donate.is-open {
+  color: #be185d;
+  background: rgba(236, 72, 153, 0.1);
+}
+[data-theme="dark"] .mode-tab-donate {
+  color: #f472b6;
+}
+[data-theme="dark"] .mode-tab-donate svg {
+  stroke: #f472b6;
+}
+[data-theme="dark"] .mode-tab-donate:hover,
+[data-theme="dark"] .mode-tab-donate.is-open {
+  color: #f9a8d4;
+  background: rgba(244, 114, 182, 0.16);
+}
+
+.donate-popover {
+  position: fixed;
+  top: 118px;
+  right: 18px;
+  z-index: 98;
+  width: 286px;
+  max-width: calc(100vw - 24px);
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px solid rgba(236, 72, 153, 0.42);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.donate-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.donate-pop-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #db2777;
+  text-align: left;
+  line-height: 1.3;
+}
+[data-theme="dark"] .donate-pop-title {
+  color: #f472b6;
+}
+.donate-qr-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fdf2f8;
+}
+.donate-qr-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.donate-pop-sub {
+  margin: 9px 0 0;
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .donate-popover {
+    top: 106px;
+    right: 12px;
+    left: 12px;
+    margin: 0 auto;
+  }
+}

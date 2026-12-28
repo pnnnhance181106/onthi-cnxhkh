@@ -3826,7 +3826,7 @@
      10. GLOBAL EVENTS, BACKUP / RESTORE & RESET
   ===================================================================== */
   function bindGlobalEvents() {
-    document.querySelectorAll('.mode-tab').forEach(btn => {
+    document.querySelectorAll('.mode-tab[data-mode]').forEach(btn => {
       btn.addEventListener('click', () => switchMode(btn.dataset.mode));
     });
 
@@ -4103,7 +4103,50 @@
         hlPop.classList.add('hidden');
         state.hlEditingId = null;
       }
+      const donatePop = document.getElementById('donate-popover');
+      const donateBtn = document.getElementById('btn-donate-toggle');
+      if (donatePop && !donatePop.classList.contains('hidden') && !donatePop.contains(e.target) && !(donateBtn && donateBtn.contains(e.target))) {
+        donatePop.classList.add('hidden');
+        if (donateBtn) {
+          donateBtn.classList.remove('is-open');
+          donateBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
     });
+
+    const donateToggleBtn = document.getElementById('btn-donate-toggle');
+    const donateCloseBtn = document.getElementById('btn-donate-close');
+    const donatePopover = document.getElementById('donate-popover');
+    if (donateToggleBtn && donatePopover) {
+      donateToggleBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const willOpen = donatePopover.classList.contains('hidden');
+        donatePopover.classList.toggle('hidden', !willOpen);
+        donateToggleBtn.classList.toggle('is-open', willOpen);
+        donateToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          const rect = donateToggleBtn.getBoundingClientRect();
+          if (window.innerWidth > 900) {
+            donatePopover.style.top = (rect.bottom + 8) + 'px';
+            donatePopover.style.right = Math.max(12, window.innerWidth - rect.right) + 'px';
+            donatePopover.style.left = 'auto';
+          } else {
+            donatePopover.style.top = (rect.bottom + 8) + 'px';
+            donatePopover.style.left = '12px';
+            donatePopover.style.right = '12px';
+          }
+        }
+      });
+    }
+    if (donateCloseBtn && donatePopover) {
+      donateCloseBtn.addEventListener('click', () => {
+        donatePopover.classList.add('hidden');
+        if (donateToggleBtn) {
+          donateToggleBtn.classList.remove('is-open');
+          donateToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
 
     const viewTheoryEl = document.getElementById('view-theory');
     if (viewTheoryEl) {
@@ -4120,6 +4163,13 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        const dp = document.getElementById('donate-popover');
+        if (dp && !dp.classList.contains('hidden')) {
+          dp.classList.add('hidden');
+          const db = document.getElementById('btn-donate-toggle');
+          if (db) { db.classList.remove('is-open'); db.setAttribute('aria-expanded', 'false'); }
+          return;
+        }
         const hlBar = document.getElementById('hl-toolbar');
         const hlPop = document.getElementById('hl-popover');
         if ((hlBar && !hlBar.classList.contains('hidden')) || (hlPop && !hlPop.classList.contains('hidden'))) {

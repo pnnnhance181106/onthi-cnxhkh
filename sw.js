@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onthi-cnxhkh-pwa-v7';
+const CACHE_NAME = 'onthi-cnxhkh-pwa-v8';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './donate_qr.jpg',
   './data/theory.json',
   './data/questions.json',
   './data/section_quizzes.json'
