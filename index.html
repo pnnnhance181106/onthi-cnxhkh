@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
 
@@ -56,51 +56,52 @@
         </button>
       </div>
     </div>
+
+    <!-- Primary 5-Mode Navigation -->
+    <div class="mode-nav-wrap">
+      <nav class="mode-nav" role="tablist" aria-label="Chế độ ôn tập">
+        <button class="mode-tab active" data-mode="theory" role="tab">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>1. Cẩm nang lý thuyết</span>
+          <span class="tab-pill primary" id="pill-theory">7 ch</span>
+        </button>
+        <button class="mode-tab" data-mode="practice" role="tab">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>2. Học &amp; Ôn tập</span>
+          <span class="tab-pill primary" id="pill-practice">298</span>
+        </button>
+        <button class="mode-tab" data-mode="wrong" role="tab">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span>3. Ôn câu sai</span>
+          <span class="tab-pill" id="pill-wrong">0</span>
+        </button>
+        <button class="mode-tab" data-mode="exam" role="tab">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>4. Thi thử</span>
+          <span class="tab-pill" id="pill-exam">8 đề</span>
+        </button>
+        <button class="mode-tab" data-mode="history" role="tab">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+          <span>5. Lịch sử &amp; Thống kê</span>
+          <span class="tab-pill" id="pill-history">0</span>
+        </button>
+        <button type="button" class="mode-tab mode-tab-donate" id="btn-donate-toggle" aria-expanded="false" aria-controls="donate-popover">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Donate</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <!-- Primary 5-Mode Navigation -->
-  <div class="mode-nav-wrap">
-    <nav class="mode-nav" role="tablist" aria-label="Chế độ ôn tập">
-      <button class="mode-tab active" data-mode="theory" role="tab">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>1. Cẩm nang lý thuyết</span>
-        <span class="tab-pill primary" id="pill-theory">7 ch</span>
-      </button>
-      <button class="mode-tab" data-mode="practice" role="tab">
-        <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>2. Học &amp; Ôn tập</span>
-        <span class="tab-pill primary" id="pill-practice">298</span>
-      </button>
-      <button class="mode-tab" data-mode="wrong" role="tab">
-        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-        <span>3. Ôn câu sai</span>
-        <span class="tab-pill" id="pill-wrong">0</span>
-      </button>
-      <button class="mode-tab" data-mode="exam" role="tab">
-        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>4. Thi thử</span>
-        <span class="tab-pill" id="pill-exam">8 đề</span>
-      </button>
-      <button class="mode-tab" data-mode="history" role="tab">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
-        <span>5. Lịch sử &amp; Thống kê</span>
-        <span class="tab-pill" id="pill-history">0</span>
-      </button>
-      <button type="button" class="mode-tab mode-tab-donate" id="btn-donate-toggle" aria-expanded="false" aria-controls="donate-popover">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        <span>Donate</span>
-      </button>
-    </nav>
-    <div id="donate-popover" class="donate-popover hidden" role="dialog" aria-label="Ủng hộ Ngọc Nhân">
-      <div class="donate-pop-head">
-        <span class="donate-pop-title">Ủng hộ Ngọc Nhân đóng tiền học lại</span>
-        <button type="button" class="csp-close" id="btn-donate-close" aria-label="Đóng">&times;</button>
-      </div>
-      <div class="donate-qr-wrap">
-        <img src="./donate_qr.jpg" alt="Mã QR MoMo ủng hộ Ngọc Nhân" class="donate-qr-img" />
-      </div>
-      <p class="donate-pop-sub">Quét mã MoMo / VietQR để tiếp sức mùa thi</p>
+  <div id="donate-popover" class="donate-popover hidden" role="dialog" aria-label="Ủng hộ Ngọc Nhân">
+    <div class="donate-pop-head">
+      <span class="donate-pop-title">Ủng hộ Ngọc Nhân đóng tiền học lại</span>
+      <button type="button" class="csp-close" id="btn-donate-close" aria-label="Đóng">&times;</button>
     </div>
+    <div class="donate-qr-wrap">
+      <img src="./donate_qr.jpg" alt="Mã QR MoMo ủng hộ Ngọc Nhân" class="donate-qr-img" />
+    </div>
+    <p class="donate-pop-sub">Quét mã MoMo / VietQR để tiếp sức mùa thi</p>
   </div>
 
   <!-- Main Workspace -->

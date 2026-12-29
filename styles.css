@@ -156,9 +156,6 @@ button { cursor: pointer; }
 .mode-nav-wrap {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 62px;
-  z-index: 35;
 }
 .mode-nav {
   max-width: 1220px;
@@ -780,7 +777,6 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
   .ch-nav-btn { width: auto; min-width: 150px; flex-shrink: 0; margin-bottom: 0; }
   .nav-panel { position: static; }
   .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 220px; }
-  .mode-nav-wrap { top: 0; }
   .app-header { position: static; }
 }
 @media (max-width: 560px) {
@@ -1864,9 +1860,6 @@ mark.user-hl.has-note {
 }
 
 /* ==================== DONATE TAB & QR TOGGLE POPOVER ==================== */
-.mode-nav-wrap {
-  position: relative;
-}
 .mode-tab-donate {
   color: #db2777;
   margin-left: auto;
