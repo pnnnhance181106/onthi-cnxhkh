@@ -1260,6 +1260,19 @@
     updateHlToolbarBadge();
   }
 
+  function toggleHighlightPen() {
+    state.hlPenOn = !state.hlPenOn;
+    const penBtn = document.getElementById('btn-hl-pen-toggle');
+    const viewEl = document.getElementById('view-theory');
+    if (penBtn) penBtn.classList.toggle('active', state.hlPenOn);
+    if (viewEl) viewEl.classList.toggle('hl-pen-active', state.hlPenOn);
+    if (state.hlPenOn) {
+      showToast('Đã bật Bút tô màu (phím H) — bôi đen chữ để tô ngay!');
+    } else {
+      showToast('Đã tắt Bút tô màu (phím H).');
+    }
+  }
+
   function createHighlightFromPending(color, withNote) {
     const pending = state.hlPendingSelection;
     if (!pending || !pending.text || !pending.sectionId) return;
@@ -1998,9 +2011,9 @@
       '</label>' +
       '<button class="btn btn-sm" id="btn-toggle-collapse-all">Thu gọn / Mở tất cả</button>' +
       '<div class="hl-toolbar-wrap">' +
-        '<button type="button" class="btn btn-sm hl-pen-btn' + (state.hlPenOn ? ' active' : '') + '" id="btn-hl-pen-toggle" title="Bật/tắt chế độ bút tô màu như Word: bôi đen là tô ngay">' +
+        '<button type="button" class="btn btn-sm hl-pen-btn' + (state.hlPenOn ? ' active' : '') + '" id="btn-hl-pen-toggle" title="Phím tắt: H — Bật/tắt chế độ bút tô màu như Word: bôi đen là tô ngay">' +
           '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
-          '<span>Bút tô màu</span>' +
+          '<span>Bút tô màu (H)</span>' +
           '<span class="badge badge-normal" id="hl-count-badge">0</span>' +
         '</button>' +
         '<div class="hl-swatch-row">' +
@@ -2155,14 +2168,7 @@
 
     const penBtn = document.getElementById('btn-hl-pen-toggle');
     if (penBtn) {
-      penBtn.addEventListener('click', () => {
-        state.hlPenOn = !state.hlPenOn;
-        penBtn.classList.toggle('active', state.hlPenOn);
-        container.classList.toggle('hl-pen-active', state.hlPenOn);
-        if (state.hlPenOn) {
-          showToast('Đã bật Bút tô màu — bôi đen chữ để tô ngay như Word!');
-        }
-      });
+      penBtn.addEventListener('click', toggleHighlightPen);
     }
     container.querySelectorAll('[data-hl-pen-color]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4188,10 +4194,21 @@
       if (lanModal && !lanModal.classList.contains('hidden')) return;
 
       const isFlagKey = !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyF' || (e.key || '').toLowerCase() === 'f');
+      const isHighlightKey = !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyH' || (e.key || '').toLowerCase() === 'h');
       const isSpaceKey = !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'Space' || e.key === ' ');
       const optIdx = getOptionIndexFromKey(e);
 
       if (state.mode === 'theory') {
+        if (isHighlightKey) {
+          e.preventDefault();
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (state.hlPendingSelection && sel && !sel.isCollapsed) {
+            createHighlightFromPending(state.hlPenColor || 'yellow', false);
+          } else {
+            toggleHighlightPen();
+          }
+          return;
+        }
         const ctx = getActiveTheoryQuizContext();
         if (ctx) {
           if (isSpaceKey) {
