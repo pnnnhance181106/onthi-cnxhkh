@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onthi-cnxhkh-pwa-v11';
+const CACHE_NAME = 'onthi-cnxhkh-pwa-v12';
 const PRECACHE_URLS = [
   './',
   './index.html',

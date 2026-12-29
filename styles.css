@@ -160,9 +160,9 @@ button { cursor: pointer; }
 .mode-nav {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 12px;
+  padding: 0 8px;
   display: flex;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -2011,7 +2011,11 @@ mark.user-hl.has-note {
   .tongon-roadmap-grid { grid-template-columns: 1fr; }
 }
 .mode-tab {
-  padding: 12px 13px;
-  font-size: 13.5px;
-  gap: 6px;
+  padding: 12px 9px;
+  font-size: 13px;
+  gap: 5px;
+}
+.mode-tab .tab-pill {
+  padding: 0 5px;
+  font-size: 11px;
 }
