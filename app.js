@@ -122,6 +122,7 @@
   ===================================================================== */
   let THEORY = { meta: {}, chapters: [] };
   let QUESTIONS = [];
+  let TONGON_QUESTIONS = [];
   let SECTION_QUIZZES = { meta: {}, sections: {}, extra_questions: [] };
   let EXTRA_QUESTIONS = [];
   let SEC_META_BY_ID = Object.create(null);
@@ -356,6 +357,16 @@
     practiceList: [],
     practiceIdx: 0,
 
+    // Mode 6 Tổng ôn 350 session state (separate from Mode 2)
+    tongonDone: {},
+    tongonFilter: 'all',
+    tongonShuffleOrder: false,
+    tongonPositions: {},
+    tongonOptionCache: {},
+    tongonList: [],
+    tongonIdx: 0,
+    tongonAuditOpen: false,
+
     // Mode 3 Wrong session state
     wrongFilterCh: 'all',
     wrongPositions: {},
@@ -416,6 +427,9 @@
       practicePositions: state.practicePositions || {},
       wrongFilterCh: state.wrongFilterCh || 'all',
       wrongPositions: state.wrongPositions || {},
+      tongonFilter: state.tongonFilter || 'all',
+      tongonShuffleOrder: !!state.tongonShuffleOrder,
+      tongonPositions: state.tongonPositions || {},
       updatedAt: Date.now()
     };
   }
@@ -552,9 +566,15 @@
     }
   }
 
+  function saveCurrentTongonPosition() {
+    if (state.tongonList.length > 0 && state.tongonList[state.tongonIdx]) {
+      state.tongonPositions[state.tongonFilter] = state.tongonList[state.tongonIdx].id;
+    }
+  }
+
   function applyWorkspaceSnapshot(ws) {
     if (!ws || typeof ws !== 'object') return;
-    const validModes = ['theory', 'practice', 'wrong', 'exam', 'history'];
+    const validModes = ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon'];
     if (validModes.includes(ws.mode)) state.mode = ws.mode;
     if (typeof ws.theoryChapter === 'number' && ws.theoryChapter >= 0 && ws.theoryChapter <= 7) {
       state.theoryChapter = ws.theoryChapter;
@@ -574,6 +594,9 @@
     if (ws.practicePositions && typeof ws.practicePositions === 'object') state.practicePositions = Object.assign({}, ws.practicePositions);
     if (typeof ws.wrongFilterCh === 'string' && ws.wrongFilterCh) state.wrongFilterCh = ws.wrongFilterCh;
     if (ws.wrongPositions && typeof ws.wrongPositions === 'object') state.wrongPositions = Object.assign({}, ws.wrongPositions);
+    if (typeof ws.tongonFilter === 'string' && ws.tongonFilter) state.tongonFilter = ws.tongonFilter;
+    if (typeof ws.tongonShuffleOrder === 'boolean') state.tongonShuffleOrder = ws.tongonShuffleOrder;
+    if (ws.tongonPositions && typeof ws.tongonPositions === 'object') state.tongonPositions = Object.assign({}, ws.tongonPositions);
   }
 
   function restoreExamDraft(draft) {
@@ -607,6 +630,7 @@
 
   function getActiveNavPanel() {
     if (state.mode === 'practice') return document.querySelector('#view-practice .nav-panel');
+    if (state.mode === 'tongon') return document.querySelector('#view-tongon .nav-panel');
     if (state.mode === 'wrong') return document.querySelector('#view-wrong .nav-panel');
     if (state.mode === 'exam' && state.examScreen === 'running') return document.querySelector('#view-exam .nav-panel');
     return null;
@@ -640,6 +664,11 @@
       const item = state.practiceList[idx];
       return { mode: 'practice', idx, total: state.practiceList.length, id: item.id, isFlagged: !!state.flags[item.id] };
     }
+    if (state.mode === 'tongon' && state.tongonList.length > 0) {
+      const idx = Math.min(state.tongonIdx, state.tongonList.length - 1);
+      const item = state.tongonList[idx];
+      return { mode: 'tongon', idx, total: state.tongonList.length, id: item.id, isFlagged: !!state.flags[item.id] };
+    }
     if (state.mode === 'wrong' && state.wrongList.length > 0) {
       const idx = Math.min(state.wrongIdx, state.wrongList.length - 1);
       const item = state.wrongList[idx];
@@ -664,6 +693,11 @@
       saveCurrentPracticePosition();
       saveWorkspaceSession(false);
       renderPractice();
+    } else if (info.mode === 'tongon') {
+      state.tongonIdx = nextIdx;
+      saveCurrentTongonPosition();
+      saveWorkspaceSession(false);
+      renderTongon();
     } else if (info.mode === 'wrong') {
       state.wrongIdx = nextIdx;
       saveCurrentWrongPosition();
@@ -718,6 +752,7 @@
     document.getElementById('mab-flag').addEventListener('click', () => {
       toggleFlag(info.id);
       if (info.mode === 'practice') renderPractice();
+      else if (info.mode === 'tongon') renderTongon();
       else if (info.mode === 'wrong') renderWrong();
       else if (info.mode === 'exam') renderExam();
     });
@@ -734,6 +769,7 @@
     state.flags = serverState.flags || {};
     state.practiceDone = serverState.practiceDone || {};
     state.theoryDone = serverState.theoryDone || {};
+    state.tongonDone = serverState.tongonDone || {};
     state.highlights = Array.isArray(serverState.highlights) ? serverState.highlights : [];
     state.fixedScores = serverState.fixedScores || {};
     state.examHistory = Array.isArray(serverState.examHistory) ? serverState.examHistory : [];
@@ -886,6 +922,40 @@
     });
   }
 
+  function persistTongonAnswer(q, selectedText, correctText, isCorrect) {
+    const prev = state.tongonDone[q.id] || { correct: false, attempts: 0, correctCount: 0, wrongCount: 0 };
+    state.tongonDone[q.id] = {
+      correct: isCorrect,
+      attempts: (prev.attempts || 0) + 1,
+      correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+      wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+      lastSelectedText: selectedText || '',
+      lastAnsweredAt: new Date().toISOString()
+    };
+    if (!isCorrect) {
+      if (!state.wrongPractice[q.id]) state.wrongPractice[q.id] = { count: 0, lastWrongAt: '' };
+      state.wrongPractice[q.id].count += 1;
+      state.wrongPractice[q.id].lastWrongAt = new Date().toISOString();
+    }
+    updateGlobalBadges();
+
+    apiFetch('/api/tongon/answer', {
+      method: 'POST',
+      body: {
+        questionId: q.id,
+        selectedText: selectedText || '',
+        correctText: correctText || '',
+        isCorrect: !!isCorrect
+      }
+    }).then(res => {
+      if (res && res.tongonDone) state.tongonDone[q.id] = res.tongonDone;
+      if (res && res.wrongPractice) state.wrongPractice[q.id] = res.wrongPractice;
+      updateGlobalBadges();
+    }).catch(() => {
+      showToast('Chưa lưu được lượt Tổng ôn 350 vào thiết bị.');
+    });
+  }
+
   function removeWrong(qId) {
     delete state.wrongPractice[qId];
     delete state.wrongExam[qId];
@@ -936,6 +1006,11 @@
       hPill.textContent = state.examHistory.length;
       hPill.className = 'tab-pill ' + (state.examHistory.length > 0 ? 'primary' : '');
     }
+    const toPill = document.getElementById('pill-tongon');
+    if (toPill) {
+      const toDoneCount = TONGON_QUESTIONS.filter(q => state.tongonDone[q.id] && state.tongonDone[q.id].attempts > 0).length;
+      toPill.textContent = toDoneCount > 0 ? (toDoneCount + '/' + TONGON_QUESTIONS.length) : String(TONGON_QUESTIONS.length || 350);
+    }
     renderCornerStatsWidget();
   }
 
@@ -951,6 +1026,17 @@
       bankDone++;
       totalAttempts += Number(p.attempts || 0);
       if (p.correct) bankCorrect++;
+    });
+
+    const tongonTotal = TONGON_QUESTIONS.length;
+    let tongonDoneCount = 0;
+    let tongonCorrectCount = 0;
+    TONGON_QUESTIONS.forEach(q => {
+      const tp = state.tongonDone[q.id];
+      if (!tp || !tp.attempts) return;
+      tongonDoneCount++;
+      totalAttempts += Number(tp.attempts || 0);
+      if (tp.correct) tongonCorrectCount++;
     });
 
     const secMap = (SECTION_QUIZZES && SECTION_QUIZZES.sections) ? SECTION_QUIZZES.sections : {};
@@ -976,15 +1062,18 @@
       if (qIds.length > 0 && secDone >= qIds.length) theorySectionsCompleted++;
     });
 
-    const combinedTotal = theorySlotsTotal + bankTotal;
-    const combinedDone = theoryDoneCount + bankDone;
-    const combinedCorrect = theoryCorrectCount + bankCorrect;
+    const combinedTotal = theorySlotsTotal + bankTotal + tongonTotal;
+    const combinedDone = theoryDoneCount + bankDone + tongonDoneCount;
+    const combinedCorrect = theoryCorrectCount + bankCorrect + tongonCorrectCount;
     const wrongUniqueCount = Object.keys(getCombinedWrongMap()).length;
 
     return {
       bankTotal,
       bankDone,
       bankCorrect,
+      tongonTotal,
+      tongonDoneCount,
+      tongonCorrectCount,
       theorySlotsTotal,
       theoryDoneCount,
       theoryCorrectCount,
@@ -1022,6 +1111,7 @@
         '<div class="csp-rows">' +
           '<div class="csp-row"><span>Ôn lý thuyết tại chỗ</span><strong>' + st.theoryDoneCount + '/' + st.theorySlotsTotal + ' · ' + st.theorySectionsCompleted + '/' + st.theorySectionsTotal + ' mục</strong></div>' +
           '<div class="csp-row"><span>Ngân hàng đề cũ (Tab 2)</span><strong>' + st.bankDone + '/' + st.bankTotal + ' câu</strong></div>' +
+          '<div class="csp-row"><span>Tổng ôn 350 (Tab 6)</span><strong>' + st.tongonDoneCount + '/' + st.tongonTotal + ' câu</strong></div>' +
           '<div class="csp-row' + (st.wrongUniqueCount > 0 ? ' is-danger' : '') + '"><span>Câu sai cần ôn (Tab 3)</span><strong>' + st.wrongUniqueCount + ' câu</strong></div>' +
         '</div>' +
         '<div class="csp-actions">' +
@@ -1100,6 +1190,7 @@
       captureTheoryScrollPosition();
     }
     if (state.mode === 'practice') saveCurrentPracticePosition();
+    if (state.mode === 'tongon') saveCurrentTongonPosition();
     if (state.mode === 'wrong') saveCurrentWrongPosition();
 
     state.mode = newMode;
@@ -1107,7 +1198,7 @@
     document.querySelectorAll('.mode-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === newMode);
     });
-    ['theory', 'practice', 'wrong', 'exam', 'history'].forEach(m => {
+    ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon'].forEach(m => {
       const el = document.getElementById('view-' + m);
       if (el) el.classList.toggle('hidden', m !== newMode);
     });
@@ -1117,6 +1208,10 @@
     } else if (newMode === 'practice') {
       syncPracticeSession({ resetOrder: false, forceFreshOptions: false });
       renderPractice();
+      if (!options.skipScrollTop) window.scrollTo({ top: 0, behavior: 'auto' });
+    } else if (newMode === 'tongon') {
+      syncTongonSession({ resetOrder: false, forceFreshOptions: false });
+      renderTongon();
       if (!options.skipScrollTop) window.scrollTo({ top: 0, behavior: 'auto' });
     } else if (newMode === 'wrong') {
       syncWrongSession(false);
@@ -2592,6 +2687,422 @@
   /* =====================================================================
      6. MODE 3: ÔN CÂU SAI
   ===================================================================== */
+  /* ---------- Mode 6: Tổng ôn 350 câu theo lộ trình SP1035 ---------- */
+  function getFilteredTongonQuestions() {
+    const f = state.tongonFilter || 'all';
+    let list;
+    if (f === 'all') list = TONGON_QUESTIONS.slice();
+    else if (f === 'stage1') list = TONGON_QUESTIONS.filter(q => q.stage === 1);
+    else if (f === 'stage2') list = TONGON_QUESTIONS.filter(q => q.stage === 2);
+    else if (f === 'stage3') list = TONGON_QUESTIONS.filter(q => q.stage === 3);
+    else if (f === 'flagged') list = TONGON_QUESTIONS.filter(q => !!state.flags[q.id]);
+    else if (f.startsWith('ch')) {
+      const chNum = parseInt(f.slice(2), 10);
+      list = TONGON_QUESTIONS.filter(q => q.chapter === chNum);
+    } else {
+      list = TONGON_QUESTIONS.slice();
+    }
+    if (state.tongonShuffleOrder) list = fisherYates(list);
+    return list;
+  }
+
+  function buildHydratedTongonItem(q, forceFreshOptions) {
+    let options;
+    if (!forceFreshOptions && Array.isArray(state.tongonOptionCache[q.id]) && state.tongonOptionCache[q.id].length === q.options.length) {
+      options = state.tongonOptionCache[q.id];
+    } else {
+      options = shuffleOptions(q.options);
+      state.tongonOptionCache[q.id] = options;
+    }
+    const prog = state.tongonDone[q.id];
+    if (prog && prog.attempts > 0) {
+      let pickedIdx = -1;
+      if (prog.lastSelectedText) pickedIdx = options.findIndex(o => o.text === prog.lastSelectedText);
+      if (pickedIdx === -1) pickedIdx = options.findIndex(o => !!o.is_correct === !!prog.correct);
+      if (pickedIdx === -1) pickedIdx = 0;
+      return { id: q.id, options, pickedIdx, submitted: true };
+    }
+    return { id: q.id, options, pickedIdx: null, submitted: false };
+  }
+
+  function syncTongonSession(opts) {
+    const options = opts || {};
+    const resetOrder = !!options.resetOrder;
+    const forceFreshOptions = !!options.forceFreshOptions;
+    const filtered = getFilteredTongonQuestions();
+
+    if (resetOrder || state.tongonList.length === 0) {
+      state.tongonList = filtered.map(q => buildHydratedTongonItem(q, forceFreshOptions));
+    } else {
+      const filteredIds = filtered.map(q => q.id);
+      const filteredSet = new Set(filteredIds);
+      const currentIds = state.tongonList.map(it => it.id);
+      const sameSet = !state.tongonShuffleOrder
+        ? (currentIds.length === filteredIds.length && currentIds.every((id, i) => id === filteredIds[i]))
+        : (currentIds.length === filteredIds.length && currentIds.every(id => filteredSet.has(id)));
+      if (sameSet) {
+        state.tongonList = state.tongonList.map(it => {
+          const q = Q_BY_ID[it.id];
+          return q ? buildHydratedTongonItem(q, forceFreshOptions) : it;
+        });
+      } else {
+        state.tongonList = filtered.map(q => buildHydratedTongonItem(q, forceFreshOptions));
+      }
+    }
+
+    if (state.tongonList.length === 0) {
+      state.tongonIdx = 0;
+      return;
+    }
+    const savedId = state.tongonPositions[state.tongonFilter];
+    if (savedId) {
+      const found = state.tongonList.findIndex(it => it.id === savedId);
+      if (found >= 0) { state.tongonIdx = found; return; }
+    }
+    const firstOpen = state.tongonList.findIndex(it => !it.submitted);
+    state.tongonIdx = firstOpen >= 0 ? firstOpen : 0;
+    saveCurrentTongonPosition();
+  }
+
+  function countTongonDone(list) {
+    let n = 0;
+    for (let i = 0; i < list.length; i++) {
+      const p = state.tongonDone[list[i].id];
+      if (p && p.attempts > 0) n++;
+    }
+    return n;
+  }
+
+  function renderTongon() {
+    const container = document.getElementById('view-tongon');
+    if (!container) return;
+
+    const flaggedCnt = TONGON_QUESTIONS.filter(q => !!state.flags[q.id]).length;
+    const allDone = countTongonDone(TONGON_QUESTIONS);
+    const s1List = TONGON_QUESTIONS.filter(q => q.stage === 1);
+    const s2List = TONGON_QUESTIONS.filter(q => q.stage === 2);
+    const s3List = TONGON_QUESTIONS.filter(q => q.stage === 3);
+    const s1Done = countTongonDone(s1List);
+    const s2Done = countTongonDone(s2List);
+    const s3Done = countTongonDone(s3List);
+
+    let optHtml = '<option value="all"' + (state.tongonFilter === 'all' ? ' selected' : '') + '>Toàn bộ 350 câu (' + allDone + '/' + TONGON_QUESTIONS.length + ' đã làm)</option>';
+    optHtml += '<option value="stage1"' + (state.tongonFilter === 'stage1' ? ' selected' : '') + '>Giai đoạn 1: Ch.1–2 (' + s1Done + '/' + s1List.length + ')</option>';
+    optHtml += '<option value="stage2"' + (state.tongonFilter === 'stage2' ? ' selected' : '') + '>Giai đoạn 2: Ch.3–4 (' + s2Done + '/' + s2List.length + ')</option>';
+    optHtml += '<option value="stage3"' + (state.tongonFilter === 'stage3' ? ' selected' : '') + '>Giai đoạn 3: Ch.5–7 (' + s3Done + '/' + s3List.length + ')</option>';
+    optHtml += '<option value="flagged"' + (state.tongonFilter === 'flagged' ? ' selected' : '') + '>★ Câu đã đánh dấu (' + flaggedCnt + ')</option>';
+    for (let c = 1; c <= 7; c++) {
+      const chList = TONGON_QUESTIONS.filter(q => q.chapter === c);
+      optHtml += '<option value="ch' + c + '"' + (state.tongonFilter === 'ch' + c ? ' selected' : '') + '>' + esc(CHAPTER_SHORT[c]) + ' (' + countTongonDone(chList) + '/' + chList.length + ')</option>';
+    }
+
+    const total = state.tongonList.length;
+    const unansweredCnt = state.tongonList.filter(x => !x.submitted).length;
+
+    let html = '<div class="card filter-bar">' +
+      '<div class="filter-group">' +
+        '<select class="select" id="tongon-filter-select" style="width:auto;min-width:250px;">' + optHtml + '</select>' +
+        '<button class="btn btn-xs' + (state.tongonFilter === 'flagged' ? ' btn-soft-warning' : '') + '" id="btn-to-flagged">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
+          'Đã đánh dấu (' + flaggedCnt + ')' +
+        '</button>' +
+        (unansweredCnt > 0 && total > 0 ? '<button class="btn btn-xs btn-soft-primary" id="btn-to-next-open">Tiếp câu chưa làm (' + unansweredCnt + ')</button>' : '') +
+        '<button class="btn btn-xs" id="btn-to-audit-toggle">' + (state.tongonAuditOpen ? 'Ẩn đánh giá lộ trình ▴' : 'Đánh giá &amp; lộ trình ▾') + '</button>' +
+      '</div>' +
+      '<div class="filter-group">' +
+        '<label class="switch-label">' +
+          '<input type="checkbox" class="switch-input" id="chk-to-shuffle"' + (state.tongonShuffleOrder ? ' checked' : '') + ' />' +
+          '<span class="switch-track"></span>' +
+          '<span>Tráo thứ tự câu</span>' +
+        '</label>' +
+        (total > 0 ? '<button class="btn btn-sm btn-danger" id="btn-to-reset-list">Làm lại mục này</button>' : '') +
+      '</div>' +
+    '</div>';
+
+    if (state.tongonAuditOpen) {
+      html += '<div class="tongon-audit-card">' +
+        '<div class="tongon-audit-head">' +
+          '<span class="tongon-audit-title">Đánh giá &amp; Chuẩn hóa bộ 350 câu theo lộ trình ôn thi SP1035</span>' +
+          '<button type="button" class="btn btn-xs" id="btn-to-audit-close">Đóng</button>' +
+        '</div>' +
+        '<div class="tongon-roadmap-grid">' +
+          '<button type="button" class="tongon-stage-pill' + (state.tongonFilter === 'stage1' ? ' active' : '') + '" data-to-stage="stage1"><strong>Giai đoạn 1 · Ch.1–2 (' + s1Done + '/100)</strong>Nền tảng CNXHKH, tiền đề, 3 phát kiến &amp; SMLS GCCN</button>' +
+          '<button type="button" class="tongon-stage-pill' + (state.tongonFilter === 'stage2' ? ' active' : '') + '" data-to-stage="stage2"><strong>Giai đoạn 2 · Ch.3–4 (' + s2Done + '/100)</strong>CNXH, TKQĐ, Cương lĩnh 1991/2011, Dân chủ &amp; Nhà nước</button>' +
+          '<button type="button" class="tongon-stage-pill' + (state.tongonFilter === 'stage3' ? ' active' : '') + '" data-to-stage="stage3"><strong>Giai đoạn 3 · Ch.5–7 (' + s3Done + '/150)</strong>Cơ cấu XH-GC, Liên minh, Dân tộc – Tôn giáo &amp; Gia đình</button>' +
+        '</div>' +
+        '<ul class="tongon-audit-list">' +
+          '<li><strong>Khớp đáp án gốc:</strong> 350/350 câu (0 câu lệch đáp án, 0 câu trùng lặp), mỗi chương 50 câu.</li>' +
+          '<li><strong>Đã chuẩn hóa 13 câu hỏi số thứ tự phương hướng</strong> (Câu 101, 107, 108, 115, 140, 146, 205, 225, 242, 248, 330, 331, 336) sang hỏi bản chất nội dung để phù hợp với thi trắc nghiệm trộn đáp án và tránh lệch thứ tự giữa Slide BK với Giáo trình K-2021.</li>' +
+          '<li><strong>Làm mượt 52 câu dẫn “theo slide”</strong> sang văn phong đề thi tự nhiên, riêng <strong>3 câu phân loại đặc thù Slide BK</strong> (Câu 052, 054, 095) giữ ghi chú rõ nguồn kèm <strong>cảnh báo khác biệt giữa Slide BK và Giáo trình K-2021</strong> trong phần giải thích.</li>' +
+          '<li><strong>Bổ sung giải thích đầy đủ cho 350/350 câu</strong> (đặc biệt các câu bẫy, tổ hợp (1)-(2)-(3)-(4) và câu đã chuẩn hóa); tiến độ tách riêng khỏi Tab 2 và câu sai tự gom vào Tab 3.</li>' +
+        '</ul>' +
+      '</div>';
+    }
+
+    if (total === 0) {
+      html += '<div class="card empty-state">' +
+        '<h3>Chưa có câu hỏi nào trong bộ lọc này</h3>' +
+        '<p>' + (state.tongonFilter === 'flagged' ? 'Bạn chưa đánh dấu câu nào trong bộ Tổng ôn 350.' : 'Không tìm thấy câu hỏi.') + '</p>' +
+        '<button class="btn btn-primary btn-sm" id="btn-to-back-all">Xem toàn bộ 350 câu</button>' +
+      '</div>';
+      container.innerHTML = html;
+      bindTongonTopEvents();
+      const bAll = document.getElementById('btn-to-back-all');
+      if (bAll) bAll.addEventListener('click', () => {
+        state.tongonFilter = 'all';
+        syncTongonSession({ resetOrder: true, forceFreshOptions: false });
+        saveWorkspaceSession(true);
+        renderTongon();
+      });
+      updateMobileActionBar();
+      return;
+    }
+
+    if (state.tongonIdx >= total) state.tongonIdx = total - 1;
+    const item = state.tongonList[state.tongonIdx];
+    const q = Q_BY_ID[item.id];
+    const isFlagged = !!state.flags[q.id];
+
+    let doneCnt = 0, rightCnt = 0, wrongCnt = 0;
+    state.tongonList.forEach(x => {
+      if (x.submitted) {
+        doneCnt++;
+        if (x.options[x.pickedIdx] && x.options[x.pickedIdx].is_correct) rightCnt++;
+        else wrongCnt++;
+      }
+    });
+    const pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
+
+    let qHtml = '<div class="card q-card">' +
+      '<div class="q-header">' +
+        '<div class="q-meta">' +
+          '<span class="q-num-badge">Câu ' + (state.tongonIdx + 1) + ' / ' + total + '</span>' +
+          '<span class="badge badge-normal">' + esc(q.id) + '</span>' +
+          '<span class="badge badge-primary">Chương ' + q.chapter + '</span>' +
+          '<span class="badge badge-purple">Giai đoạn ' + q.stage + '</span>' +
+          (q.edited_note ? '<span class="badge badge-medium" title="' + esc(q.edited_note) + '">Đã chuẩn hóa</span>' : '') +
+        '</div>' +
+        '<button class="flag-btn' + (isFlagged ? ' flagged' : '') + '" id="btn-to-flag">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
+          (isFlagged ? 'Đã đánh dấu' : 'Đánh dấu') +
+        '</button>' +
+      '</div>' +
+      '<p class="q-stem">' + esc(q.question) + '</p>' +
+      '<div class="opt-list">';
+
+    item.options.forEach((opt, idx) => {
+      let cls = 'opt-btn';
+      if (item.submitted) {
+        if (opt.is_correct) cls += ' correct';
+        else if (idx === item.pickedIdx) cls += ' wrong';
+      }
+      qHtml += '<button class="' + cls + '" data-to-opt="' + idx + '"' + (item.submitted ? ' disabled' : '') + '>' +
+        '<span class="opt-letter">' + LETTERS[idx] + '</span>' +
+        '<span class="opt-text">' + esc(opt.text) + (opt.pin_last ? '<span class="opt-pin-tag">Cố định D</span>' : '') + '</span>' +
+        '<span class="opt-kbd" title="' + OPT_KEY_TITLES[idx] + '">' + OPT_KEY_HINTS[idx] + '</span>' +
+      '</button>';
+    });
+    qHtml += '</div>';
+
+    if (item.submitted) {
+      const isCorrect = !!(item.options[item.pickedIdx] && item.options[item.pickedIdx].is_correct);
+      const correctIdx = item.options.findIndex(o => o.is_correct);
+      qHtml += '<div class="feedback-box ' + (isCorrect ? 'is-correct' : 'is-wrong') + '">' +
+        '<div class="feedback-status">' +
+          '<span>' + (isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng — Đáp án đúng là ' + LETTERS[correctIdx]) + '</span>' +
+          '<button class="btn btn-xs" id="btn-to-retry-one">Thử lại câu này</button>' +
+        '</div>' +
+        '<p class="feedback-exp"><strong>Giải thích:</strong> ' + esc(q.explanation) + '</p>' +
+        '<div class="feedback-ref"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span><strong>Nguồn:</strong> ' + esc(q.source_ref) + '</span></div>' +
+        (q.edited_note ? '<div class="tongon-edited-note">✎ ' + esc(q.edited_note) + '</div>' : '') +
+        (!isCorrect ? '<div class="sec-quiz-wrong-note"><span>✗ Đã tự động đưa vào mục “3. Ôn câu sai”</span><button type="button" class="btn btn-xs btn-soft-danger" id="btn-to-goto-wrong">Mở Ôn câu sai →</button></div>' : '') +
+      '</div>';
+    }
+
+    qHtml += '<div class="q-footer">' +
+      '<button class="btn btn-sm mobile-hide-btn" id="btn-to-prev"' + (state.tongonIdx === 0 ? ' disabled' : '') + '>← Câu trước</button>' +
+      shortcutHintHtml() +
+      '<button class="btn btn-primary btn-sm mobile-hide-btn" id="btn-to-next"' + (state.tongonIdx >= total - 1 ? ' disabled' : '') + '>Câu tiếp →</button>' +
+    '</div></div>';
+
+    let navHtml = '<aside class="card nav-panel' + (state.navDrawerOpen ? ' drawer-open' : '') + '">' +
+      drawerHeadHtml('Bảng điều hướng Tổng ôn 350') +
+      '<div style="font-weight:700;font-size:14px;margin-bottom:6px;">Bảng điều hướng câu hỏi</div>' +
+      '<div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:' + pct + '%;"></div></div>' +
+      '<div class="nav-stats">' +
+        '<div class="nav-stat-box"><div class="nav-stat-val">' + doneCnt + '/' + total + '</div><div class="nav-stat-lbl">Đã làm</div></div>' +
+        '<div class="nav-stat-box"><div class="nav-stat-val" style="color:var(--success);">' + rightCnt + '</div><div class="nav-stat-lbl">Đúng</div></div>' +
+        '<div class="nav-stat-box"><div class="nav-stat-val" style="color:var(--danger);">' + wrongCnt + '</div><div class="nav-stat-lbl">Sai</div></div>' +
+      '</div>' +
+      '<div class="nav-grid">';
+    state.tongonList.forEach((x, idx) => {
+      let cls = 'nav-cell';
+      if (idx === state.tongonIdx) cls += ' current';
+      if (x.submitted) {
+        const ok = x.options[x.pickedIdx] && x.options[x.pickedIdx].is_correct;
+        cls += ok ? ' st-correct' : ' st-wrong';
+      }
+      if (state.flags[x.id]) cls += ' is-flagged';
+      navHtml += '<button class="' + cls + '" data-to-jump="' + idx + '">' + (idx + 1) + '</button>';
+    });
+    navHtml += '</div>' +
+      '<div class="nav-legend">' +
+        '<span class="leg-item"><span class="leg-dot" style="background:var(--success);"></span>Đúng</span>' +
+        '<span class="leg-item"><span class="leg-dot" style="background:var(--danger);"></span>Sai</span>' +
+        '<span class="leg-item"><span class="leg-dot" style="background:#f59e0b;border-radius:50%;"></span>Đánh dấu</span>' +
+      '</div>' +
+    '</aside>';
+
+    html += '<div class="quiz-workspace">' + qHtml + navHtml + '</div>';
+    container.innerHTML = html;
+
+    bindTongonTopEvents();
+    container.querySelectorAll('[data-to-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (item.submitted) return;
+        const idx = parseInt(btn.dataset.toOpt, 10);
+        item.pickedIdx = idx;
+        item.submitted = true;
+        const chosen = item.options[idx];
+        const correctOpt = item.options.find(o => o.is_correct);
+        const isOk = !!(chosen && chosen.is_correct);
+        persistTongonAnswer(q, chosen ? chosen.text : '', correctOpt ? correctOpt.text : '', isOk);
+        renderTongon();
+        if (!isOk) showToast('Đã ghi nhận câu ' + q.id + ' vào mục “3. Ôn câu sai”!');
+      });
+    });
+    const retryBtn = document.getElementById('btn-to-retry-one');
+    if (retryBtn) retryBtn.addEventListener('click', () => {
+      delete state.tongonDone[q.id];
+      delete state.tongonOptionCache[q.id];
+      item.options = shuffleOptions(q.options);
+      state.tongonOptionCache[q.id] = item.options;
+      item.pickedIdx = null;
+      item.submitted = false;
+      updateGlobalBadges();
+      renderTongon();
+      apiFetch('/api/tongon/clear', { method: 'POST', body: { questionIds: [q.id] } }).then(res => {
+        if (res && res.state) applyServerState(res.state);
+      }).catch(() => {});
+    });
+    const gotoWrongBtn = document.getElementById('btn-to-goto-wrong');
+    if (gotoWrongBtn) gotoWrongBtn.addEventListener('click', () => doSwitchMode('wrong'));
+    document.getElementById('btn-to-flag').addEventListener('click', () => {
+      toggleFlag(q.id);
+      renderTongon();
+    });
+    document.getElementById('btn-to-prev').addEventListener('click', () => {
+      if (state.tongonIdx > 0) {
+        state.tongonIdx--;
+        saveCurrentTongonPosition();
+        saveWorkspaceSession(false);
+        renderTongon();
+      }
+    });
+    document.getElementById('btn-to-next').addEventListener('click', () => {
+      if (state.tongonIdx < total - 1) {
+        state.tongonIdx++;
+        saveCurrentTongonPosition();
+        saveWorkspaceSession(false);
+        renderTongon();
+      }
+    });
+    container.querySelectorAll('[data-to-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tongonIdx = parseInt(btn.dataset.toJump, 10);
+        saveCurrentTongonPosition();
+        saveWorkspaceSession(false);
+        closeNavDrawer();
+        renderTongon();
+      });
+    });
+    bindDrawerCloseButtons(container);
+    updateMobileActionBar();
+  }
+
+  function bindTongonTopEvents() {
+    const sel = document.getElementById('tongon-filter-select');
+    if (sel) sel.addEventListener('change', () => {
+      saveCurrentTongonPosition();
+      state.tongonFilter = sel.value;
+      syncTongonSession({ resetOrder: true, forceFreshOptions: false });
+      saveWorkspaceSession(true);
+      renderTongon();
+    });
+    const flBtn = document.getElementById('btn-to-flagged');
+    if (flBtn) flBtn.addEventListener('click', () => {
+      saveCurrentTongonPosition();
+      state.tongonFilter = state.tongonFilter === 'flagged' ? 'all' : 'flagged';
+      syncTongonSession({ resetOrder: true, forceFreshOptions: false });
+      saveWorkspaceSession(true);
+      renderTongon();
+    });
+    const nextOpenBtn = document.getElementById('btn-to-next-open');
+    if (nextOpenBtn) nextOpenBtn.addEventListener('click', () => {
+      const idx = state.tongonList.findIndex(x => !x.submitted);
+      if (idx >= 0) {
+        state.tongonIdx = idx;
+        saveCurrentTongonPosition();
+        saveWorkspaceSession(false);
+        renderTongon();
+      }
+    });
+    const auditBtn = document.getElementById('btn-to-audit-toggle');
+    if (auditBtn) auditBtn.addEventListener('click', () => {
+      state.tongonAuditOpen = !state.tongonAuditOpen;
+      renderTongon();
+    });
+    const auditCloseBtn = document.getElementById('btn-to-audit-close');
+    if (auditCloseBtn) auditCloseBtn.addEventListener('click', () => {
+      state.tongonAuditOpen = false;
+      renderTongon();
+    });
+    document.querySelectorAll('[data-to-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        saveCurrentTongonPosition();
+        state.tongonFilter = btn.dataset.toStage;
+        syncTongonSession({ resetOrder: true, forceFreshOptions: false });
+        saveWorkspaceSession(true);
+        renderTongon();
+      });
+    });
+    const shuf = document.getElementById('chk-to-shuffle');
+    if (shuf) shuf.addEventListener('change', () => {
+      state.tongonShuffleOrder = shuf.checked;
+      syncTongonSession({ resetOrder: true, forceFreshOptions: true });
+      saveWorkspaceSession(true);
+      renderTongon();
+    });
+    const resetBtn = document.getElementById('btn-to-reset-list');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      const ids = state.tongonList.map(x => x.id);
+      if (!ids.length) return;
+      openConfirm(
+        'Làm lại bộ câu đang lọc?',
+        'Tiến độ làm bài của ' + ids.length + ' câu trong bộ Tổng ôn 350 này sẽ được đặt lại. Tiến độ Tab 2, danh sách câu sai và lịch sử cũ vẫn được giữ nguyên.',
+        'Làm lại mục này',
+        async () => {
+          ids.forEach(id => {
+            delete state.tongonDone[id];
+            delete state.tongonOptionCache[id];
+          });
+          state.tongonIdx = 0;
+          delete state.tongonPositions[state.tongonFilter];
+          syncTongonSession({ resetOrder: true, forceFreshOptions: true });
+          updateGlobalBadges();
+          renderTongon();
+          saveWorkspaceSession(true);
+          try {
+            const res = await apiFetch('/api/tongon/clear', { method: 'POST', body: { questionIds: ids } });
+            if (res && res.state) applyServerState(res.state);
+            showToast('Đã đặt lại tiến độ ' + ids.length + ' câu!');
+          } catch (err) {
+            showToast('Lỗi đặt lại tiến độ: ' + err.message);
+          }
+        }
+      );
+    });
+  }
   function syncWrongSession(forceReshuffle) {
     const wrongMap = getCombinedWrongMap();
     let ids = Object.keys(wrongMap).filter(id => {
@@ -2701,12 +3212,14 @@
     }
 
     const isTheoryExtra = !!(q.section_id || q.id.startsWith('TQ'));
+    const isTongon = q.id.startsWith('TO');
     let qHtml = '<div class="card q-card">' +
       '<div class="q-header">' +
         '<div class="q-meta">' +
           '<span class="q-num-badge">Câu sai ' + (state.wrongIdx + 1) + ' / ' + total + '</span>' +
           '<span class="badge badge-high">' + esc(wSourceDetail) + '</span>' +
           (isTheoryExtra ? '<span class="badge badge-purple">Ôn lý thuyết' + (q.section_code ? ' · Mục ' + esc(q.section_code) : '') + '</span>' : '') +
+          (isTongon ? '<span class="badge badge-medium">Tổng ôn 350</span>' : '') +
           '<span class="badge badge-normal">' + esc(q.id) + '</span>' +
           '<span class="badge badge-primary">Chương ' + q.chapter + '</span>' +
         '</div>' +
@@ -4051,6 +4564,10 @@
           writeLocalJson(EXAM_DRAFT_STORAGE_KEY, null);
           state.practiceOptionCache = {};
           state.practicePositions = {};
+          state.tongonOptionCache = {};
+          state.tongonPositions = {};
+          state.tongonDone = {};
+          state.tongonFilter = 'all';
           state.wrongPositions = {};
           state.theoryScrollY = 0;
           state.theoryLastSectionId = '';
@@ -4251,6 +4768,16 @@
           const btn = document.querySelector('[data-p-opt="' + optIdx + '"]');
           if (btn) { e.preventDefault(); btn.click(); }
         }
+      } else if (state.mode === 'tongon' && state.tongonList.length > 0) {
+        const item = state.tongonList[state.tongonIdx];
+        if (isSpaceKey) { e.preventDefault(); goRelativeQuestion(e.shiftKey ? -1 : 1); }
+        else if (e.key === 'ArrowLeft' && state.tongonIdx > 0) { state.tongonIdx--; saveCurrentTongonPosition(); saveWorkspaceSession(false); renderTongon(); }
+        else if (e.key === 'ArrowRight' && state.tongonIdx < state.tongonList.length - 1) { state.tongonIdx++; saveCurrentTongonPosition(); saveWorkspaceSession(false); renderTongon(); }
+        else if (isFlagKey) { e.preventDefault(); toggleFlag(item.id); renderTongon(); }
+        else if (!item.submitted && optIdx !== -1) {
+          const btn = document.querySelector('[data-to-opt="' + optIdx + '"]');
+          if (btn) { e.preventDefault(); btn.click(); }
+        }
       } else if (state.mode === 'wrong' && state.wrongList.length > 0) {
         const item = state.wrongList[state.wrongIdx];
         if (isSpaceKey) { e.preventDefault(); goRelativeQuestion(e.shiftKey ? -1 : 1); }
@@ -4291,6 +4818,7 @@
     const flushOnLeave = () => {
       captureTheoryScrollPosition();
       saveCurrentPracticePosition();
+      saveCurrentTongonPosition();
       saveCurrentWrongPosition();
       flushWorkspaceSession(true);
       if (state.examScreen === 'running' && state.activeExam) {
@@ -4312,6 +4840,7 @@
       const payload = await apiFetch('/api/bootstrap');
       THEORY = payload.theory || { meta: {}, chapters: [] };
       QUESTIONS = Array.isArray(payload.questions) ? payload.questions : [];
+      TONGON_QUESTIONS = Array.isArray(payload.tongonQuestions) ? payload.tongonQuestions : [];
       SECTION_QUIZZES = payload.sectionQuizzes || { meta: {}, sections: {}, extra_questions: [] };
       EXTRA_QUESTIONS = Array.isArray(SECTION_QUIZZES.extra_questions) ? SECTION_QUIZZES.extra_questions : [];
       SEC_META_BY_ID = Object.create(null);
@@ -4323,6 +4852,7 @@
       Q_BY_ID = Object.create(null);
       QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
       EXTRA_QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
+      TONGON_QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
       FIXED_SETS = buildFixedSets();
       applyServerState(payload.state);
 
@@ -4354,6 +4884,7 @@
 
       updateGlobalBadges();
       syncPracticeSession({ resetOrder: true, forceFreshOptions: false });
+      syncTongonSession({ resetOrder: true, forceFreshOptions: false });
       doSwitchMode(state.mode, { skipScrollTop: true, skipSaveSession: true });
       connectSyncSocket();
     } catch (err) {
