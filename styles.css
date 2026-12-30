@@ -158,11 +158,11 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--border);
 }
 .mode-nav {
-  max-width: 1220px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 8px;
+  padding: 0 6px;
   display: flex;
-  gap: 2px;
+  gap: 1px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -2011,11 +2011,190 @@ mark.user-hl.has-note {
   .tongon-roadmap-grid { grid-template-columns: 1fr; }
 }
 .mode-tab {
-  padding: 12px 9px;
-  font-size: 13px;
-  gap: 5px;
+  padding: 11px 7px;
+  font-size: 12.5px;
+  gap: 4px;
+}
+.mode-tab svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 .mode-tab .tab-pill {
   padding: 0 5px;
+  font-size: 10.5px;
+  height: 18px;
+  min-width: 18px;
+}
+
+/* ==================== TAB 7: TỔNG ÔN 1H ==================== */
+.cram-sprint-bar {
+  margin-bottom: 12px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--primary-border);
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cram-sprint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cram-timer-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cram-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+.cram-timer-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.cram-timer-badge.is-running .cram-timer-val {
+  color: var(--success, #16a34a);
+}
+.cram-timer-badge.is-low .cram-timer-val {
+  color: var(--danger);
+}
+.cram-timer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cram-stats-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.cram-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.cram-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #10b981);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.cram-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+.cram-card .sec-body {
+  padding-top: 10px;
+}
+.cram-chapter-banner {
+  padding: 13px 16px;
+  margin-bottom: 10px;
+}
+.cram-chapter-banner h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.cram-chapter-banner .chapter-overview {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+}
+.cram-core-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.8px;
+  line-height: 1.52;
+  color: var(--text);
+}
+.cram-core-label {
+  color: var(--primary);
+  font-weight: 700;
+}
+.cram-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cram-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+.cram-traps {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--text);
+}
+.cram-traps-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--warning);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+.cram-trap-row + .cram-trap-row {
+  margin-top: 4px;
+}
+.cram-trap-vs {
+  font-weight: 800;
+  color: var(--danger);
+}
+.cram-ch-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.cram-quiz-box {
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .cram-sprint-bar { padding: 11px 12px; }
+  .cram-timer-val { font-size: 18px; }
 }

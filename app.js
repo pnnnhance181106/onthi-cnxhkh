@@ -123,6 +123,8 @@
   let THEORY = { meta: {}, chapters: [] };
   let QUESTIONS = [];
   let TONGON_QUESTIONS = [];
+  let CRAM_1H = { meta: {}, chapters: [] };
+  let CRAM_SEC_BY_ID = Object.create(null);
   let SECTION_QUIZZES = { meta: {}, sections: {}, extra_questions: [] };
   let EXTRA_QUESTIONS = [];
   let SEC_META_BY_ID = Object.create(null);
@@ -312,6 +314,9 @@
   let workspaceSaveTimer = null;
   let examDraftSaveTimer = null;
   let restoringTheoryScroll = false;
+  let restoringCramScroll = false;
+  let cramTimerInterval = null;
+  let cramTimerPersistCounter = 0;
 
   const state = {
     mode: 'theory',
@@ -366,6 +371,21 @@
     tongonList: [],
     tongonIdx: 0,
     tongonAuditOpen: false,
+
+    // Mode 7 Tổng ôn 1h state (separate from Mode 1 & Mode 2)
+    cramDone: {},
+    cramChapter: 0,
+    cramQuery: '',
+    cramCollapsed: {},
+    cramQuizOpen: {},
+    cramQuizIdx: {},
+    cramQuizView: {},
+    cramQuizOptionCache: {},
+    activeCramQuizSecId: '',
+    cramScrollY: 0,
+    cramLastSectionId: '',
+    cramRemainSec: 3600,
+    cramTimerRunning: false,
 
     // Mode 3 Wrong session state
     wrongFilterCh: 'all',
@@ -430,6 +450,15 @@
       tongonFilter: state.tongonFilter || 'all',
       tongonShuffleOrder: !!state.tongonShuffleOrder,
       tongonPositions: state.tongonPositions || {},
+      cramChapter: typeof state.cramChapter === 'number' ? state.cramChapter : 0,
+      cramQuery: state.cramQuery || '',
+      cramCollapsed: state.cramCollapsed || {},
+      cramQuizOpen: state.cramQuizOpen || {},
+      cramQuizIdx: state.cramQuizIdx || {},
+      cramQuizView: state.cramQuizView || {},
+      cramScrollY: Math.max(0, Math.round(state.cramScrollY || 0)),
+      cramLastSectionId: state.cramLastSectionId || '',
+      cramRemainSec: Math.max(0, Math.round(Number.isFinite(state.cramRemainSec) ? state.cramRemainSec : 3600)),
       updatedAt: Date.now()
     };
   }
@@ -489,6 +518,42 @@
           if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
         }
         setTimeout(() => { restoringTheoryScroll = false; }, 120);
+      });
+    });
+  }
+
+  function captureCramScrollPosition() {
+    if (state.mode !== 'cram' || restoringCramScroll) return;
+    state.cramScrollY = Math.max(0, Math.round(window.scrollY || 0));
+    const cards = document.querySelectorAll('#view-cram .sec-card');
+    let bestId = state.cramLastSectionId || '';
+    let bestDist = Infinity;
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.bottom > 110) {
+        const dist = Math.abs(rect.top - 120);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestId = card.dataset.secId || bestId;
+        }
+      }
+    });
+    state.cramLastSectionId = bestId;
+  }
+
+  function restoreCramScrollPosition() {
+    restoringCramScroll = true;
+    const targetY = Math.max(0, Math.round(state.cramScrollY || 0));
+    const secId = state.cramLastSectionId;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (targetY > 0) {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        } else if (secId) {
+          const el = document.querySelector('#view-cram [data-sec-id="' + secId + '"]');
+          if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        setTimeout(() => { restoringCramScroll = false; }, 120);
       });
     });
   }
@@ -574,7 +639,7 @@
 
   function applyWorkspaceSnapshot(ws) {
     if (!ws || typeof ws !== 'object') return;
-    const validModes = ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon'];
+    const validModes = ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon', 'cram'];
     if (validModes.includes(ws.mode)) state.mode = ws.mode;
     if (typeof ws.theoryChapter === 'number' && ws.theoryChapter >= 0 && ws.theoryChapter <= 7) {
       state.theoryChapter = ws.theoryChapter;
@@ -597,6 +662,17 @@
     if (typeof ws.tongonFilter === 'string' && ws.tongonFilter) state.tongonFilter = ws.tongonFilter;
     if (typeof ws.tongonShuffleOrder === 'boolean') state.tongonShuffleOrder = ws.tongonShuffleOrder;
     if (ws.tongonPositions && typeof ws.tongonPositions === 'object') state.tongonPositions = Object.assign({}, ws.tongonPositions);
+    if (typeof ws.cramChapter === 'number' && ws.cramChapter >= 0 && ws.cramChapter <= 7) state.cramChapter = ws.cramChapter;
+    if (typeof ws.cramQuery === 'string') state.cramQuery = ws.cramQuery;
+    if (ws.cramCollapsed && typeof ws.cramCollapsed === 'object') state.cramCollapsed = Object.assign({}, ws.cramCollapsed);
+    if (ws.cramQuizOpen && typeof ws.cramQuizOpen === 'object') state.cramQuizOpen = Object.assign({}, ws.cramQuizOpen);
+    if (ws.cramQuizIdx && typeof ws.cramQuizIdx === 'object') state.cramQuizIdx = Object.assign({}, ws.cramQuizIdx);
+    if (ws.cramQuizView && typeof ws.cramQuizView === 'object') state.cramQuizView = Object.assign({}, ws.cramQuizView);
+    if (typeof ws.cramScrollY === 'number') state.cramScrollY = Math.max(0, ws.cramScrollY);
+    if (typeof ws.cramLastSectionId === 'string') state.cramLastSectionId = ws.cramLastSectionId;
+    if (typeof ws.cramRemainSec === 'number' && Number.isFinite(ws.cramRemainSec)) {
+      state.cramRemainSec = Math.max(0, Math.min(3600, Math.round(ws.cramRemainSec)));
+    }
   }
 
   function restoreExamDraft(draft) {
@@ -770,6 +846,7 @@
     state.practiceDone = serverState.practiceDone || {};
     state.theoryDone = serverState.theoryDone || {};
     state.tongonDone = serverState.tongonDone || {};
+    state.cramDone = serverState.cramDone || {};
     state.highlights = Array.isArray(serverState.highlights) ? serverState.highlights : [];
     state.fixedScores = serverState.fixedScores || {};
     state.examHistory = Array.isArray(serverState.examHistory) ? serverState.examHistory : [];
@@ -956,6 +1033,44 @@
     });
   }
 
+  function persistCramAnswer(secId, q, selectedText, correctText, isCorrect) {
+    const key = secId + ':' + q.id;
+    const prev = state.cramDone[key] || { attempts: 0, correctCount: 0, wrongCount: 0 };
+    state.cramDone[key] = {
+      sectionId: secId,
+      questionId: q.id,
+      correct: isCorrect,
+      attempts: (prev.attempts || 0) + 1,
+      correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+      wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+      lastSelectedText: selectedText || '',
+      lastAnsweredAt: new Date().toISOString()
+    };
+    if (!isCorrect) {
+      if (!state.wrongPractice[q.id]) state.wrongPractice[q.id] = { count: 0, lastWrongAt: '' };
+      state.wrongPractice[q.id].count += 1;
+      state.wrongPractice[q.id].lastWrongAt = new Date().toISOString();
+    }
+    updateGlobalBadges();
+
+    apiFetch('/api/cram/answer', {
+      method: 'POST',
+      body: {
+        sectionId: secId,
+        questionId: q.id,
+        selectedText: selectedText || '',
+        correctText: correctText || '',
+        isCorrect: !!isCorrect
+      }
+    }).then(res => {
+      if (res && res.cramDone) state.cramDone[res.cramKey || key] = res.cramDone;
+      if (res && res.wrongPractice) state.wrongPractice[q.id] = res.wrongPractice;
+      updateGlobalBadges();
+    }).catch(() => {
+      showToast('Chưa lưu được lượt Tổng ôn 1h vào IndexedDB.');
+    });
+  }
+
   function removeWrong(qId) {
     delete state.wrongPractice[qId];
     delete state.wrongExam[qId];
@@ -1011,7 +1126,50 @@
       const toDoneCount = TONGON_QUESTIONS.filter(q => state.tongonDone[q.id] && state.tongonDone[q.id].attempts > 0).length;
       toPill.textContent = toDoneCount > 0 ? (toDoneCount + '/' + TONGON_QUESTIONS.length) : String(TONGON_QUESTIONS.length || 350);
     }
+    const crPill = document.getElementById('pill-cram');
+    if (crPill) {
+      const crStats = computeCramGlobalStats();
+      if (crStats.total > 0 && crStats.done >= crStats.total) {
+        crPill.textContent = crStats.done + '/' + crStats.total + ' ✓';
+        crPill.className = 'tab-pill primary';
+      } else if (crStats.done > 0) {
+        crPill.textContent = crStats.done + '/' + crStats.total;
+        crPill.className = 'tab-pill primary';
+      } else {
+        crPill.textContent = (CRAM_1H && CRAM_1H.meta && CRAM_1H.meta.total_minutes ? CRAM_1H.meta.total_minutes : 60) + 'p';
+        crPill.className = 'tab-pill primary';
+      }
+    }
     renderCornerStatsWidget();
+  }
+
+  function computeCramGlobalStats() {
+    let total = 0;
+    let done = 0;
+    let correct = 0;
+    let wrong = 0;
+    let sectionsTotal = 0;
+    let sectionsCompleted = 0;
+    const chs = (CRAM_1H && Array.isArray(CRAM_1H.chapters)) ? CRAM_1H.chapters : [];
+    chs.forEach(ch => {
+      (ch.sections || []).forEach(sec => {
+        sectionsTotal++;
+        const qids = Array.isArray(sec.question_ids) ? sec.question_ids.filter(id => !!Q_BY_ID[id]) : [];
+        let secDone = 0;
+        qids.forEach(qid => {
+          total++;
+          const cp = state.cramDone[sec.id + ':' + qid];
+          if (cp && cp.attempts > 0) {
+            done++;
+            secDone++;
+            if (cp.correct) correct++;
+            else wrong++;
+          }
+        });
+        if (qids.length > 0 && secDone >= qids.length) sectionsCompleted++;
+      });
+    });
+    return { total, done, correct, wrong, sectionsTotal, sectionsCompleted };
   }
 
   function computeCornerStats() {
@@ -1062,9 +1220,17 @@
       if (qIds.length > 0 && secDone >= qIds.length) theorySectionsCompleted++;
     });
 
-    const combinedTotal = theorySlotsTotal + bankTotal + tongonTotal;
-    const combinedDone = theoryDoneCount + bankDone + tongonDoneCount;
-    const combinedCorrect = theoryCorrectCount + bankCorrect + tongonCorrectCount;
+    const crStats = computeCramGlobalStats();
+    let cramAttempts = 0;
+    Object.keys(state.cramDone || {}).forEach(k => {
+      const cp = state.cramDone[k];
+      if (cp && cp.attempts > 0) cramAttempts += Number(cp.attempts || 0);
+    });
+    totalAttempts += cramAttempts;
+
+    const combinedTotal = theorySlotsTotal + bankTotal + tongonTotal + crStats.total;
+    const combinedDone = theoryDoneCount + bankDone + tongonDoneCount + crStats.done;
+    const combinedCorrect = theoryCorrectCount + bankCorrect + tongonCorrectCount + crStats.correct;
     const wrongUniqueCount = Object.keys(getCombinedWrongMap()).length;
 
     return {
@@ -1074,6 +1240,11 @@
       tongonTotal,
       tongonDoneCount,
       tongonCorrectCount,
+      cramSlotsTotal: crStats.total,
+      cramDoneCount: crStats.done,
+      cramCorrectCount: crStats.correct,
+      cramSectionsTotal: crStats.sectionsTotal,
+      cramSectionsCompleted: crStats.sectionsCompleted,
       theorySlotsTotal,
       theoryDoneCount,
       theoryCorrectCount,
@@ -1112,6 +1283,7 @@
           '<div class="csp-row"><span>Ôn lý thuyết tại chỗ</span><strong>' + st.theoryDoneCount + '/' + st.theorySlotsTotal + ' · ' + st.theorySectionsCompleted + '/' + st.theorySectionsTotal + ' mục</strong></div>' +
           '<div class="csp-row"><span>Ngân hàng đề cũ (Tab 2)</span><strong>' + st.bankDone + '/' + st.bankTotal + ' câu</strong></div>' +
           '<div class="csp-row"><span>Tổng ôn 350 (Tab 6)</span><strong>' + st.tongonDoneCount + '/' + st.tongonTotal + ' câu</strong></div>' +
+          '<div class="csp-row"><span>Tổng ôn 1h (Tab 7)</span><strong>' + st.cramDoneCount + '/' + st.cramSlotsTotal + ' · ' + st.cramSectionsCompleted + '/' + st.cramSectionsTotal + ' mục</strong></div>' +
           '<div class="csp-row' + (st.wrongUniqueCount > 0 ? ' is-danger' : '') + '"><span>Câu sai cần ôn (Tab 3)</span><strong>' + st.wrongUniqueCount + ' câu</strong></div>' +
         '</div>' +
         '<div class="csp-actions">' +
@@ -1185,9 +1357,16 @@
 
   function doSwitchMode(newMode, opts) {
     const options = opts || {};
-    // Capture theory scroll position before hiding it
+    // Capture theory/cram scroll position before hiding it
     if (state.mode === 'theory' && newMode !== 'theory') {
       captureTheoryScrollPosition();
+    }
+    if (state.mode === 'cram' && newMode !== 'cram') {
+      captureCramScrollPosition();
+      if (state.cramTimerRunning) {
+        pauseCramTimer();
+        showToast('Đã tạm dừng đồng hồ Tổng ôn 1h — quay lại tab 7 để tiếp tục.');
+      }
     }
     if (state.mode === 'practice') saveCurrentPracticePosition();
     if (state.mode === 'tongon') saveCurrentTongonPosition();
@@ -1198,13 +1377,16 @@
     document.querySelectorAll('.mode-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === newMode);
     });
-    ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon'].forEach(m => {
+    ['theory', 'practice', 'wrong', 'exam', 'history', 'tongon', 'cram'].forEach(m => {
       const el = document.getElementById('view-' + m);
       if (el) el.classList.toggle('hidden', m !== newMode);
     });
     if (newMode === 'theory') {
       renderTheory();
       restoreTheoryScrollPosition();
+    } else if (newMode === 'cram') {
+      renderCram();
+      restoreCramScrollPosition();
     } else if (newMode === 'practice') {
       syncPracticeSession({ resetOrder: false, forceFreshOptions: false });
       renderPractice();
@@ -1326,24 +1508,29 @@
     });
   }
 
-  function updateHlToolbarBadge() {
-    const cntEl = document.getElementById('hl-count-badge');
-    const clearBtn = document.getElementById('btn-hl-clear-view');
-    const viewEl = document.getElementById('view-theory');
-    if (!viewEl) return;
-    const secIds = new Set(Array.from(viewEl.querySelectorAll('.sec-card')).map(c => c.dataset.secId));
+  function getActiveHighlightViewEl() {
+    if (state.mode === 'cram') return document.getElementById('view-cram');
+    return document.getElementById('view-theory');
+  }
+
+  function updateHlToolbarBadge(viewEl) {
+    const targetView = viewEl || getActiveHighlightViewEl();
+    if (!targetView) return;
+    const isCram = targetView.id === 'view-cram';
+    const cntEl = document.getElementById(isCram ? 'cram-hl-count-badge' : 'hl-count-badge');
+    const clearBtn = document.getElementById(isCram ? 'btn-cram-hl-clear-view' : 'btn-hl-clear-view');
+    const secIds = new Set(Array.from(targetView.querySelectorAll('.sec-card')).map(c => c.dataset.secId));
     const count = state.highlights.filter(h => secIds.has(h.sectionId)).length;
     if (cntEl) cntEl.textContent = count > 0 ? String(count) : '0';
     if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
   }
 
-  function applyUserHighlightsInTheory() {
-    const viewEl = document.getElementById('view-theory');
+  function applyUserHighlightsInContainer(viewEl) {
     if (!viewEl) return;
     unwrapAllUserHighlights(viewEl);
     viewEl.classList.toggle('hl-pen-active', !!state.hlPenOn);
     if (!state.highlights.length) {
-      updateHlToolbarBadge();
+      updateHlToolbarBadge(viewEl);
       return;
     }
     state.highlights.forEach(hl => {
@@ -1352,15 +1539,27 @@
       if (!bodyEl) return;
       wrapFirstTextMatch(bodyEl, hl);
     });
-    updateHlToolbarBadge();
+    updateHlToolbarBadge(viewEl);
+  }
+
+  function applyUserHighlightsInTheory() {
+    applyUserHighlightsInContainer(document.getElementById('view-theory'));
+  }
+
+  function applyUserHighlightsInActiveView() {
+    applyUserHighlightsInContainer(getActiveHighlightViewEl());
   }
 
   function toggleHighlightPen() {
     state.hlPenOn = !state.hlPenOn;
-    const penBtn = document.getElementById('btn-hl-pen-toggle');
-    const viewEl = document.getElementById('view-theory');
-    if (penBtn) penBtn.classList.toggle('active', state.hlPenOn);
-    if (viewEl) viewEl.classList.toggle('hl-pen-active', state.hlPenOn);
+    ['btn-hl-pen-toggle', 'btn-cram-hl-pen-toggle'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.classList.toggle('active', state.hlPenOn);
+    });
+    ['view-theory', 'view-cram'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hl-pen-active', state.hlPenOn);
+    });
     if (state.hlPenOn) {
       showToast('Đã bật Bút tô màu (phím H) — bôi đen chữ để tô ngay!');
     } else {
@@ -1386,9 +1585,10 @@
       if (sel) sel.removeAllRanges();
     } catch (_) {}
     persistHighlightUpsert(hl);
-    applyUserHighlightsInTheory();
+    applyUserHighlightsInActiveView();
     if (withNote) {
-      const markEl = document.querySelector('#view-theory mark.user-hl[data-hl-id="' + hl.id + '"]');
+      const activeView = getActiveHighlightViewEl();
+      const markEl = activeView ? activeView.querySelector('mark.user-hl[data-hl-id="' + hl.id + '"]') : null;
       openHighlightPopover(hl.id, markEl ? markEl.getBoundingClientRect() : rect);
     }
   }
@@ -1483,7 +1683,7 @@
         const noteInput = document.getElementById('hl-pop-note-input');
         if (noteInput) hl.note = noteInput.value.trim();
         persistHighlightUpsert(hl);
-        applyUserHighlightsInTheory();
+        applyUserHighlightsInActiveView();
         pop.querySelectorAll('[data-hl-recolor]').forEach(s => s.classList.toggle('active', s.dataset.hlRecolor === hl.color));
       });
     });
@@ -1493,7 +1693,7 @@
       const noteInput = document.getElementById('hl-pop-note-input');
       hl.note = noteInput ? noteInput.value.trim() : '';
       persistHighlightUpsert(hl);
-      applyUserHighlightsInTheory();
+      applyUserHighlightsInActiveView();
       hideHighlightUi();
       showToast(hl.note ? 'Đã lưu ghi chú!' : 'Đã cập nhật tô màu!');
     });
@@ -1501,14 +1701,14 @@
     const delBtn = document.getElementById('btn-hl-pop-del');
     if (delBtn) delBtn.addEventListener('click', () => {
       persistHighlightDelete(hl.id);
-      applyUserHighlightsInTheory();
+      applyUserHighlightsInActiveView();
       hideHighlightUi();
       showToast('Đã xóa tô màu.');
     });
   }
 
   function handleTheorySelectionEnd() {
-    if (state.mode !== 'theory') return;
+    if (state.mode !== 'theory' && state.mode !== 'cram') return;
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return;
     const range = sel.getRangeAt(0);
@@ -1518,8 +1718,9 @@
     const startEl = range.startContainer.nodeType === 3 ? range.startContainer.parentElement : range.startContainer;
     const endEl = range.endContainer.nodeType === 3 ? range.endContainer.parentElement : range.endContainer;
     if (!startEl || !endEl) return;
-    const startSec = startEl.closest && startEl.closest('#view-theory .sec-card');
-    const endSec = endEl.closest && endEl.closest('#view-theory .sec-card');
+    const rootSel = state.mode === 'cram' ? '#view-cram .sec-card' : '#view-theory .sec-card';
+    const startSec = startEl.closest && startEl.closest(rootSel);
+    const endSec = endEl.closest && endEl.closest(rootSel);
     if (!startSec || startSec !== endSec) return;
     if (startEl.closest('.sec-quiz-box, .source-refs, .sec-head, button, input, textarea, select')) return;
     if (endEl.closest('.sec-quiz-box, .source-refs, .sec-head, button, input, textarea, select')) return;
@@ -2299,6 +2500,830 @@
     }
 
     applyUserHighlightsInTheory();
+  }
+
+  /* =====================================================================
+     4B. MODE 7: TỔNG ÔN CẤP TỐC 1 GIỜ (19 mục · 100 câu · đồng hồ 60 phút)
+  ===================================================================== */
+  function formatCramClock(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function updateCramTimerDom() {
+    const clockEl = document.getElementById('cram-timer-clock');
+    const badgeEl = document.getElementById('cram-timer-badge');
+    const barEl = document.getElementById('cram-timer-bar-fill');
+    const btnEl = document.getElementById('btn-cram-timer-toggle');
+    const remain = Math.max(0, Math.round(Number.isFinite(state.cramRemainSec) ? state.cramRemainSec : 3600));
+    if (clockEl) clockEl.textContent = formatCramClock(remain);
+    if (badgeEl) {
+      badgeEl.classList.toggle('is-running', !!state.cramTimerRunning && remain > 300);
+      badgeEl.classList.toggle('is-low', remain <= 300);
+    }
+    if (barEl) {
+      const elapsedPct = Math.min(100, Math.max(0, ((3600 - remain) / 3600) * 100));
+      barEl.style.width = elapsedPct.toFixed(1) + '%';
+    }
+    if (btnEl) {
+      btnEl.textContent = state.cramTimerRunning ? 'Tạm dừng' : (remain < 3600 && remain > 0 ? 'Tiếp tục' : 'Bắt đầu 60p');
+      btnEl.className = 'btn btn-xs ' + (state.cramTimerRunning ? 'btn-soft-danger' : 'btn-primary');
+    }
+  }
+
+  function pauseCramTimer() {
+    if (cramTimerInterval) {
+      clearInterval(cramTimerInterval);
+      cramTimerInterval = null;
+    }
+    state.cramTimerRunning = false;
+    cramTimerPersistCounter = 0;
+    updateCramTimerDom();
+    saveWorkspaceSession(false);
+  }
+
+  function startCramTimer() {
+    if (state.cramTimerRunning) return;
+    if (state.cramRemainSec <= 0) state.cramRemainSec = 3600;
+    state.cramTimerRunning = true;
+    cramTimerPersistCounter = 0;
+    updateCramTimerDom();
+    cramTimerInterval = setInterval(() => {
+      if (!state.cramTimerRunning) {
+        pauseCramTimer();
+        return;
+      }
+      state.cramRemainSec = Math.max(0, (Number(state.cramRemainSec) || 0) - 1);
+      cramTimerPersistCounter++;
+      updateCramTimerDom();
+      if (cramTimerPersistCounter >= 10) {
+        cramTimerPersistCounter = 0;
+        saveWorkspaceSession(false);
+      }
+      if (state.cramRemainSec <= 0) {
+        pauseCramTimer();
+        showToast('Hết 60 phút! Hãy rà lại các câu sai trong mục 3. Ôn câu sai.');
+      }
+    }, 1000);
+  }
+
+  function resetCramTimer() {
+    pauseCramTimer();
+    state.cramRemainSec = 3600;
+    updateCramTimerDom();
+    saveWorkspaceSession(true);
+    showToast('Đã đặt lại đồng hồ 60:00.');
+  }
+
+  function cramSectionMatchesQuery(sec, normQuery) {
+    if (!normQuery) return true;
+    const parts = [
+      sec.code, sec.title,
+      ...(sec.key_chips || []),
+      ...(sec.core_points || []).map(p => (p.label || '') + ' ' + (p.text || '')),
+      ...(sec.quick_traps || []).map(t => (t.vs || '') + ' ' + (t.note || ''))
+    ];
+    if (sec.quick_table) {
+      parts.push(sec.quick_table.title || '');
+      parts.push(...(sec.quick_table.headers || []));
+      (sec.quick_table.rows || []).forEach(r => parts.push(...r));
+    }
+    const hay = stripDiacritics(parts.join(' '));
+    const tokens = normQuery.split(/\s+/).filter(Boolean);
+    return tokens.every(tok => hay.indexOf(tok) !== -1);
+  }
+
+  function getCramQuizIds(secId) {
+    const sec = CRAM_SEC_BY_ID[secId];
+    if (!sec || !Array.isArray(sec.question_ids)) return [];
+    return sec.question_ids.filter(id => !!Q_BY_ID[id]);
+  }
+
+  function computeCramQuizStats(secId) {
+    const ids = getCramQuizIds(secId);
+    let done = 0;
+    let correct = 0;
+    let wrong = 0;
+    ids.forEach(id => {
+      const p = state.cramDone[secId + ':' + id];
+      if (p && p.attempts > 0) {
+        done++;
+        if (p.correct) correct++;
+        else wrong++;
+      }
+    });
+    return { ids, total: ids.length, done, correct, wrong };
+  }
+
+  function computeCramChapterStats(ch) {
+    let total = 0;
+    let done = 0;
+    (ch.sections || []).forEach(sec => {
+      const st = computeCramQuizStats(sec.id);
+      total += st.total;
+      done += st.done;
+    });
+    return { total, done };
+  }
+
+  function buildCramQuizItem(secId, qId, forceFreshOptions) {
+    const q = Q_BY_ID[qId];
+    if (!q) return null;
+    const cacheKey = secId + ':' + qId;
+    let options;
+    if (!forceFreshOptions && Array.isArray(state.cramQuizOptionCache[cacheKey]) && state.cramQuizOptionCache[cacheKey].length === q.options.length) {
+      options = state.cramQuizOptionCache[cacheKey];
+    } else {
+      options = shuffleOptions(q.options);
+      state.cramQuizOptionCache[cacheKey] = options;
+    }
+    const prog = state.cramDone[cacheKey];
+    if (prog && prog.attempts > 0) {
+      let pickedIdx = -1;
+      if (prog.lastSelectedText) {
+        pickedIdx = options.findIndex(o => o.text === prog.lastSelectedText);
+      }
+      if (pickedIdx === -1) {
+        pickedIdx = options.findIndex(o => !!o.is_correct === !!prog.correct);
+      }
+      if (pickedIdx === -1) pickedIdx = 0;
+      return { id: qId, options, pickedIdx, submitted: true };
+    }
+    return { id: qId, options, pickedIdx: null, submitted: false };
+  }
+
+  function renderCramQuizQuestionCardHtml(secId, q, item, qIdx, total, showKbdHints, includeResetAll, doneCount) {
+    const isFlagged = !!state.flags[q.id];
+    const isExtra = q.id.startsWith('TQ');
+    let html = '<div class="sec-quiz-qmeta">' +
+      '<div class="sec-quiz-qmeta-left">' +
+        '<span class="q-num-badge">Câu ' + (qIdx + 1) + ' / ' + total + '</span>' +
+        '<span class="badge ' + (isExtra ? 'badge-purple' : 'badge-normal') + '">' + (isExtra ? 'Giáo trình · ' : 'Đề cũ · ') + esc(q.id) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        '<button type="button" class="flag-btn' + (isFlagged ? ' flagged' : '') + '" data-cq-flag="' + esc(secId) + '" data-cq-qid="' + esc(q.id) + '">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
+          (isFlagged ? 'Đã gắn' : 'Đánh dấu') +
+        '</button>' +
+        (includeResetAll && doneCount > 0 ? '<button type="button" class="btn btn-xs" data-cq-reset-sec="' + esc(secId) + '">Làm lại ' + total + ' câu mục này</button>' : '') +
+      '</div>' +
+    '</div>' +
+    '<p class="sec-quiz-stem">' + esc(q.question) + '</p>' +
+    '<div class="sec-quiz-opts">';
+
+    item.options.forEach((opt, oi) => {
+      let cls = 'opt-btn';
+      if (item.submitted) {
+        if (opt.is_correct) cls += ' correct';
+        else if (oi === item.pickedIdx) cls += ' wrong';
+      }
+      html += '<button type="button" class="' + cls + '" data-cq-opt="' + oi + '" data-cq-sec="' + esc(secId) + '" data-cq-qid="' + esc(q.id) + '"' + (item.submitted ? ' disabled' : '') + '>' +
+        '<span class="opt-letter">' + LETTERS[oi] + '</span>' +
+        '<span class="opt-text">' + esc(opt.text) + (opt.pin_last ? '<span class="opt-pin-tag">Cố định D</span>' : '') + '</span>' +
+        (showKbdHints ? '<span class="opt-kbd" title="' + OPT_KEY_TITLES[oi] + '">' + OPT_KEY_HINTS[oi] + '</span>' : '') +
+      '</button>';
+    });
+    html += '</div>';
+
+    if (item.submitted) {
+      const isOk = !!(item.options[item.pickedIdx] && item.options[item.pickedIdx].is_correct);
+      const correctIdx = item.options.findIndex(o => o.is_correct);
+      html += '<div class="feedback-box ' + (isOk ? 'is-correct' : 'is-wrong') + '">' +
+        '<div class="feedback-status">' +
+          '<span>' + (isOk ? '✓ Chính xác!' : '✗ Chưa đúng — Đáp án đúng là ' + LETTERS[correctIdx]) + '</span>' +
+          '<button type="button" class="btn btn-xs" data-cq-retry-one="' + esc(secId) + '" data-cq-qid="' + esc(q.id) + '">Làm lại câu này</button>' +
+        '</div>' +
+        '<p class="feedback-exp"><strong>Giải thích:</strong> ' + esc(q.explanation) + '</p>' +
+        '<div class="feedback-ref"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span><strong>Nguồn:</strong> ' + esc(q.source_ref) + '</span></div>' +
+        (!isOk ? '<div class="sec-quiz-wrong-note"><span>✗ Đã tự động đưa vào mục “3. Ôn câu sai”</span><button type="button" class="btn btn-xs btn-soft-danger" data-cq-goto-wrong="1">Mở Ôn câu sai →</button></div>' : '') +
+      '</div>';
+    }
+    return html;
+  }
+
+  function renderCramQuizHeadPillHtml(secId) {
+    const st = computeCramQuizStats(secId);
+    if (st.total === 0) return '';
+    const cls = st.done >= st.total ? ' done' : (st.done > 0 ? ' in-progress' : '');
+    return '<span class="sec-quiz-head-pill' + cls + '" data-cq-head-pill="' + esc(secId) + '">Quiz: ' + st.done + '/' + st.total + (st.done >= st.total ? ' ✓' : '') + '</span>';
+  }
+
+  function renderCramQuizInnerHtml(secId) {
+    const st = computeCramQuizStats(secId);
+    if (st.total === 0) return '';
+    const isOpen = state.cramQuizOpen[secId] !== false;
+    const viewMode = state.cramQuizView[secId] === 'all' ? 'all' : 'single';
+    let idx = Number(state.cramQuizIdx[secId]);
+    if (!Number.isFinite(idx) || idx < 0) {
+      const firstOpen = st.ids.findIndex(id => !(state.cramDone[secId + ':' + id] && state.cramDone[secId + ':' + id].attempts > 0));
+      idx = firstOpen >= 0 ? firstOpen : 0;
+      state.cramQuizIdx[secId] = idx;
+    }
+    if (idx >= st.total) idx = st.total - 1;
+
+    let html = '<div class="sec-quiz-head">' +
+      '<div class="sec-quiz-title-group">' +
+        '<span class="sec-quiz-title">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' +
+          'Chốt nhanh (' + st.total + ' câu)' +
+        '</span>' +
+        '<span class="badge ' + (st.done >= st.total ? 'badge-success' : 'badge-primary') + '">' + st.done + '/' + st.total + ' đã làm</span>' +
+        (st.correct > 0 ? '<span class="badge badge-success">' + st.correct + ' đúng</span>' : '') +
+        (st.wrong > 0 ? '<span class="badge badge-high">' + st.wrong + ' sai</span>' : '') +
+      '</div>' +
+      '<div class="sec-quiz-controls">' +
+        (isOpen ? '<button type="button" class="btn btn-xs btn-soft-primary" data-cq-view-toggle="' + esc(secId) + '">' + (viewMode === 'all' ? 'Xem từng câu' : 'Xem cả ' + st.total + ' câu') + '</button>' : '') +
+        (isOpen && viewMode === 'all' && st.done > 0 ? '<button type="button" class="btn btn-xs" data-cq-reset-sec="' + esc(secId) + '">Làm lại</button>' : '') +
+        '<button type="button" class="btn btn-xs ' + (isOpen ? '' : 'btn-primary') + '" data-cq-toggle="' + esc(secId) + '">' +
+          (isOpen ? 'Thu gọn ▴' : 'Mở câu hỏi ▾') +
+        '</button>' +
+      '</div>' +
+    '</div>';
+
+    html += '<div class="sec-quiz-pills">';
+    st.ids.forEach((qid, i) => {
+      const p = state.cramDone[secId + ':' + qid];
+      let cls = 'sq-pill';
+      if (p && p.attempts > 0) cls += p.correct ? ' sq-correct' : ' sq-wrong';
+      if (isOpen && viewMode === 'single' && i === idx) cls += ' sq-current';
+      if (state.flags[qid]) cls += ' sq-flagged';
+      html += '<button type="button" class="' + cls + '" data-cq-jump="' + esc(secId) + '" data-cq-idx="' + i + '" title="Câu ' + (i + 1) + ' (' + esc(qid) + ')">' + (i + 1) + '</button>';
+    });
+    html += '</div>';
+
+    if (isOpen) {
+      if (viewMode === 'all') {
+        html += '<div class="sec-quiz-all-list">';
+        st.ids.forEach((qid, i) => {
+          const q = Q_BY_ID[qid];
+          const item = buildCramQuizItem(secId, qid, false);
+          if (!q || !item) return;
+          const statusCls = item.submitted
+            ? ((item.options[item.pickedIdx] && item.options[item.pickedIdx].is_correct) ? ' sq-item-correct' : ' sq-item-wrong')
+            : '';
+          html += '<div class="sec-quiz-all-item' + statusCls + '" data-cq-card="' + esc(secId + ':' + i) + '">' +
+            renderCramQuizQuestionCardHtml(secId, q, item, i, st.total, false, false, st.done) +
+          '</div>';
+        });
+        if (st.done >= st.total) {
+          html += '<div class="sec-quiz-complete-banner">' +
+            '<span>Xong ' + st.done + '/' + st.total + ' câu mục này (' + st.correct + ' đúng · ' + st.wrong + ' sai)!</span>' +
+            (st.wrong > 0 ? '<button type="button" class="btn btn-xs btn-soft-danger" data-cq-goto-wrong="1">Ôn lại câu sai →</button>' : '') +
+          '</div>';
+        }
+        html += '</div>';
+      } else {
+        const qId = st.ids[idx];
+        const q = Q_BY_ID[qId];
+        const item = buildCramQuizItem(secId, qId, false);
+        if (q && item) {
+          html += '<div class="sec-quiz-body">' +
+            renderCramQuizQuestionCardHtml(secId, q, item, idx, st.total, true, true, st.done);
+          if (st.done >= st.total) {
+            html += '<div class="sec-quiz-complete-banner">' +
+              '<span>Xong ' + st.done + '/' + st.total + ' câu mục này (' + st.correct + ' đúng · ' + st.wrong + ' sai)!</span>' +
+              (st.wrong > 0 ? '<button type="button" class="btn btn-xs btn-soft-danger" data-cq-goto-wrong="1">Ôn lại câu sai →</button>' : '') +
+            '</div>';
+          }
+          html += '<div class="sec-quiz-footer">' +
+            '<button type="button" class="btn btn-xs" data-cq-nav="' + esc(secId) + '" data-cq-delta="-1"' + (idx === 0 ? ' disabled' : '') + '>← Câu trước</button>' +
+            '<span class="sec-quiz-kbd-hint">Phím tắt: <kbd>A</kbd>–<kbd>D</kbd> · <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> · <kbd>Space</kbd> · <kbd>←</kbd><kbd>→</kbd> · <kbd>F</kbd></span>' +
+            '<button type="button" class="btn btn-xs btn-primary" data-cq-nav="' + esc(secId) + '" data-cq-delta="1"' + (idx >= st.total - 1 ? ' disabled' : '') + '>Câu tiếp →</button>' +
+          '</div></div>';
+        }
+      }
+    }
+    return html;
+  }
+
+  function renderCramQuizHtml(sec) {
+    const st = computeCramQuizStats(sec.id);
+    if (st.total === 0) return '';
+    return '<div class="sec-quiz-box cram-quiz-box" data-cq-box="' + esc(sec.id) + '">' + renderCramQuizInnerHtml(sec.id) + '</div>';
+  }
+
+  function getActiveCramQuizContext() {
+    if (state.mode !== 'cram') return null;
+    const boxes = Array.from(document.querySelectorAll('#view-cram [data-cq-box]'));
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const centerY = vh / 2;
+    const visible = [];
+    boxes.forEach(box => {
+      const secId = box.dataset.cqBox;
+      if (!secId) return;
+      const card = box.closest('.sec-card');
+      if (card && card.classList.contains('collapsed')) return;
+      if (state.cramQuizOpen[secId] === false) return;
+      if (state.cramQuizView[secId] === 'all') return;
+      const body = box.querySelector('.sec-quiz-body');
+      if (!body) return;
+      const rect = body.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      if (rect.bottom > 90 && rect.top < vh - 90) {
+        const boxCenter = (rect.top + rect.bottom) / 2;
+        visible.push({ secId, box, dist: Math.abs(boxCenter - centerY) });
+      }
+    });
+    if (!visible.length) return null;
+    let chosen = visible.find(v => v.secId === state.activeCramQuizSecId);
+    if (!chosen) {
+      visible.sort((a, b) => a.dist - b.dist);
+      chosen = visible[0];
+    }
+    const ids = getCramQuizIds(chosen.secId);
+    if (!ids.length) return null;
+    let idx = Number(state.cramQuizIdx[chosen.secId]) || 0;
+    if (idx < 0) idx = 0;
+    if (idx >= ids.length) idx = ids.length - 1;
+    const qId = ids[idx];
+    const item = buildCramQuizItem(chosen.secId, qId, false);
+    if (!item) return null;
+    return { secId: chosen.secId, box: chosen.box, idx, total: ids.length, qId, item };
+  }
+
+  function updateCramQuizKbdFocus() {
+    document.querySelectorAll('#view-cram .sec-quiz-box.is-kbd-active').forEach(el => el.classList.remove('is-kbd-active'));
+    const ctx = getActiveCramQuizContext();
+    if (ctx && ctx.box) ctx.box.classList.add('is-kbd-active');
+  }
+
+  function updateCramSprintSummaryDom() {
+    const el = document.getElementById('cram-stats-summary');
+    if (!el) return;
+    const st = computeCramGlobalStats();
+    el.innerHTML =
+      '<span class="badge badge-primary">' + st.done + '/' + st.total + ' câu</span>' +
+      '<span class="badge badge-success">' + st.correct + ' đúng</span>' +
+      (st.wrong > 0 ? '<span class="badge badge-high">' + st.wrong + ' sai</span>' : '') +
+      '<span class="badge badge-normal">' + st.sectionsCompleted + '/' + st.sectionsTotal + ' mục xong</span>';
+    document.querySelectorAll('#view-cram [data-cram-ch-pill]').forEach(pill => {
+      const chNum = parseInt(pill.dataset.cramChPill, 10);
+      const ch = (CRAM_1H.chapters || []).find(c => c.chapter_number === chNum);
+      if (!ch) return;
+      const cs = computeCramChapterStats(ch);
+      pill.textContent = cs.done + '/' + cs.total;
+      pill.className = 'badge ' + (cs.total > 0 && cs.done >= cs.total ? 'badge-success' : (cs.done > 0 ? 'badge-primary' : 'badge-normal'));
+    });
+  }
+
+  function bindCramQuizEvents(box, secId) {
+    if (!box) return;
+    box.addEventListener('pointerdown', () => {
+      state.activeCramQuizSecId = secId;
+      updateCramQuizKbdFocus();
+    }, { passive: true });
+
+    box.querySelectorAll('[data-cq-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const curOpen = state.cramQuizOpen[secId] !== false;
+        state.cramQuizOpen[secId] = !curOpen;
+        if (!curOpen) state.activeCramQuizSecId = secId;
+        saveWorkspaceSession(false);
+        refreshCramQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-cq-view-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cur = state.cramQuizView[secId] === 'all' ? 'all' : 'single';
+        state.cramQuizView[secId] = cur === 'all' ? 'single' : 'all';
+        state.activeCramQuizSecId = secId;
+        saveWorkspaceSession(false);
+        refreshCramQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-cq-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetIdx = parseInt(btn.dataset.cqIdx, 10) || 0;
+        state.cramQuizIdx[secId] = targetIdx;
+        state.cramQuizOpen[secId] = true;
+        state.activeCramQuizSecId = secId;
+        saveWorkspaceSession(false);
+        if (state.cramQuizView[secId] === 'all') {
+          const cardEl = box.querySelector('[data-cq-card="' + secId + ':' + targetIdx + '"]');
+          if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          else refreshCramQuizDom(secId);
+        } else {
+          refreshCramQuizDom(secId);
+        }
+      });
+    });
+
+    box.querySelectorAll('[data-cq-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const delta = parseInt(btn.dataset.cqDelta, 10) || 0;
+        const ids = getCramQuizIds(secId);
+        const cur = Number(state.cramQuizIdx[secId]) || 0;
+        const next = Math.min(Math.max(0, cur + delta), Math.max(0, ids.length - 1));
+        state.cramQuizIdx[secId] = next;
+        state.activeCramQuizSecId = secId;
+        saveWorkspaceSession(false);
+        refreshCramQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-cq-flag]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeCramQuizSecId = secId;
+        toggleFlag(btn.dataset.cqQid);
+        refreshCramQuizDom(secId);
+      });
+    });
+
+    box.querySelectorAll('[data-cq-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.cqQid;
+        const oi = parseInt(btn.dataset.cqOpt, 10);
+        const q = Q_BY_ID[qId];
+        const item = buildCramQuizItem(secId, qId, false);
+        if (!q || !item || item.submitted) return;
+        state.activeCramQuizSecId = secId;
+        const chosen = item.options[oi];
+        const correctOpt = item.options.find(o => o.is_correct);
+        const isOk = !!(chosen && chosen.is_correct);
+        persistCramAnswer(secId, q, chosen ? chosen.text : '', correctOpt ? correctOpt.text : '', isOk);
+        refreshCramQuizDom(secId);
+        if (!isOk) showToast('Đã ghi nhận câu ' + qId + ' vào mục “3. Ôn câu sai”!');
+      });
+    });
+
+    box.querySelectorAll('[data-cq-retry-one]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.cqQid;
+        state.activeCramQuizSecId = secId;
+        delete state.cramDone[secId + ':' + qId];
+        delete state.cramQuizOptionCache[secId + ':' + qId];
+        updateGlobalBadges();
+        refreshCramQuizDom(secId);
+        apiFetch('/api/cram/clear', {
+          method: 'POST',
+          body: { sectionId: secId, questionIds: [qId] }
+        }).then(res => {
+          if (res && res.state) applyServerState(res.state);
+          refreshCramQuizDom(secId);
+        }).catch(() => {
+          showToast('Chưa đồng bộ được thao tác làm lại câu này.');
+        });
+      });
+    });
+
+    box.querySelectorAll('[data-cq-reset-sec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ids = getCramQuizIds(secId);
+        if (!ids.length) return;
+        openConfirm(
+          'Làm lại câu hỏi mục này?',
+          'Trạng thái đã chọn của ' + ids.length + ' câu chốt nhanh trong mục này sẽ được đặt lại. Tiến độ Tab 1, Tab 2, danh sách câu sai và lịch sử cũ vẫn được giữ nguyên.',
+          'Làm lại',
+          async () => {
+            ids.forEach(id => {
+              delete state.cramDone[secId + ':' + id];
+              delete state.cramQuizOptionCache[secId + ':' + id];
+            });
+            state.cramQuizIdx[secId] = 0;
+            state.activeCramQuizSecId = secId;
+            updateGlobalBadges();
+            refreshCramQuizDom(secId);
+            saveWorkspaceSession(false);
+            try {
+              const res = await apiFetch('/api/cram/clear', {
+                method: 'POST',
+                body: { sectionId: secId, questionIds: ids }
+              });
+              if (res && res.state) applyServerState(res.state);
+              refreshCramQuizDom(secId);
+              showToast('Đã làm mới câu hỏi của mục này!');
+            } catch (err) {
+              showToast('Lỗi làm mới tiến độ: ' + err.message);
+            }
+          }
+        );
+      });
+    });
+
+    box.querySelectorAll('[data-cq-goto-wrong]').forEach(btn => {
+      btn.addEventListener('click', () => doSwitchMode('wrong'));
+    });
+  }
+
+  function refreshCramQuizDom(secId) {
+    const box = document.querySelector('#view-cram [data-cq-box="' + secId + '"]');
+    if (box) {
+      box.innerHTML = renderCramQuizInnerHtml(secId);
+      bindCramQuizEvents(box, secId);
+    }
+    const headPill = document.querySelector('#view-cram [data-cq-head-pill="' + secId + '"]');
+    if (headPill) {
+      const st = computeCramQuizStats(secId);
+      headPill.textContent = 'Quiz: ' + st.done + '/' + st.total + (st.done >= st.total ? ' ✓' : '');
+      headPill.className = 'sec-quiz-head-pill' + (st.done >= st.total ? ' done' : (st.done > 0 ? ' in-progress' : ''));
+    }
+    updateCramSprintSummaryDom();
+    updateCramQuizKbdFocus();
+  }
+
+  function refreshAllVisibleCramQuizzes() {
+    document.querySelectorAll('#view-cram [data-cq-box]').forEach(box => {
+      const sid = box.dataset.cqBox;
+      if (sid) refreshCramQuizDom(sid);
+    });
+  }
+
+  function renderCramCard(sec, query) {
+    const isCollapsed = !!state.cramCollapsed[sec.id];
+    const prioCls = sec.priority === 'high' ? 'prio-high' : (sec.priority === 'medium' ? 'prio-medium' : 'prio-normal');
+    const prioBadge = sec.priority === 'high'
+      ? '<span class="badge badge-high">★ Trọng tâm</span>'
+      : '<span class="badge badge-medium">◆ Nên nắm chắc</span>';
+
+    let bodyHtml = '';
+    if (sec.core_points && sec.core_points.length) {
+      bodyHtml += '<ul class="cram-core-list">' +
+        sec.core_points.map(p =>
+          '<li>' + (p.label ? '<span class="cram-core-label">' + highlightMatch(p.label, query) + ':</span> ' : '') + highlightMatch(p.text, query) + '</li>'
+        ).join('') +
+      '</ul>';
+    }
+
+    if (sec.key_chips && sec.key_chips.length) {
+      bodyHtml += '<div class="cram-chips">' +
+        sec.key_chips.map(ch => '<span class="cram-chip">' + highlightMatch(ch, query) + '</span>').join('') +
+      '</div>';
+    }
+
+    if (sec.quick_table && sec.quick_table.rows && sec.quick_table.rows.length) {
+      const t = sec.quick_table;
+      const ths = (t.headers || []).map(h => '<th>' + highlightMatch(h, query) + '</th>').join('');
+      const trs = (t.rows || []).map(r => '<tr>' + r.map(c => '<td>' + highlightMatch(c, query) + '</td>').join('') + '</tr>').join('');
+      bodyHtml += '<div class="sec-block" style="margin-top:10px;"><div class="comp-table-title">' + highlightMatch(t.title || '', query) + '</div><div class="table-wrap"><table class="comp-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div></div>';
+    }
+
+    if (sec.quick_traps && sec.quick_traps.length) {
+      bodyHtml += '<div class="cram-traps"><div class="cram-traps-title">⚡ Bẫy đề thi cần tránh</div>' +
+        sec.quick_traps.map(tr =>
+          '<div class="cram-trap-row"><span class="cram-trap-vs">' + highlightMatch(tr.vs, query) + ':</span> ' + highlightMatch(tr.note, query) + '</div>'
+        ).join('') +
+      '</div>';
+    }
+
+    bodyHtml += renderCramQuizHtml(sec);
+
+    return '<article class="card sec-card cram-card ' + prioCls + (isCollapsed ? ' collapsed' : '') + '" data-sec-id="' + esc(sec.id) + '">' +
+      '<div class="sec-head" data-toggle-cram-sec="' + esc(sec.id) + '">' +
+        '<div class="sec-title-wrap">' +
+          '<div class="sec-badges">' +
+            '<span class="sec-code">' + esc(sec.code) + '</span>' +
+            '<span class="cram-time-pill">⏱ ~' + esc(sec.minutes) + ' phút</span>' +
+            prioBadge +
+            renderCramQuizHeadPillHtml(sec.id) +
+          '</div>' +
+          '<h3 class="sec-title">' + highlightMatch(sec.title, query) + '</h3>' +
+        '</div>' +
+        '<svg class="ico sec-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</div>' +
+      '<div class="sec-body">' + bodyHtml + '</div>' +
+    '</article>';
+  }
+
+  function renderCram() {
+    closeNavDrawer();
+    updateMobileActionBar();
+    const container = document.getElementById('view-cram');
+    if (!container) return;
+    const chapters = (CRAM_1H && Array.isArray(CRAM_1H.chapters)) ? CRAM_1H.chapters : [];
+    if (!chapters.length) {
+      container.innerHTML = '<div class="card empty-state"><h3>Chưa có dữ liệu Tổng ôn 1h</h3><p>Hãy kiểm tra file cram_1h.json hoặc khởi động lại server Python.</p></div>';
+      return;
+    }
+
+    const query = state.cramQuery || '';
+    const normQuery = stripDiacritics(query.trim());
+    const globalStats = computeCramGlobalStats();
+    const totalMins = (CRAM_1H.meta && CRAM_1H.meta.total_minutes) || 60;
+
+    let sideHtml = '<aside class="card theory-sidebar"><div class="sidebar-title">Lộ trình 60 phút</div><div class="theory-ch-list">';
+    sideHtml += '<button class="ch-nav-btn' + (state.cramChapter === 0 && !normQuery ? ' active' : '') + '" data-cr-ch="0">' +
+      '<div class="ch-nav-top"><span>Tất cả 7 chương</span><span class="badge badge-primary">' + totalMins + 'p · ' + globalStats.sectionsTotal + ' mục</span></div>' +
+      '<div class="ch-nav-name">Đọc liền mạch toàn bộ (' + globalStats.done + '/' + globalStats.total + ' câu)</div></button>';
+
+    chapters.forEach(ch => {
+      const active = !normQuery && state.cramChapter === ch.chapter_number;
+      const cs = computeCramChapterStats(ch);
+      sideHtml += '<button class="ch-nav-btn' + (active ? ' active' : '') + '" data-cr-ch="' + ch.chapter_number + '">' +
+        '<div class="ch-nav-top"><span>Chương ' + ch.chapter_number + ' · ' + ch.minutes + 'p</span>' +
+          '<span class="badge ' + (cs.total > 0 && cs.done >= cs.total ? 'badge-success' : (cs.done > 0 ? 'badge-primary' : 'badge-normal')) + '" data-cram-ch-pill="' + ch.chapter_number + '">' + cs.done + '/' + cs.total + '</span>' +
+        '</div>' +
+        '<div class="ch-nav-name">' + esc(ch.short_title || ch.title) + '</div></button>';
+    });
+    sideHtml += '</div></aside>';
+
+    const remain = Math.max(0, Math.round(Number.isFinite(state.cramRemainSec) ? state.cramRemainSec : 3600));
+    const elapsedPct = Math.min(100, Math.max(0, ((3600 - remain) / 3600) * 100));
+
+    let mainHtml = '<div>';
+    mainHtml += '<div class="cram-sprint-bar">' +
+      '<div class="cram-sprint-top">' +
+        '<div class="cram-timer-group">' +
+          '<div class="cram-timer-badge' + (state.cramTimerRunning && remain > 300 ? ' is-running' : '') + (remain <= 300 ? ' is-low' : '') + '" id="cram-timer-badge">' +
+            '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+            '<span class="cram-timer-val" id="cram-timer-clock">' + formatCramClock(remain) + '</span>' +
+          '</div>' +
+          '<div class="cram-timer-actions">' +
+            '<button type="button" class="btn btn-xs ' + (state.cramTimerRunning ? 'btn-soft-danger' : 'btn-primary') + '" id="btn-cram-timer-toggle">' +
+              (state.cramTimerRunning ? 'Tạm dừng' : (remain < 3600 && remain > 0 ? 'Tiếp tục' : 'Bắt đầu 60p')) +
+            '</button>' +
+            '<button type="button" class="btn btn-xs" id="btn-cram-timer-reset">Đặt lại 60p</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cram-stats-summary" id="cram-stats-summary">' +
+          '<span class="badge badge-primary">' + globalStats.done + '/' + globalStats.total + ' câu</span>' +
+          '<span class="badge badge-success">' + globalStats.correct + ' đúng</span>' +
+          (globalStats.wrong > 0 ? '<span class="badge badge-high">' + globalStats.wrong + ' sai</span>' : '') +
+          '<span class="badge badge-normal">' + globalStats.sectionsCompleted + '/' + globalStats.sectionsTotal + ' mục xong</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cram-progress-track"><div class="cram-progress-fill" id="cram-timer-bar-fill" style="width:' + elapsedPct.toFixed(1) + '%;"></div></div>' +
+    '</div>';
+
+    mainHtml += '<div class="card theory-toolbar">' +
+      '<div class="search-box">' +
+        '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+        '<input type="text" class="input" id="cram-search-input" value="' + esc(query) + '" placeholder="Tìm nhanh từ khóa, con số, bẫy đề trong bản rút gọn 1 giờ..." />' +
+        (query ? '<button class="search-clear" id="btn-cram-clear-search" title="Xóa từ khóa">&times;</button>' : '') +
+      '</div>' +
+      '<button class="btn btn-sm" id="btn-cram-toggle-collapse-all">Thu gọn / Mở tất cả</button>' +
+      '<div class="hl-toolbar-wrap">' +
+        '<button type="button" class="btn btn-sm hl-pen-btn' + (state.hlPenOn ? ' active' : '') + '" id="btn-cram-hl-pen-toggle" title="Phím tắt: H — Bật/tắt bút tô màu">' +
+          '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+          '<span>Bút tô màu (H)</span>' +
+          '<span class="badge badge-normal" id="cram-hl-count-badge">0</span>' +
+        '</button>' +
+        '<div class="hl-swatch-row">' +
+          HL_COLORS.map(c =>
+            '<button type="button" class="hl-swatch' + (state.hlPenColor === c.key ? ' active' : '') + '" data-cram-hl-pen-color="' + c.key + '" title="Màu bút: ' + c.label + '"></button>'
+          ).join('') +
+        '</div>' +
+        '<button type="button" class="btn btn-xs btn-soft-danger hidden" id="btn-cram-hl-clear-view" title="Xóa các đoạn tô màu đang hiển thị">Xóa màu</button>' +
+      '</div>' +
+    '</div>';
+
+    const searchAllActive = normQuery.length > 0;
+    const targetChapters = (searchAllActive || state.cramChapter === 0)
+      ? chapters
+      : chapters.filter(c => c.chapter_number === state.cramChapter);
+
+    let renderedSections = 0;
+    let contentHtml = '';
+    targetChapters.forEach(ch => {
+      const matched = (ch.sections || []).filter(sec => cramSectionMatchesQuery(sec, normQuery));
+      if (searchAllActive && matched.length === 0) return;
+      const cs = computeCramChapterStats(ch);
+      contentHtml += '<div class="card chapter-banner cram-chapter-banner">' +
+        '<h2>' + esc(ch.title) + '</h2>' +
+        '<div class="chapter-meta cram-ch-meta">' +
+          '<span class="cram-time-pill">⏱ ' + ch.minutes + ' phút</span>' +
+          '<span class="badge badge-primary">' + cs.done + '/' + cs.total + ' câu chốt</span>' +
+          '<button class="btn btn-xs btn-soft-primary" data-cram-open-full-theory="' + ch.chapter_number + '">Xem bản chi tiết (Tab 1) →</button>' +
+        '</div>' +
+        '<p class="chapter-overview">' + esc(ch.summary || '') + '</p>' +
+      '</div>';
+
+      matched.forEach(sec => {
+        renderedSections++;
+        contentHtml += renderCramCard(sec, query);
+      });
+    });
+
+    if (searchAllActive && renderedSections === 0) {
+      contentHtml = '<div class="card empty-state">' +
+        '<h3>Không tìm thấy kết quả cho “' + esc(query) + '”</h3>' +
+        '<p>Thử rút ngắn từ khóa hoặc chuyển sang Tab 1 (Cẩm nang lý thuyết đầy đủ).</p>' +
+      '</div>';
+    }
+
+    mainHtml += contentHtml + '</div>';
+    container.innerHTML = '<div class="theory-layout">' + sideHtml + mainHtml + '</div>';
+
+    container.querySelectorAll('[data-cr-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cramChapter = parseInt(btn.dataset.crCh, 10) || 0;
+        state.cramQuery = '';
+        state.cramScrollY = 0;
+        state.cramLastSectionId = '';
+        saveWorkspaceSession(true);
+        renderCram();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    });
+
+    const tToggle = document.getElementById('btn-cram-timer-toggle');
+    if (tToggle) tToggle.addEventListener('click', () => {
+      if (state.cramTimerRunning) pauseCramTimer();
+      else startCramTimer();
+    });
+    const tReset = document.getElementById('btn-cram-timer-reset');
+    if (tReset) tReset.addEventListener('click', resetCramTimer);
+
+    const searchInput = document.getElementById('cram-search-input');
+    if (searchInput) {
+      let debounceTimer = null;
+      searchInput.addEventListener('input', () => {
+        const val = searchInput.value;
+        const pos = searchInput.selectionStart;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          state.cramQuery = val;
+          saveWorkspaceSession(false);
+          renderCram();
+          const el = document.getElementById('cram-search-input');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
+        }, 160);
+      });
+    }
+    const clearSearch = document.getElementById('btn-cram-clear-search');
+    if (clearSearch) clearSearch.addEventListener('click', () => {
+      state.cramQuery = '';
+      saveWorkspaceSession(false);
+      renderCram();
+    });
+
+    const colAllBtn = document.getElementById('btn-cram-toggle-collapse-all');
+    if (colAllBtn) colAllBtn.addEventListener('click', () => {
+      const cards = container.querySelectorAll('.sec-card');
+      const anyOpen = Array.from(cards).some(c => !c.classList.contains('collapsed'));
+      cards.forEach(c => {
+        const sid = c.dataset.secId;
+        state.cramCollapsed[sid] = anyOpen;
+        c.classList.toggle('collapsed', anyOpen);
+      });
+      saveWorkspaceSession(false);
+    });
+
+    container.querySelectorAll('[data-toggle-cram-sec]').forEach(head => {
+      head.addEventListener('click', () => {
+        const sid = head.dataset.toggleCramSec;
+        const card = head.closest('.sec-card');
+        const next = !card.classList.contains('collapsed');
+        state.cramCollapsed[sid] = next;
+        card.classList.toggle('collapsed', next);
+        saveWorkspaceSession(false);
+      });
+    });
+
+    container.querySelectorAll('[data-cram-open-full-theory]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theoryChapter = parseInt(btn.dataset.cramOpenFullTheory, 10) || 1;
+        state.theoryPrevChapter = state.theoryChapter;
+        state.theoryQuery = '';
+        state.theoryScrollY = 0;
+        doSwitchMode('theory');
+      });
+    });
+
+    container.querySelectorAll('[data-cq-box]').forEach(box => {
+      bindCramQuizEvents(box, box.dataset.cqBox);
+    });
+
+    const penBtn = document.getElementById('btn-cram-hl-pen-toggle');
+    if (penBtn) penBtn.addEventListener('click', toggleHighlightPen);
+    container.querySelectorAll('[data-cram-hl-pen-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.hlPenColor = btn.dataset.cramHlPenColor;
+        container.querySelectorAll('[data-cram-hl-pen-color]').forEach(s => s.classList.toggle('active', s.dataset.cramHlPenColor === state.hlPenColor));
+        if (!state.hlPenOn) {
+          state.hlPenOn = true;
+          if (penBtn) penBtn.classList.add('active');
+          container.classList.add('hl-pen-active');
+        }
+      });
+    });
+    const clearHlBtn = document.getElementById('btn-cram-hl-clear-view');
+    if (clearHlBtn) {
+      clearHlBtn.addEventListener('click', () => {
+        const secIds = Array.from(container.querySelectorAll('.sec-card')).map(c => c.dataset.secId).filter(Boolean);
+        const targetCount = state.highlights.filter(h => secIds.includes(h.sectionId)).length;
+        if (!targetCount) return;
+        openConfirm(
+          'Xóa toàn bộ tô màu đang xem?',
+          'Sẽ xóa ' + targetCount + ' đoạn tô màu/ghi chú trong các mục đang hiển thị.',
+          'Xóa tô màu',
+          () => {
+            state.highlights = state.highlights.filter(h => !secIds.includes(h.sectionId));
+            applyUserHighlightsInContainer(container);
+            secIds.forEach(sid => {
+              apiFetch('/api/highlights?section_id=' + encodeURIComponent(sid), { method: 'DELETE' }).catch(() => {});
+            });
+            showToast('Đã xóa ' + targetCount + ' đoạn tô màu.');
+          }
+        );
+      });
+    }
+
+    applyUserHighlightsInContainer(container);
+    updateCramQuizKbdFocus();
   }
 
   /* =====================================================================
@@ -4578,6 +5603,19 @@
           state.theoryQuizOptionCache = {};
           state.activeTheoryQuizSecId = '';
           state.theoryDone = {};
+          state.cramDone = {};
+          state.cramCollapsed = {};
+          state.cramQuizOpen = {};
+          state.cramQuizIdx = {};
+          state.cramQuizView = {};
+          state.cramQuizOptionCache = {};
+          state.activeCramQuizSecId = '';
+          state.cramScrollY = 0;
+          state.cramLastSectionId = '';
+          state.cramChapter = 0;
+          state.cramQuery = '';
+          pauseCramTimer();
+          state.cramRemainSec = 3600;
           state.highlights = [];
           hideHighlightUi();
           state.theoryQuery = '';
@@ -4684,6 +5722,19 @@
       });
     }
 
+    const viewCramEl = document.getElementById('view-cram');
+    if (viewCramEl) {
+      viewCramEl.addEventListener('mouseup', () => setTimeout(handleTheorySelectionEnd, 15));
+      viewCramEl.addEventListener('touchend', () => setTimeout(handleTheorySelectionEnd, 120), { passive: true });
+      viewCramEl.addEventListener('click', e => {
+        const mark = e.target && e.target.closest ? e.target.closest('mark.user-hl') : null;
+        if (mark && mark.dataset.hlId) {
+          e.stopPropagation();
+          openHighlightPopover(mark.dataset.hlId, mark.getBoundingClientRect());
+        }
+      });
+    }
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         const dp = document.getElementById('donate-popover');
@@ -4758,6 +5809,49 @@
             if (btn) { e.preventDefault(); btn.click(); }
           }
         }
+      } else if (state.mode === 'cram') {
+        if (isHighlightKey) {
+          e.preventDefault();
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (state.hlPendingSelection && sel && !sel.isCollapsed) {
+            createHighlightFromPending(state.hlPenColor || 'yellow', false);
+          } else {
+            toggleHighlightPen();
+          }
+          return;
+        }
+        const ctx = getActiveCramQuizContext();
+        if (ctx) {
+          if (isSpaceKey) {
+            e.preventDefault();
+            const delta = e.shiftKey ? -1 : 1;
+            const next = Math.min(Math.max(0, ctx.idx + delta), ctx.total - 1);
+            if (next !== ctx.idx) {
+              state.cramQuizIdx[ctx.secId] = next;
+              state.activeCramQuizSecId = ctx.secId;
+              saveWorkspaceSession(false);
+              refreshCramQuizDom(ctx.secId);
+            }
+          } else if (e.key === 'ArrowLeft' && ctx.idx > 0) {
+            state.cramQuizIdx[ctx.secId] = ctx.idx - 1;
+            state.activeCramQuizSecId = ctx.secId;
+            saveWorkspaceSession(false);
+            refreshCramQuizDom(ctx.secId);
+          } else if (e.key === 'ArrowRight' && ctx.idx < ctx.total - 1) {
+            state.cramQuizIdx[ctx.secId] = ctx.idx + 1;
+            state.activeCramQuizSecId = ctx.secId;
+            saveWorkspaceSession(false);
+            refreshCramQuizDom(ctx.secId);
+          } else if (isFlagKey) {
+            e.preventDefault();
+            state.activeCramQuizSecId = ctx.secId;
+            toggleFlag(ctx.qId);
+            refreshCramQuizDom(ctx.secId);
+          } else if (!ctx.item.submitted && optIdx !== -1) {
+            const btn = ctx.box.querySelector('[data-cq-opt="' + optIdx + '"]');
+            if (btn) { e.preventDefault(); btn.click(); }
+          }
+        }
       } else if (state.mode === 'practice' && state.practiceList.length > 0) {
         const item = state.practiceList[state.practiceIdx];
         if (isSpaceKey) { e.preventDefault(); goRelativeQuestion(e.shiftKey ? -1 : 1); }
@@ -4802,21 +5896,30 @@
       }
     });
 
-    // Save reading scroll position & update active quiz focus in Theory mode
+    // Save reading scroll position & update active quiz focus in Theory & Cram modes
     let scrollSaveTimer = null;
     window.addEventListener('scroll', () => {
-      if (state.mode !== 'theory' || restoringTheoryScroll) return;
-      updateTheoryQuizKbdFocus();
-      clearTimeout(scrollSaveTimer);
-      scrollSaveTimer = setTimeout(() => {
-        captureTheoryScrollPosition();
-        saveWorkspaceSession(false);
-      }, 280);
+      if (state.mode === 'theory' && !restoringTheoryScroll) {
+        updateTheoryQuizKbdFocus();
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(() => {
+          captureTheoryScrollPosition();
+          saveWorkspaceSession(false);
+        }, 280);
+      } else if (state.mode === 'cram' && !restoringCramScroll) {
+        updateCramQuizKbdFocus();
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(() => {
+          captureCramScrollPosition();
+          saveWorkspaceSession(false);
+        }, 280);
+      }
     }, { passive: true });
 
     // Flush session & exam draft before reload / tab close / backgrounding
     const flushOnLeave = () => {
       captureTheoryScrollPosition();
+      captureCramScrollPosition();
       saveCurrentPracticePosition();
       saveCurrentTongonPosition();
       saveCurrentWrongPosition();
@@ -4841,6 +5944,13 @@
       THEORY = payload.theory || { meta: {}, chapters: [] };
       QUESTIONS = Array.isArray(payload.questions) ? payload.questions : [];
       TONGON_QUESTIONS = Array.isArray(payload.tongonQuestions) ? payload.tongonQuestions : [];
+      CRAM_1H = payload.cram1h || { meta: {}, chapters: [] };
+      CRAM_SEC_BY_ID = Object.create(null);
+      (CRAM_1H.chapters || []).forEach(ch => {
+        (ch.sections || []).forEach(sec => {
+          CRAM_SEC_BY_ID[sec.id] = sec;
+        });
+      });
       SECTION_QUIZZES = payload.sectionQuizzes || { meta: {}, sections: {}, extra_questions: [] };
       EXTRA_QUESTIONS = Array.isArray(SECTION_QUIZZES.extra_questions) ? SECTION_QUIZZES.extra_questions : [];
       SEC_META_BY_ID = Object.create(null);

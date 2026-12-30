@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onthi-cnxhkh-pwa-v12';
+const CACHE_NAME = 'onthi-cnxhkh-pwa-v13';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const PRECACHE_URLS = [
   './data/theory.json',
   './data/questions.json',
   './data/section_quizzes.json',
-  './data/tong_on_350.json'
+  './data/tong_on_350.json',
+  './data/cram_1h.json'
 ];
 
 self.addEventListener('install', (event) => {

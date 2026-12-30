@@ -31,6 +31,15 @@
     tongonFilter: 'all',
     tongonShuffleOrder: false,
     tongonPositions: {},
+    cramChapter: 0,
+    cramQuery: '',
+    cramCollapsed: {},
+    cramQuizOpen: {},
+    cramQuizIdx: {},
+    cramQuizView: {},
+    cramScrollY: 0,
+    cramLastSectionId: '',
+    cramRemainSec: 3600,
     updatedAt: 0
   };
 
@@ -40,6 +49,7 @@
   let cachedSectionQuizzes = null;
   let extraQuestions = [];
   let cachedTongonQuestions = null;
+  let cachedCram1h = null;
   let questionsById = Object.create(null);
 
   // Fallback in-memory store if IndexedDB is blocked
@@ -221,6 +231,15 @@
         cachedTongonQuestions = [];
       }
     }
+    if (!cachedCram1h) {
+      try {
+        const r5 = await fetch('./data/cram_1h.json');
+        if (r5.ok) cachedCram1h = await r5.json();
+        else cachedCram1h = { meta: {}, chapters: [] };
+      } catch (_) {
+        cachedCram1h = { meta: {}, chapters: [] };
+      }
+    }
     questionsById = Object.create(null);
     cachedQuestions.forEach(q => { questionsById[q.id] = q; });
     extraQuestions.forEach(q => { questionsById[q.id] = q; });
@@ -248,7 +267,7 @@
   }
 
   async function getFullState() {
-    const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, tongonDone, highlights, fixedScores, workspace, activeExamDraft, exams] =
+    const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, tongonDone, cramDone, highlights, fixedScores, workspace, activeExamDraft, exams] =
       await Promise.all([
         kvGet('prefs', {}),
         kvGet('flags', {}),
@@ -257,6 +276,7 @@
         kvGet('practice_done', {}),
         kvGet('theory_done', {}),
         kvGet('tongon_done', {}),
+        kvGet('cram_done', {}),
         kvGet('highlights', []),
         kvGet('fixed_scores', {}),
         kvGet('session_workspace', null),
@@ -273,6 +293,7 @@
       practiceDone: practiceDone || {},
       theoryDone: theoryDone || {},
       tongonDone: tongonDone || {},
+      cramDone: cramDone || {},
       highlights: Array.isArray(highlights) ? highlights : [],
       fixedScores: fixedScores || {},
       examHistory: sortedExams,
@@ -331,6 +352,7 @@
         questions: cachedQuestions,
         sectionQuizzes: cachedSectionQuizzes,
         tongonQuestions: cachedTongonQuestions,
+        cram1h: cachedCram1h,
         state
       };
     }
@@ -576,6 +598,67 @@
       return { ok: true, cleared, state: await getFullState() };
     }
 
+    if (path === '/api/cram/answer' && method === 'POST') {
+      const secId = body && body.sectionId ? String(body.sectionId) : '';
+      const qId = body && body.questionId ? String(body.questionId) : '';
+      const q = questionsById[qId] || { chapter: 1 };
+      const isCorrect = !!body.isCorrect;
+      const nowIso = new Date().toISOString();
+
+      await storeAdd('practice_attempts', {
+        mode: 'practice',
+        questionId: qId,
+        chapter: Number(q.chapter || 1),
+        selectedText: body.selectedText || '',
+        correctText: body.correctText || '',
+        isCorrect,
+        answeredAt: nowIso
+      });
+
+      const key = secId + ':' + qId;
+      const cramDone = Object.assign({}, await kvGet('cram_done', {}));
+      const prev = cramDone[key] || { attempts: 0, correctCount: 0, wrongCount: 0 };
+      const entry = {
+        sectionId: secId,
+        questionId: qId,
+        correct: isCorrect,
+        attempts: (prev.attempts || 0) + 1,
+        correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+        wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+        lastSelectedText: body.selectedText || '',
+        lastAnsweredAt: nowIso
+      };
+      cramDone[key] = entry;
+      await kvSet('cram_done', cramDone);
+
+      let wrongEntry = null;
+      if (!isCorrect) {
+        const wrongPractice = Object.assign({}, await kvGet('wrong_practice', {}));
+        const wp = wrongPractice[qId] || { count: 0, lastWrongAt: '' };
+        wrongEntry = { count: (wp.count || 0) + 1, lastWrongAt: nowIso };
+        wrongPractice[qId] = wrongEntry;
+        await kvSet('wrong_practice', wrongPractice);
+      }
+
+      return { ok: true, cramKey: key, cramDone: entry, wrongPractice: wrongEntry };
+    }
+
+    if (path === '/api/cram/clear' && method === 'POST') {
+      const secId = body && body.sectionId ? body.sectionId : '';
+      const ids = Array.isArray(body && body.questionIds) ? body.questionIds : [];
+      const cramDone = Object.assign({}, await kvGet('cram_done', {}));
+      let cleared = 0;
+      ids.forEach(id => {
+        const k = secId + ':' + id;
+        if (cramDone[k]) {
+          delete cramDone[k];
+          cleared++;
+        }
+      });
+      await kvSet('cram_done', cramDone);
+      return { ok: true, cleared, state: await getFullState() };
+    }
+
     if (path.startsWith('/api/wrong/') && method === 'DELETE') {
       const qId = decodeURIComponent(path.slice('/api/wrong/'.length));
       const [wp, we] = await Promise.all([
@@ -674,7 +757,7 @@
       const filter = u.searchParams.get('filter') || 'all';
       const limit = Math.max(1, Math.min(500, parseInt(u.searchParams.get('limit') || '120', 10) || 120));
 
-      const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, tongonDone, attempts, exams] = await Promise.all([
+      const [prefs, flags, wrongPractice, wrongExam, practiceDone, theoryDone, tongonDone, cramDone, attempts, exams] = await Promise.all([
         kvGet('prefs', DEFAULT_PREFS),
         kvGet('flags', {}),
         kvGet('wrong_practice', {}),
@@ -682,6 +765,7 @@
         kvGet('practice_done', {}),
         kvGet('theory_done', {}),
         kvGet('tongon_done', {}),
+        kvGet('cram_done', {}),
         storeGetAll('practice_attempts'),
         storeGetAll('exam_history')
       ]);
@@ -692,6 +776,9 @@
       const toKeys = Object.keys(tongonDone || {});
       const tongonPracticedUnique = toKeys.filter(k => tongonDone[k] && tongonDone[k].attempts > 0).length;
       const tongonMasteredUnique = toKeys.filter(k => tongonDone[k] && tongonDone[k].correct).length;
+      const crKeys = Object.keys(cramDone || {});
+      const cramPracticedUnique = crKeys.filter(k => cramDone[k] && cramDone[k].attempts > 0).length;
+      const cramMasteredUnique = crKeys.filter(k => cramDone[k] && cramDone[k].correct).length;
 
       const progKeys = Object.keys(practiceDone || {});
       const practicedUnique = progKeys.filter(k => practiceDone[k] && practiceDone[k].attempts > 0).length;
@@ -785,6 +872,8 @@
           theoryMasteredUnique,
           tongonPracticedUnique,
           tongonMasteredUnique,
+          cramPracticedUnique,
+          cramMasteredUnique,
           totalAttempts,
           totalAttemptLogs: attempts.length,
           correctAttempts,
@@ -819,6 +908,7 @@
           practice_done: state.practiceDone,
           theory_done: state.theoryDone,
           tongon_done: state.tongonDone,
+          cram_done: state.cramDone,
           highlights: state.highlights,
           fixed_scores: state.fixedScores,
           exam_history: exams,
@@ -837,6 +927,7 @@
       if (isPlainObj(d.practice_done)) await kvSet('practice_done', d.practice_done);
       if (isPlainObj(d.theory_done)) await kvSet('theory_done', d.theory_done);
       if (isPlainObj(d.tongon_done)) await kvSet('tongon_done', d.tongon_done);
+      if (isPlainObj(d.cram_done)) await kvSet('cram_done', d.cram_done);
       if (Array.isArray(d.highlights)) await kvSet('highlights', d.highlights);
       if (isPlainObj(d.prefs)) await kvSet('prefs', Object.assign({}, DEFAULT_PREFS, d.prefs));
 
